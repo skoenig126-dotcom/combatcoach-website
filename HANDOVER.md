@@ -52,7 +52,7 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - **Gründer-Story:** seit über 10 Jahren im Kampfsport, aktuell Schwerpunkt Muay Thai, dazu Boxen/Kickboxen. Name nur in JSON-LD, nicht sichtbar.
 - **Kontakt:** info@combatcoach.org · Instagram `combat.coach_app` · Bluesky `combatcoach.bsky.social`. Postanschrift nur im Impressum.
 - **Warteliste:** Formular im CTA beider Startseiten → Formspree `https://formspree.io/f/maeyrnnj` (Konstante `WAITLIST_ENDPOINT` am Ende der Startseiten-Skripte). Einwilligungshinweis am Formular, Abschnitt 4 in `privacy.html`. Die Datenschutz-Zusage „Löschung nach der Start-Mail" ist vom Betreiber zu bestätigen.
-- **Launch-Wortlaut:** datumsneutral („Bald verfügbar"/„Coming soon"). Store-Buttons zeigen noch auf `#`. Sobald die App im Store ist: Buttons verlinken, Texte auf „Jetzt verfügbar" umstellen.
+- **Store-Status (Stand 01.12.2026):** iOS-App live; Buttons/CTA-Boxen verlinken auf den App-Store-Kampagnenlink (`ct=website-landingpage`, so sieht man Website-Installs in App Store Connect). Android folgt „in den nächsten Wochen": Google-Play-Badge deaktiviert, Warteliste (Formspree) ist für Android. Texte: „Jetzt im App Store, Android folgt bald."
 - **Intro (`reveal.html`):** läuft nur bei Direktaufruf ohne Referrer, einmal pro Sitzung (Besucher aus Google sehen sofort Inhalt).
 - **Timer:** Browser-only (Web Audio, Web Speech, Wake Lock). Voreinstellung per URL (`?rounds=5&round=180&rest=120&prep=10&sport=muaythai&caller=on&speed=7`), „Link teilen"-Button. Schleife über `setInterval` (nicht `requestAnimationFrame` — das hält in Hintergrund-Tabs an).
 
@@ -70,7 +70,7 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 
 ## 5. Offene Aufgaben (nach Priorität)
 
-1. **Store-Release nachziehen:** Datum/„Jetzt verfügbar", echte Store-Links in den Buttons (beide Startseiten, `cta`), Schema ggf. wieder mit `releasedEvent`.
+1. **Android-Release nachziehen:** Play-Link in beide Startseiten (Badge aktivieren), Wartelisten-Block ersetzen/entfernen, Wording „Jetzt für iOS & Android", Schema `operatingSystem` prüfen, Wartelisten-Mails aus Formspree zum Start versenden.
 2. **Datenschutz-URL in App Store Connect / Google Play** muss `https://combatcoach.org/privacy.html` sein (alte Subdomains tot). Optional IONOS-Weiterleitung der Subdomains.
 3. **Formspree:** Auftragsverarbeitungsvertrag abschließen, Eingänge prüfen; Datenschutz-Abschnitt 4 vom Betreiber prüfen lassen.
 4. **Search Console:** Indexierung beantragen für `/privacy.html`, `/tabata-timer.html`, englische Seiten; nach 2–4 Wochen Daten erneut auswerten (Export „Leistung" + „Seiten") und Titel/Inhalte nachziehen.
