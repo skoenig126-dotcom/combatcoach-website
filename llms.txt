@@ -14,6 +14,7 @@ Built in Berlin by a martial artist with 10+ years of training experience. Conta
 
 ## Free tools (English)
 - [Boxing timer with combo callouts](https://combatcoach.org/en/boxing-timer.html): configurable rounds, rest and combo pace; shareable links
+- [Boxing combo generator](https://combatcoach.org/en/boxing-combo-generator.html): random boxing, kickboxing and Muay Thai combos by level, called out loud
 - [Muay Thai timer (5x3)](https://combatcoach.org/en/muay-thai-timer.html)
 - [MMA timer (3x5 / 5x5)](https://combatcoach.org/en/mma-timer.html)
 - [Tabata timer (20/10)](https://combatcoach.org/en/tabata-timer.html)
@@ -28,6 +29,7 @@ Built in Berlin by a martial artist with 10+ years of training experience. Conta
 
 ## Kostenlose Timer (Deutsch)
 - [Box-Timer mit Combo-Ansage](https://combatcoach.org/box-timer.html)
+- [Box-Kombinationen-Generator](https://combatcoach.org/box-kombinationen-generator.html)
 - [Muay-Thai-Timer](https://combatcoach.org/muay-thai-timer.html)
 - [MMA-Timer](https://combatcoach.org/mma-timer.html)
 - [Tabata-Timer](https://combatcoach.org/tabata-timer.html)

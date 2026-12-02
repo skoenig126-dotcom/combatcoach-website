@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Box-Kombinationen-Generator: Zufällige Combos mit Ansage</title>
+  <meta name="description" content="Kostenloser Kombinations-Generator für Boxen, Kickboxen und Muay Thai: zufällige Combos nach Level, laut angesagt — fürs Schattenboxen und den Boxsack." />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-itunes-app" content="app-id=6744414102" />
+  <link rel="canonical" href="https://combatcoach.org/box-kombinationen-generator.html" />
+  <link rel="alternate" hreflang="de" href="https://combatcoach.org/box-kombinationen-generator.html" />
+  <link rel="alternate" hreflang="en" href="https://combatcoach.org/en/boxing-combo-generator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://combatcoach.org/box-kombinationen-generator.html" />
+  <meta property="og:title" content="Box-Kombinationen-Generator: Zufällige Combos mit Ansage" />
+  <meta property="og:description" content="Zufällige Box-, Kickbox- und Muay-Thai-Kombinationen nach Level, laut angesagt. Kostenlos im Browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://combatcoach.org/box-kombinationen-generator.html" />
+  <meta property="og:image" content="https://combatcoach.org/og-image.png" />
+  <meta property="og:site_name" content="Combat Coach" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Box-Kombinationen-Generator",
+      "url": "https://combatcoach.org/box-kombinationen-generator.html",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Zufällige Box-, Kickbox- und Muay-Thai-Kombinationen nach Level, laut angesagt. Kostenlos im Browser.",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Combat Coach",
+        "url": "https://combatcoach.org/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ist der Kombinations-Generator kostenlos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Er läuft vollständig in deinem Browser, ohne Anmeldung, ohne Konto und ohne Werbung. Es werden keine Daten an einen Server geschickt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was bedeuten die Zahlen bei Box-Kombinationen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jeder Schlag hat eine Nummer: 1 ist der Jab, 2 der Cross, 3 und 4 sind Haken mit Führ- und Schlaghand, 5 und 6 Aufwärtshaken. „1 – 2 – 3“ heißt also Jab, Cross, Haken."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie trainiere ich mit zufälligen Kombinationen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Starte mit dem Level Einsteiger und einem Tempo von 7 bis 8 Sekunden. Erst wenn du jede Kombination sauber und mit Rückkehr in die Deckung schaffst, verkürzt du das Tempo oder erhöhst das Level."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was kann die Combat-Coach-App zusätzlich?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die App sagt Kombinationen in Runden mit Timer an, filtert sie nach Sportart und Level, erstellt Trainingspläne und erklärt Techniken mit 3D-Lernvideos. Sie ist kostenlos im App Store verfügbar, eine Android-Version folgt."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Combat Coach",
+          "item": "https://combatcoach.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kombinations-Generator",
+          "item": "https://combatcoach.org/box-kombinationen-generator.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" href="/fonts/roboto-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/roboto-mono.css" />
+
+  <style>
+    :root{--red:#E42B24;--cream:#FFFDE4;--cream-dim:rgba(255,253,228,.62);--cream-faint:rgba(255,253,228,.40);
+      --black:#050505;--glass:rgba(255,253,228,.035);--glass-2:rgba(255,253,228,.06);
+      --border:rgba(255,253,228,.09);--border-2:rgba(255,253,228,.16);
+      --font:'Roboto Mono',ui-monospace,monospace;--radius:18px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font);background:var(--black);color:var(--cream);line-height:1.75;-webkit-font-smoothing:antialiased}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+      background:radial-gradient(90% 60% at 50% -10%,rgba(255,253,228,.05),transparent 60%),
+                 radial-gradient(70% 50% at 85% 110%,rgba(228,43,36,.07),transparent 60%)}
+    .container{width:min(820px,92vw);margin-inline:auto}
+    a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+    .site-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,5,5,.65);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:66px;width:min(1100px,92vw);margin-inline:auto}
+    .brand{display:flex;align-items:center;gap:.6rem}
+    .brand img{width:34px;height:34px;object-fit:contain}
+    .brand strong{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream)}
+    .lang-switch{display:inline-flex;gap:.15rem;border:1px solid var(--border-2);border-radius:999px;padding:.2rem;background:var(--glass)}
+    .lang-btn{font-family:var(--font);font-weight:600;font-size:.7rem;letter-spacing:.08em;color:var(--cream-dim);
+      background:transparent;border:none;padding:.32rem .7rem;border-radius:999px}
+    .lang-btn.is-active{background:var(--red);color:var(--cream)}
+    a.lang-btn:hover{text-decoration:none;color:var(--cream)}
+    main{padding:clamp(2rem,5vw,3.4rem) 0 3rem}
+    .crumb{font-size:.78rem;color:var(--cream-dim);margin-bottom:1.4rem}
+    h1{font-size:clamp(1.5rem,4.2vw,2.3rem);line-height:1.25;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:1rem}
+    h1 .accent{color:var(--red)}
+    .lead{font-size:1rem;color:var(--cream-dim);margin-bottom:2.2rem;max-width:64ch}
+    h2{font-size:clamp(1.2rem,2.8vw,1.5rem);line-height:1.3;margin:2.6rem 0 .9rem}
+    h3{font-size:1rem;margin:0;color:var(--cream)}
+    p{color:var(--cream-dim);margin-bottom:1rem}
+    strong{color:var(--cream)}
+    ul{color:var(--cream-dim);padding-left:1.3rem;margin-bottom:1.2rem}
+    li{margin-bottom:.5rem}
+    /* ---- Timer ---- */
+    .timer{border:1px solid var(--border-2);border-radius:26px;background:var(--glass-2);
+      padding:clamp(1.2rem,3.5vw,2rem);margin-bottom:2rem}
+    .timer__phase{text-align:center;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim);min-height:1.2em}
+    .timer__clock{text-align:center;font-size:clamp(3.4rem,17vw,7rem);font-weight:700;line-height:1;
+      letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:.3rem 0}
+    .timer.is-rest .timer__clock{color:var(--cream-dim)}
+    .timer.is-round .timer__clock{color:var(--cream)}
+    .timer.is-prep .timer__clock{color:var(--red)}
+    .timer__rounds{text-align:center;font-size:.85rem;color:var(--cream-dim);min-height:1.4em}
+    .timer__combo{text-align:center;margin:1.1rem 0 .2rem;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+    .timer__combo span{font-size:clamp(1.1rem,4.5vw,1.9rem);font-weight:700;color:var(--red);
+      opacity:0;transform:scale(.96);transition:opacity .18s,transform .18s}
+    .timer__combo span.is-live{opacity:1;transform:scale(1)}
+    .timer__controls{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+    .btn{font-family:var(--font);font-weight:600;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;
+      border-radius:999px;padding:.85rem 1.9rem;cursor:pointer;border:1px solid transparent;transition:filter .2s,border-color .2s,color .2s}
+    .btn--primary{background:var(--red);color:var(--cream)}
+    .btn--primary:hover{filter:brightness(1.12)}
+    .btn--ghost{background:transparent;color:var(--cream-dim);border-color:var(--border-2)}
+    .btn--ghost:hover{color:var(--cream);border-color:var(--red)}
+    .settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9rem 1.1rem;
+      margin-top:1.8rem;padding-top:1.6rem;border-top:1px solid var(--border)}
+    .field{display:flex;flex-direction:column;gap:.35rem}
+    .field label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-faint)}
+    .field input,.field select{font-family:var(--font);font-size:.92rem;color:var(--cream);
+      background:rgba(255,253,228,.05);border:1px solid var(--border-2);border-radius:12px;padding:.6rem .75rem;width:100%}
+    .field input:focus,.field select:focus{outline:none;border-color:var(--red)}
+    .field select option{background:#141414;color:var(--cream)}
+    .field--split{display:flex;gap:.4rem;align-items:center}
+    .field--split input{text-align:center}
+    .field--split span{color:var(--cream-faint);font-size:.7rem}
+    .presets{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1.3rem}
+    .presets>span{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-faint);margin-right:.2rem}
+    .preset{font-family:var(--font);font-size:.74rem;color:var(--cream-dim);background:var(--glass);
+      border:1px solid var(--border-2);border-radius:999px;padding:.4rem .85rem;cursor:pointer}
+    .preset:hover{color:var(--cream);border-color:var(--red)}
+    .note{font-size:.76rem;color:var(--cream-faint);margin-top:1rem;text-align:center}
+    /* ---- FAQ ---- */
+    details{border:1px solid var(--border);border-radius:var(--radius);background:var(--glass);margin-bottom:.9rem}
+    details[open]{border-color:var(--border-2);background:var(--glass-2)}
+    summary{list-style:none;cursor:pointer;padding:1.05rem 1.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+    summary::-webkit-details-marker{display:none}
+    summary h3{font-size:.95rem}
+    .chev{flex:0 0 auto;width:9px;height:9px;border-right:2px solid var(--cream-dim);border-bottom:2px solid var(--cream-dim);
+      transform:rotate(45deg);transition:transform .25s}
+    details[open] .chev{transform:rotate(-135deg)}
+    details .body{padding:0 1.3rem 1.2rem}
+    details .body p{margin:0}
+    /* ---- CTA ---- */
+    .cta-box{text-align:center;border:1px solid var(--border-2);border-radius:24px;
+      background:linear-gradient(160deg,var(--glass-2),rgba(228,43,36,.06));padding:2.2rem 1.5rem;margin:2.6rem 0 1rem}
+    .cta-box img{width:58px;height:58px;margin-bottom:.9rem}
+    .cta-box h2{margin:0 0 .5rem;font-size:1.25rem}
+    .cta-box p{margin-bottom:1.3rem}
+    .cta-box a{display:inline-block;background:var(--red);color:var(--cream);border-radius:999px;
+      padding:.8rem 1.8rem;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+    .cta-box a:hover{text-decoration:none;filter:brightness(1.12)}
+    footer{border-top:1px solid var(--border);padding:2rem 0 2.6rem;margin-top:2.4rem;font-size:.78rem;color:var(--cream-dim)}
+    footer .container{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+    @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  
+    /* ---- Generator ---- */
+    .gen__combo{text-align:center;min-height:5.4em;display:flex;align-items:center;justify-content:center;margin:.4rem 0}
+    .gen__combo span{font-size:clamp(1.6rem,7vw,3.2rem);font-weight:700;line-height:1.2;color:var(--cream);
+      opacity:0;transform:scale(.96);transition:opacity .18s,transform .18s}
+    .gen__combo span.is-live{opacity:1;transform:scale(1)}
+    .gen__combo span.is-idle{opacity:1;transform:none;font-size:clamp(1rem,3.6vw,1.3rem);color:var(--cream-dim);font-weight:400}
+    .gen__count{text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-faint);min-height:1.3em}
+    .gen__hist{list-style:none;padding:0;margin:1.1rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+    .gen__hist li{font-size:.72rem;color:var(--cream-faint);border:1px solid var(--border);border-radius:999px;padding:.2rem .7rem;margin:0}
+    table{width:100%;border-collapse:collapse;margin:0 0 1.4rem;font-size:.86rem}
+    th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--border);color:var(--cream-dim)}
+    th{color:var(--cream);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+    td:first-child{color:var(--red);font-weight:700;width:4.5rem}
+    .nav-app{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);background:var(--red);border-radius:999px;padding:.42rem .9rem;margin-left:auto;margin-right:.6rem}
+    .nav-app:hover{text-decoration:none;filter:brightness(1.12)}
+    @media(max-width:420px){.brand strong{display:none}}
+  </style>
+  <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav">
+      <a href="/" class="brand" aria-label="Combat Coach">
+        <img src="/assets/logo-128.webp" alt="Combat Coach" width="128" height="127" />
+        <strong>Combat Coach</strong>
+      </a>
+      <a class="nav-app" href="https://apps.apple.com/app/apple-store/id6744414102?pt=127759282&ct=website-header&mt=8" target="_blank" rel="noopener">App laden</a>
+      <div class="lang-switch" role="group" aria-label="Sprache / Language">
+        <span class="lang-btn is-active">DE</span>
+        <a class="lang-btn" href="/en/boxing-combo-generator.html">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Combat Coach</a> / Kombinations-Generator</nav>
+      <h1>Box-Kombinationen-<span class="accent">Generator</span></h1>
+      <p class="lead">Drück Start, und eine Stimme ruft dir zufällige Kombinationen zu — wie ein Trainer an der Pratze. Wähle Sportart und Level, stell das Tempo ein und reagier, statt dir selbst Kombis auszudenken. Kostenlos, ohne Anmeldung, direkt im Browser.</p>
+
+      <section class="timer" id="gen" aria-label="Kombinations-Generator">
+        <div class="gen__count" id="count"></div>
+        <div class="gen__combo" id="combo" aria-live="polite"><span class="is-idle">Bereit — drück Start.</span></div>
+        <div class="timer__controls">
+          <button class="btn btn--primary" id="btn-start" type="button">Start</button>
+          <button class="btn btn--ghost" id="btn-next" type="button">Nächste Kombi</button>
+          <button class="btn btn--ghost" id="btn-share" type="button">Link teilen</button>
+        </div>
+        <ul class="gen__hist" id="hist" aria-label="History"></ul>
+        <div class="settings">
+          <div class="field"><label for="f-sport">Sportart</label><select id="f-sport"><option value="boxing" selected>Boxen</option><option value="kickboxing">Kickboxen</option><option value="muaythai">Muay Thai</option></select></div>
+          <div class="field"><label for="f-level">Level</label><select id="f-level"><option value="beginner" selected>Einsteiger</option><option value="intermediate">Mittel</option><option value="advanced">Fortgeschritten</option><option value="mix">Gemischt</option></select></div>
+          <div class="field"><label for="f-mode">Modus</label><select id="f-mode"><option value="auto" selected>Automatisch</option><option value="manual">Per Tipp</option></select></div>
+          <div class="field"><label for="f-speed">Tempo (Sek)</label><select id="f-speed"><option value="10">10</option><option value="9">9</option><option value="8">8</option><option value="7" selected>7</option><option value="6">6</option><option value="5">5</option><option value="4">4</option><option value="3">3</option></select></div>
+          <div class="field"><label for="f-voice">Ansage</label><select id="f-voice"><option value="on" selected>An</option><option value="off">Aus</option></select></div>
+          <div class="field"><label for="f-notation">Anzeige</label><select id="f-notation"><option value="names" selected>Namen</option><option value="numbers">Zahlen</option></select></div>
+        </div>
+        <p class="note" id="note">Tipp: Leertaste = nächste Kombi</p>
+        <p class="note" id="share-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <h2>So funktioniert der Generator</h2>
+      <p>Im Modus <strong>Automatisch</strong> kommt im eingestellten Abstand eine neue Kombination — ideal für Runden am Boxsack oder beim Schattenboxen. Im Modus <strong>Per Tipp</strong> entscheidest du selbst, wann die nächste kommt: per Button oder Leertaste. Das eignet sich für Technikarbeit, bei der du jede Kombination sauber ausführen willst, oder für Coaches, die ihren Athleten Kombinationen vorgeben.</p>
+      <ul>
+        <li><strong>Level</strong> — Einsteiger bekommen kurze Kombinationen aus Jab und Cross, Fortgeschrittene längere Serien mit Meidbewegungen.</li>
+        <li><strong>Sportart</strong> — Kickboxen ergänzt Low Kick, Frontkick und High Kick, Muay Thai Teep, Ellbogen und Knie.</li>
+        <li><strong>Anzeige</strong> — als Namen („Jab – Cross – Haken“) oder als Zahlen („1 – 2 – 3“), wie es in vielen Gyms angesagt wird.</li>
+        <li><strong>Link teilen</strong> — speichert deine Einstellungen in der Adresse. Praktisch, wenn du als Coach allen dieselbe Übung schicken willst.</li>
+      </ul>
+
+      <h2>Das Nummern-System</h2>
+      <p>Im Boxen hat jeder Schlag eine Zahl. Wer die Zahlen beherrscht, setzt eine angesagte „1 – 2 – 3“ um, ohne erst zu übersetzen. Die Angaben gelten für die Normalauslage (Linkshänder spiegeln alles).</p>
+      <table>
+        <thead><tr><th>Zahl</th><th>Schlag</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Jab — gerader Schlag mit der Führhand</td></tr>
+          <tr><td>2</td><td>Cross — gerader Schlag mit der Schlaghand</td></tr>
+          <tr><td>3</td><td>Haken mit der Führhand</td></tr>
+          <tr><td>4</td><td>Haken mit der Schlaghand</td></tr>
+          <tr><td>5</td><td>Aufwärtshaken mit der Führhand</td></tr>
+          <tr><td>6</td><td>Aufwärtshaken mit der Schlaghand</td></tr>
+        </tbody>
+      </table>
+      <p>Mehr dazu, mit Erklärung jeder Kombination und einem 4-Wochen-Plan: <a href="/schattenboxen-kombinationen.html">Schattenboxen für Anfänger</a>.</p>
+
+      <h2>Drei Trainingsformen mit zufälligen Kombinationen</h2>
+      <ul>
+        <li><strong>Reaktions-Schattenboxen:</strong> 3 Runden à 2 Minuten, Tempo 6 Sekunden. Zwischen den Kombinationen bleibst du in Bewegung — Füße arbeiten, Deckung oben.</li>
+        <li><strong>Boxsack-Runden:</strong> Tempo 5 Sekunden, Level eine Stufe unter deinem Schattenbox-Level. Am Sack zählt Wucht und Rückkehr in die Deckung, nicht die Länge der Kombination.</li>
+        <li><strong>Technik-Block:</strong> Modus „Per Tipp“, eine Kombination zehnmal sauber, dann die nächste. Langsam ist hier richtig.</li>
+      </ul>
+      <p>Mit festen Runden und Gong: <a href="/box-timer.html">Box-Timer mit Combo-Ansage</a> · Mehr zum Solo-Training: <a href="/boxen-alleine-trainieren.html">Boxen alleine trainieren</a> · <a href="/boxsack-training-anfaenger.html">Boxsack-Training für Anfänger</a></p>
+
+      <h2>Häufige Fragen</h2>
+      <details>
+        <summary><h3>Ist der Kombinations-Generator kostenlos?</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="body"><p>Ja. Er läuft vollständig in deinem Browser, ohne Anmeldung, ohne Konto und ohne Werbung. Es werden keine Daten an einen Server geschickt.</p></div>
+      </details>
+      <details>
+        <summary><h3>Was bedeuten die Zahlen bei Box-Kombinationen?</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="body"><p>Jeder Schlag hat eine Nummer: 1 ist der Jab, 2 der Cross, 3 und 4 sind Haken mit Führ- und Schlaghand, 5 und 6 Aufwärtshaken. „1 – 2 – 3“ heißt also Jab, Cross, Haken.</p></div>
+      </details>
+      <details>
+        <summary><h3>Wie trainiere ich mit zufälligen Kombinationen?</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="body"><p>Starte mit dem Level Einsteiger und einem Tempo von 7 bis 8 Sekunden. Erst wenn du jede Kombination sauber und mit Rückkehr in die Deckung schaffst, verkürzt du das Tempo oder erhöhst das Level.</p></div>
+      </details>
+      <details>
+        <summary><h3>Was kann die Combat-Coach-App zusätzlich?</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="body"><p>Die App sagt Kombinationen in Runden mit Timer an, filtert sie nach Sportart und Level, erstellt Trainingspläne und erklärt Techniken mit 3D-Lernvideos. Sie ist kostenlos im App Store verfügbar, eine Android-Version folgt.</p></div>
+      </details>
+
+      <div class="cta-box">
+        <img src="/assets/logo-128.webp" alt="Combat Coach" width="128" height="127" />
+        <h2>Kombinationen in echten Runden</h2>
+        <p>Die Combat-Coach-App verbindet die Ansage mit Runden-Timer, Trainingsplänen und Technikvideos — für Boxen, Kickboxen und Muay Thai. Kostenlos im App Store, Android folgt bald.</p>
+        <a href="https://apps.apple.com/app/apple-store/id6744414102?pt=127759282&ct=website-generator&mt=8" target="_blank" rel="noopener">Im App Store laden</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>&copy; 2026 Combat Coach</span>
+      <span><a href="/">Startseite</a> · <a href="/ratgeber.html">Ratgeber</a> · <a href="/ueber-uns.html">Über uns</a> · <a href="/privacy.html">Datenschutz</a> · <a href="/legal.html">Impressum</a></span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var COMBOS = {"boxing": {"beginner": [["1"], ["1", "1"], ["1", "2"], ["1", "2", "S"], ["2"], ["1", "1", "2"], ["1", "2", "1"]], "intermediate": [["1", "2", "3"], ["2", "3", "2"], ["1", "2", "D", "2"], ["1", "6", "3"], ["1", "2", "3", "2"], ["3", "2"], ["SL", "2"], ["1", "1", "2", "3"]], "advanced": [["1", "2", "3", "4"], ["1", "2", "5", "2"], ["1", "6", "3", "2"], ["2", "3", "2", "D", "2"], ["1", "2", "D", "2", "3", "2"], ["5", "3", "2"], ["1", "2", "3", "2", "S"]]}, "kickboxing": {"beginner": [["1", "LK"], ["1", "2", "LK"], ["2", "LK"], ["1", "1", "FK"], ["1", "2"], ["FK"]], "intermediate": [["1", "2", "3", "LK"], ["LK", "2"], ["1", "BK"], ["FK", "2", "LK"], ["1", "2", "3"]], "advanced": [["1", "2", "HK"], ["LK", "1", "2", "LK"], ["1", "2", "3", "2", "LK"], ["FK", "1", "2", "HK"]]}, "muaythai": {"beginner": [["TP"], ["1", "2", "LK"], ["1", "TP"], ["2", "BK"], ["1", "2"]], "intermediate": [["1", "2", "EL"], ["LK", "TP"], ["1", "2", "KN"], ["TP", "2", "LK"]], "advanced": [["EL", "KN"], ["2", "LK", "TP"], ["1", "2", "EL", "KN"], ["TP", "1", "2", "LK"]]}};
+    var NAMES = {"1": "Jab", "2": "Cross", "3": "Haken", "4": "Schlaghand-Haken", "5": "Aufwärtshaken vorne", "6": "Aufwärtshaken hinten", "D": "Ducken", "S": "Schritt seitlich", "SL": "Meiden", "LK": "Low Kick", "BK": "Roundhouse zum Körper", "HK": "High Kick", "FK": "Frontkick", "TP": "Teep", "EL": "Ellbogen", "KN": "Knie"};
+    var NUMS = {"1": "1", "2": "2", "3": "3", "4": "4", "5": "5", "6": "6", "D": null, "S": null, "SL": null, "LK": null, "BK": null, "HK": null, "FK": null, "TP": null, "EL": null, "KN": null};
+    var SPEECH_LANG = 'de-DE';
+    var T = {"start": "Start", "stop": "Stopp", "next": "Nächste Kombi", "share": "Link teilen", "idle": "Bereit — drück Start.", "count": "Kombi", "nospeech": "Dein Browser unterstützt keine Sprachausgabe — die Kombinationen erscheinen trotzdem groß im Display.", "copied": "Link kopiert — wer ihn öffnet, startet mit denselben Einstellungen.", "fail": "Kopieren nicht möglich. Link:", "hint": "Tipp: Leertaste = nächste Kombi"};
+    var $ = function (id) { return document.getElementById(id); };
+    var elCombo = $('combo'), elCount = $('count'), elHist = $('hist'), elStart = $('btn-start'), note = $('note');
+    var running = false, timer = null, count = 0, last = '', wake = null;
+
+    var canSpeak = 'speechSynthesis' in window;
+    if (!canSpeak) note.textContent = T.nospeech;
+    function say(text) {
+      if (!canSpeak || $('f-voice').value !== 'on') return;
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text.replace(/–/g, ','));
+        u.lang = SPEECH_LANG; u.rate = 1.05; window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    function keepAwake(on) {
+      try {
+        if (on && 'wakeLock' in navigator && !wake) {
+          navigator.wakeLock.request('screen').then(function (w) { wake = w; w.addEventListener('release', function () { wake = null; }); }).catch(function () {});
+        } else if (!on && wake) { wake.release(); wake = null; }
+      } catch (e) {}
+    }
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && running) keepAwake(true); });
+
+    function pool() {
+      var s = COMBOS[$('f-sport').value] || COMBOS.boxing, lv = $('f-level').value;
+      if (lv !== 'mix') return s[lv];
+      return [].concat(s.beginner, s.intermediate, s.advanced);
+    }
+    function label(combo) {
+      var numbers = $('f-notation').value === 'numbers';
+      return combo.map(function (t) { return (numbers && NUMS[t]) ? NUMS[t] : NAMES[t]; }).join(' – ');
+    }
+    function next() {
+      var p = pool(), c, key, guard = 0;
+      do { c = p[Math.floor(Math.random() * p.length)]; key = c.join(' '); } while (key === last && p.length > 1 && ++guard < 10);
+      last = key; count++;
+      var text = label(c);
+      elCombo.innerHTML = '<span>' + text + '</span>';
+      var sp = elCombo.firstChild; setTimeout(function () { sp.classList.add('is-live'); }, 16);
+      elCount.textContent = T.count + ' ' + count;
+      var li = document.createElement('li'); li.textContent = text; elHist.insertBefore(li, elHist.firstChild);
+      while (elHist.children.length > 5) elHist.removeChild(elHist.lastChild);
+      say(text);
+    }
+    function schedule() {
+      clearInterval(timer); timer = null;
+      if (running && $('f-mode').value === 'auto') timer = setInterval(next, (+$('f-speed').value || 7) * 1000);
+    }
+    function start() { running = true; elStart.textContent = T.stop; keepAwake(true); next(); schedule(); }
+    function stop() {
+      running = false; clearInterval(timer); timer = null; elStart.textContent = T.start; keepAwake(false);
+      if (canSpeak) window.speechSynthesis.cancel();
+    }
+    elStart.addEventListener('click', function () { running ? stop() : start(); });
+    $('btn-next').addEventListener('click', function () { if (!running) start(); else { next(); schedule(); } });
+    document.addEventListener('keydown', function (e) {
+      if (e.code !== 'Space' || /INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) return;
+      e.preventDefault(); if (!running) start(); else { next(); schedule(); }
+    });
+    ['f-mode', 'f-speed'].forEach(function (id) { $(id).addEventListener('change', schedule); });
+    ['f-sport', 'f-level'].forEach(function (id) { $(id).addEventListener('change', function () { last = ''; }); });
+
+    // Voreinstellung per URL (?sport=muaythai&level=intermediate&mode=auto&speed=6&voice=on&notation=numbers)
+    var qs = new URLSearchParams(location.search);
+    var allowed = { sport: /^(boxing|kickboxing|muaythai)$/, level: /^(beginner|intermediate|advanced|mix)$/,
+      mode: /^(auto|manual)$/, speed: /^([3-9]|10)$/, voice: /^(on|off)$/, notation: /^(names|numbers)$/ };
+    Object.keys(allowed).forEach(function (k) { if (qs.has(k) && allowed[k].test(qs.get(k))) $('f-' + k).value = qs.get(k); });
+
+    var shareStatus = $('share-status');
+    $('btn-share').addEventListener('click', function () {
+      var p = {}; Object.keys(allowed).forEach(function (k) { p[k] = $('f-' + k).value; });
+      var url = location.origin + location.pathname + '?' + new URLSearchParams(p).toString();
+      if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { shareStatus.textContent = T.copied; }, function () { shareStatus.textContent = T.fail + ' ' + url; });
+      } else { shareStatus.textContent = T.fail + ' ' + url; }
+    });
+  })();
+  </script>
+</body>
+</html>

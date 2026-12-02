@@ -36,6 +36,7 @@ Veröffentlichen = `git push origin main`. GitHub Pages baut automatisch (1–2 
 |---|---|
 | Startseiten | `index.html` (DE), `en/index.html` (EN) — Wörterbuch-i18n, EN-Text ist in die EN-Seite eingebacken |
 | Ratgeber (je DE + EN) | `boxen-alleine-trainieren` / `train-boxing-alone`, `boxsack-training-anfaenger` / `heavy-bag-training-beginners`, `schattenboxen-kombinationen` / `shadowboxing-combinations`, `kickboxen-training` / `kickboxing-training`, `muay-thai-training` / `muay-thai-training` |
+| Tools (je DE + EN) | `box-kombinationen-generator` / `boxing-combo-generator` (zufällige Combos nach Level, Ansage, Namen/Zahlen, URL-Presets) |
 | Timer (je DE + EN) | `box-timer` / `boxing-timer`, `muay-thai-timer`, `mma-timer`, `tabata-timer` (EN unter `/en/`) |
 | Sonstiges | `ratgeber.html` / `en/guides.html` (Hub), `ueber-uns.html` / `en/about.html`, `privacy.html` (clientseitig DE/EN), `legal.html` (Impressum + Nutzungsbedingungen) |
 | Technik | `sitemap.xml`, `robots.txt`, `llms.txt`, `CNAME`, `.nojekyll`, `fonts/`, `assets/`, `screenshots/` (PNG-Originale + ausgelieferte WebP), `og-image.png`, `reveal.html` (Intro-Animation, per robots gesperrt) |
@@ -67,6 +68,14 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - Indexierungsbericht: 19 indexiert, 8 nicht — alle erklärbar (http/www-Weiterleitungen, `/index.html`-Duplikat, tote Subdomains, `privacy.html` noch nicht gecrawlt). Der einzige echte Fehler (`/en/boxen-alleine-trainieren.html`, 404) ist behoben.
 - Marke „combat coach" Pos. ~4, CTR niedrig; hilft nur externe Reichweite (Instagram, Store-Eintrag, Erwähnungen), kein weiterer Code.
 - Search-Console-Zugriff ging über „Claude in Chrome" im eingeloggten Browser (Sitemap einreichen, URL-Prüfung → „Indexierung beantragen", ~10/Tag). Eingereicht: Sitemap am 25.10., Indexierung für `muay-thai-timer`, `mma-timer`, `ratgeber`.
+
+## 4b. Traffic- und Conversion-Runde (02.12.2026, GSC-Export bis 29.11.)
+
+- 3 Monate: 174 Klicks, ~6.150 Impressionen. Nov: 82 Klicks / 2.660 Impr. / Ø-Pos. 8,4 (Okt 55 / 1.840 / 11,1). Mobil Pos. 8,4, Desktop 16,6.
+- Titel/Descriptions sind ausgereizt; Engpass ist Position (EN Heavy Bag Pos. ~25, Timer 20–60) und die Umwandlung in Installs.
+- Neu: Smart App Banner (`apple-itunes-app`) auf allen Seiten, „App laden"-Button im Header aller Unterseiten, App-Hinweis unter dem Lead der 10 Ratgeber, Druck-/PDF-Funktion auf den Boxsack-Seiten („boxsack übungen pdf"), Kombinations-Generator (Anfragen „random boxing combo generator", „call out boxing", „shadow boxing combos game").
+- **Kampagnen-Tokens (`ct=`) je Platzierung** — in App Store Connect → App Analytics → Kampagnen auswertbar: `website-landingpage` (Startseiten), `website-header`, `website-guide-top`, `website-guide`, `website-timer`, `website-generator`, `website-page` (Hub/Über uns).
+- Auffällig: Konversations-Anfragen aus Googles KI-Modus („are any of the apps free", „welche davon ist kostenlos", „without paying subscription") → Free/Pro klar kommunizieren (FAQ „Ist Combat Coach kostenlos?" existiert).
 
 ## 5. Offene Aufgaben (nach Priorität)
 

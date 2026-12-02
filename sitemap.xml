@@ -82,6 +82,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/boxing-timer.html" />
   </url>
   <url>
+    <loc>https://combatcoach.org/box-kombinationen-generator.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/box-kombinationen-generator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/boxing-combo-generator.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/en/boxing-combo-generator.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/box-kombinationen-generator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/boxing-combo-generator.html" />
+  </url>
+  <url>
     <loc>https://combatcoach.org/muay-thai-timer.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
