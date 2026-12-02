@@ -214,6 +214,22 @@
     .nav-app{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);background:var(--red);border-radius:999px;padding:.42rem .9rem;margin-left:auto;margin-right:.6rem;white-space:nowrap}
     .nav-app:hover{text-decoration:none;filter:brightness(1.12)}
     @media(max-width:420px){.brand strong{display:none}}
+    .appbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;gap:.75rem;padding:.65rem .7rem .65rem .8rem;
+      border:1px solid var(--border-2);border-radius:18px;background:rgba(12,12,12,.94);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.5);
+      transform:translateY(140%);transition:transform .35s ease}
+    .appbar.is-on{transform:none}
+    .appbar img{width:38px;height:38px;border-radius:10px;flex:0 0 auto}
+    .appbar__txt{flex:1;min-width:0;font-size:.74rem;line-height:1.35;color:var(--cream-dim)}
+    .appbar__txt strong{display:block;font-size:.8rem;color:var(--cream)}
+    .appbar__go{flex:0 0 auto;background:var(--red);color:var(--cream);border-radius:999px;padding:.55rem .95rem;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+    .appbar__go:hover{text-decoration:none}
+    .appbar__x{flex:0 0 auto;background:none;border:0;color:var(--cream-faint);font-size:1.2rem;line-height:1;padding:.2rem .3rem;cursor:pointer}
+    @media(max-width:820px){.appbar{display:flex}body{padding-bottom:88px}}
+    @media print{.appbar{display:none!important}}
+    .done-cta{margin:1.2rem auto 0;max-width:520px;text-align:center;border:1px solid var(--red);border-radius:16px;padding:1rem 1.2rem;background:rgba(228,43,36,.07);font-size:.86rem;color:var(--cream-dim)}
+    .done-cta[hidden]{display:none}
+    .done-cta a{display:inline-block;margin-top:.6rem;background:var(--red);color:var(--cream);border-radius:999px;padding:.6rem 1.3rem;font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+    .done-cta a:hover{text-decoration:none}
   </style>
   <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -310,6 +326,7 @@
         </div>
         <p class="note" id="note"></p>
         <p class="note" id="share-status" role="status" aria-live="polite"></p>
+        <div class="done-cta" id="done-cta" hidden><p style="margin:0"><strong>Stark durchgezogen.</strong> Soll die nächste Einheit schon fertig geplant sein? Die Combat-Coach-App baut dir Trainingspläne, führt deine Runden und erklärt Techniken mit 3D-Lernvideos.</p><a href="https://apps.apple.com/app/apple-store/id6744414102?pt=127759282&ct=website-timer-done&mt=8" target="_blank" rel="noopener">Kostenlos im App Store laden</a></div>
       </section>
 
       <h2>Die Rundenformate im Muay Thai</h2>
@@ -494,6 +511,7 @@
       elClock.textContent = '0:00'; elCombo.innerHTML = '';
       elStart.textContent = T.start; keepAwake(false);
       stopLoop();
+      var dc = document.getElementById('done-cta'); if (dc) dc.hidden = false;
     }
     function loop() {
       if (!running || paused) return;
@@ -595,6 +613,35 @@
     readConfig();
     elClock.textContent = fmt(cfg.roundSec * 1000);
     elPhase.textContent = T.ready;
+  })();
+  </script>
+  <div class="appbar" id="appbar" role="complementary" aria-label="App">
+    <img src="/assets/logo-128.webp" alt="" width="128" height="127" />
+    <div class="appbar__txt"><strong>Combat Coach</strong><span id="appbar-sub">Kostenlose App · Combos per Ansage</span></div>
+    <a class="appbar__go" id="appbar-go" href="https://apps.apple.com/app/apple-store/id6744414102?pt=127759282&ct=website-stickybar&mt=8" target="_blank" rel="noopener">Laden</a>
+    <button class="appbar__x" id="appbar-x" type="button" aria-label="Schließen">&times;</button>
+  </div>
+  <script>
+  (function () {
+    var bar = document.getElementById('appbar'); if (!bar) return;
+    var ua = navigator.userAgent || '', KEY = 'cc_appbar_closed';
+    try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+    // iOS-Safari zeigt oben schon den Smart App Banner - dort keine zweite Leiste
+    if (/iPhone|iPad|iPod/.test(ua) && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|GSA|Instagram|FBAN|FBAV/.test(ua)) return;
+    if (/Android/.test(ua)) {
+      document.getElementById('appbar-sub').textContent = 'Android-Version kommt bald';
+      var go = document.getElementById('appbar-go');
+      go.textContent = 'Warteliste'; go.href = '/#download'; go.removeAttribute('target');
+    }
+    var shown = false;
+    function check() {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      if (!shown && h > 0 && scrollY / h > 0.25) { shown = true; bar.classList.add('is-on'); removeEventListener('scroll', check); }
+    }
+    addEventListener('scroll', check, { passive: true });
+    document.getElementById('appbar-x').addEventListener('click', function () {
+      bar.classList.remove('is-on'); try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    });
   })();
   </script>
 </body>

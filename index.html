@@ -346,6 +346,10 @@
     .hero__actions { margin-top: 2.4rem; display: flex; flex-wrap: wrap; gap: 0.9rem; }
 
     /* Emblem: schwebt sanft, mit weichem Glow + rotierendem Licht-Ring */
+    .hero__visual { justify-self:center; position:relative; }
+    .hero__visual::before { content:""; position:absolute; inset:8% -18%; background:radial-gradient(closest-side, rgba(228,43,36,.32), transparent 70%); filter:blur(18px); z-index:-1; }
+    .hero .hero__phone { width:min(270px,62vw); }
+    .hero__note { margin-top:1rem; font-size:.74rem; letter-spacing:.06em; color:var(--cream-faint); }
     .hero__emblem { justify-self: center; width: min(300px, 72vw); aspect-ratio: 1; position: relative; display: grid; place-items: center; }
     .hero__emblem::before { /* weicher Glow-Ring */
       content: ""; position: absolute; inset: 0; border-radius: 50%;
@@ -681,9 +685,10 @@
           <a href="https://apps.apple.com/app/apple-store/id6744414102?pt=127759282&ct=website-landingpage&mt=8" class="btn btn--primary" target="_blank" rel="noopener" data-i18n="hero.try">Im App Store laden</a>
           <a href="#features" class="btn btn--ghost" data-i18n="hero.explore">Funktionen entdecken</a>
         </div>
+        <p class="hero__note" data-i18n="hero.note">Kostenlos laden · iPhone · Android folgt in Kürze</p>
       </div>
-      <div class="hero__emblem reveal">
-        <img src="CombatCoach_Avata_Logo.png" alt="Combat Coach Boxer-Avatar" width="333" height="331" />
+      <div class="hero__visual reveal">
+        <div class="phone phone--img hero__phone"><div class="phone__screen"><img src="/screenshots/combosim.webp" alt="ComboSim in der Combat-Coach-App: Kombinationen werden angesagt" width="640" height="1387" fetchpriority="high" /></div></div>
       </div>
     </div>
     <a href="#features" class="hero__scroll" aria-label="Nach unten scrollen"><span></span></a>
@@ -776,6 +781,7 @@
           <div class="acc__body">
             <div class="acc__grid">
               <div><p data-i18n="f.spar.body">Der Bereich Sparring hat zwei Modi. Im Sparring reagierst du auf angesagte Kombinationen, ohne festes Muster — wie in einer echten Runde. In den Technique Rounds nimmst du dir eine Technik oder Kombination vor und wiederholst sie Runde für Runde, bis sie sitzt.</p></div>
+              <div class="phone phone--img"><div class="phone__screen"><img src="/screenshots/sparring_de.webp" alt="Sparring in Combat Coach: Kampf-Presets wie Title Fight, Pro Fight und K-1 Fight" loading="lazy" decoding="async" width="640" height="1391" /></div></div>
             </div>
           </div>
         </details>
@@ -1205,6 +1211,7 @@
         "hero.sub": "„Jab, Cross, Low Kick“ — du reagierst. Combat Coach übernimmt die Rolle deines Trainers: sagt Kombinationen an, führt deine Runden und treibt dich an.",
         "hero.explore": "Funktionen entdecken",
         "hero.try": "Im App Store laden",
+        "hero.note": "Kostenlos laden · iPhone · Android folgt in Kürze",
         "aud.beginners": "Für Einsteiger",
         "aud.pros": "Profis",
         "aud.coaches": "&amp; Coaches",
@@ -1354,6 +1361,7 @@
         "hero.sub": "“Jab, cross, low kick” — you react. Combat Coach takes over your trainer's job: calling combinations, running your rounds and pushing your pace.",
         "hero.explore": "Explore Features",
         "hero.try": "Download on the App Store",
+        "hero.note": "Free download · iPhone · Android coming soon",
         "aud.beginners": "For Beginners",
         "aud.pros": "Professionals",
         "aud.coaches": "&amp; Coaches",
