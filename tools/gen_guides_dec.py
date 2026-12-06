@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Erzeugt die Ratgeber aus der SEO-Runde Dezember 2026 (DE + EN):
+- muay-thai-kombinationen.html / en/muay-thai-combinations.html
+- mma-striking-training.html / en/mma-striking-training.html
+
+Nutzt Kopf/Footer/CSS von tools/gen_technique_pages.py (gleiches Aussehen wie die Technik-Seiten).
+Aufruf: python3 tools/gen_guides_dec.py   (ueberschreibt die Zielseiten - Texte hier aendern)
+"""
+import html
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gen_technique_pages as g  # noqa: E402
+
+ROOT = g.ROOT
+SITE = g.SITE
+
+
+def table(head, rows):
+    th = "".join(f"<th>{h}</th>" for h in head)
+    tr = "\n".join("          <tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f"""      <div class="table-wrap"><table class="workout">
+        <thead><tr>{th}</tr></thead>
+        <tbody>
+{tr}
+        </tbody>
+      </table></div>
+"""
+
+
+def build(lang, d, other_slug, shells, hub_name):
+    l = g.L[lang]
+    crumbs = [("Combat Coach", SITE + l["home"]), (hub_name, SITE + l["guides"]), (d["crumb"], g.url(lang, d["slug"]))]
+    art, faq, bc = g.article_ld(lang, d, crumbs)
+    ld = {"@context": "https://schema.org", "@graph": [art, faq, bc]}
+    css, tail = shells[lang]
+    de_url = g.url("de", d["slug"] if lang == "de" else other_slug)
+    en_url = g.url("en", other_slug if lang == "de" else d["slug"])
+    page = g.head(lang, d, en_url, de_url, ld, css)
+    toc = "\n".join(f'          <li><a href="#{g.slugify(h)}">{html.escape(h, quote=False)}</a></li>' for h, _ in d["sections"])
+    toc += f'\n          <li><a href="#{g.slugify(l["faq"])}">{l["faq"]}</a></li>'
+    body = "\n".join(f'      <h2 id="{g.slugify(h)}">{html.escape(h, quote=False)}</h2>\n{c}' for h, c in d["sections"])
+    by_of = "von" if lang == "de" else "of"
+    page += f"""
+  <article>
+    <div class="container">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="{l['home']}">Combat Coach</a> / <a href="{l['guides']}">{hub_name}</a> / {html.escape(d['crumb'], quote=False)}</nav>
+      <h1>{d['h1']}</h1>
+      <p class="byline">{l['byline_pre']} <a href="{l['about']}">{l['founder']}</a> {by_of} Combat Coach · {l['updated']}</p>
+      <p class="lead">{d['lead']}</p>
+      <p class="app-strip">{d['strip'].format(u=g.APP.format(ct='website-guide-top'))}</p>
+
+      <nav class="toc" aria-label="{l['toc']}">
+        <p class="toc__title">{l['toc']}</p>
+        <ol>
+{toc}
+        </ol>
+      </nav>
+
+{body}
+
+      <h2 id="{g.slugify(l['faq'])}">{l['faq']}</h2>
+{g.faq_html(d)}
+
+      <p><strong>{l['read_next']}:</strong> {d['read_next']}</p>
+
+      <div class="cta-box">
+        <img src="/assets/logo-128.webp" alt="Combat Coach" width="128" height="127" />
+        <h2>{d['cta_h']}</h2>
+        <p>{d['cta_p']}</p>
+        <a href="{g.APP.format(ct='website-guide')}" class="btn" target="_blank" rel="noopener">{l['cta_btn']}</a>
+      </div>
+    </div>
+  </article>
+
+"""
+    page += tail
+    return page
+
+
+# ---------------------------------------------------------------------------
+# Muay-Thai-Kombinationen
+# ---------------------------------------------------------------------------
+GEN_DE = "/box-kombinationen-generator.html?sport=muaythai&level={}"
+GEN_EN = "/en/boxing-combo-generator.html?sport=muaythai&level={}"
+
+MT_DE = dict(
+    slug="muay-thai-kombinationen.html", crumb="Muay-Thai-Kombinationen",
+    title="Muay-Thai-Kombinationen: 20 Combos für Sack & Pratzen",
+    desc="20 Muay-Thai-Kombinationen nach Ziel sortiert: Low Kick vorbereiten, Teep, Körpertreffer, Ellbogen & Knie, Konter – jeweils mit Erklärung und Ansage.",
+    h1='<span class="accent">Muay-Thai-Kombinationen</span>: 20 Combos nach Ziel sortiert',
+    lead="Gute Muay-Thai-Kombinationen verbinden <strong>Schläge, Tritte, Knie und Ellbogen</strong> so, dass eine Technik die nächste vorbereitet: Die Hände ziehen die Deckung hoch, der Kick trifft darunter. Hier sind 20 Kombinationen, sortiert nach dem, was sie erreichen sollen – mit kurzer Erklärung, warum sie funktionieren.",
+    strip='Combos auf Ansage statt ablesen: <a href="{u}" target="_blank" rel="noopener">Combat Coach kostenlos im App Store laden</a> – oder sofort im Browser mit dem <a href="/box-kombinationen-generator.html?sport=muaythai&level=beginner">Kombinations-Generator</a>.',
+    sections=[
+        ("Die Notation", "<p>Schläge werden wie im Boxen nummeriert, alles andere mit Namen. So stehen die Kombinationen auch im <a href=\"/box-kombinationen-generator.html?sport=muaythai&level=beginner\">Kombinations-Generator</a>:</p>\n" + table(
+            ["Kürzel", "Technik"],
+            [["1", "Jab (Führhand)"], ["2", "Cross (Schlaghand)"], ["3", "Haken der Führhand"], ["Low Kick", "Roundhouse auf Oberschenkel oder Wade"], ["Body Kick", "Roundhouse zum Körper"], ["High Kick", "Roundhouse zum Kopf"], ["Teep", "Stoßtritt mit der Fußsohle"], ["Ellbogen / Knie", "Nahdistanz-Techniken"]])
+         + "<p>Alle Kombinationen sind für die Rechtsauslage (linker Fuß vorn) beschrieben. In der Linksauslage tauschst du die Seiten.</p>\n"),
+        ("Low Kick vorbereiten", "<p>Der Low Kick trifft am besten, wenn der Gegner gerade auf Schläge reagiert. Deshalb kommt er fast immer <strong>am Ende</strong> einer Handkombination.</p>\n" + table(
+            ["Kombination", "Warum sie funktioniert"],
+            [["1 – 2 – Low Kick", "Der Klassiker: Der Cross dreht deine Hüfte, das hintere Bein ist danach geladen und tritt durch."],
+             ["1 – 2 – 3 – Low Kick", "Nach dem Haken liegt das Gewicht auf dem vorderen Bein – der Low Kick mit dem hinteren Bein kommt wie von selbst."],
+             ["1 – Low Kick", "Kurz und schnell: Der Jab nimmt die Sicht, der Kick folgt ohne Pause."],
+             ["2 – Low Kick (vorderes Bein)", "Gegenläufige Drehung: Der Cross dreht die Hüfte in die eine Richtung, der Kick mit dem vorderen Bein in die andere."],
+             ["Teep – 2 – Low Kick", "Der Teep stoppt den Gegner, der Cross zieht seine Deckung hoch, der Low Kick trifft darunter."]])),
+        ("Mit dem Teep arbeiten", "<p>Der Teep ist der Jab des Muay Thai: Er hält Distanz, bricht den Rhythmus und öffnet die Deckung für alles, was danach kommt.</p>\n" + table(
+            ["Kombination", "Warum sie funktioniert"],
+            [["Teep – Teep", "Der erste stoppt, der zweite schiebt nach – trainiert Gleichgewicht auf einem Bein."],
+             ["1 – Teep", "Der Jab lenkt nach oben ab, der Teep trifft in den Bauch."],
+             ["Teep – 1 – 2", "Teep zum Distanz-Messen, danach mit den Händen hinterher."],
+             ["Teep – Body Kick", "Erst wegschieben, dann im richtigen Abstand mit dem Schienbein treffen."]])),
+        ("Zum Körper", "<p>Treffer zum Körper ermüden und lassen die Deckung sinken – danach öffnet sich der Kopf.</p>\n" + table(
+            ["Kombination", "Warum sie funktioniert"],
+            [["2 – Body Kick (vorderes Bein)", "Wie beim Low Kick: Der Cross lädt die Gegendrehung für den Kick mit dem vorderen Bein."],
+             ["1 – 2 – Body Kick", "Die Hände ziehen die Arme hoch, der Kick trifft unter den Ellbogen."],
+             ["Body Kick – 2", "Der Gegner senkt nach dem Kick den Arm – der Cross geht über die Deckung."],
+             ["1 – 2 – High Kick", "Für Fortgeschrittene: Nach zwei Treffern zur Mitte rechnet der Gegner nicht mit dem Kopf."]])),
+        ("Ellbogen und Knie in der Nahdistanz", "<p>Wenn die Distanz zu kurz für Kicks ist, entscheiden Ellbogen und Knie. Am Sack mit Bedacht üben – beide Techniken verzeihen schlechte Ausführung nicht.</p>\n" + table(
+            ["Kombination", "Warum sie funktioniert"],
+            [["1 – 2 – Ellbogen", "Die Geraden bringen dich nah heran, der Ellbogen schließt in der kürzesten Distanz ab."],
+             ["3 – Ellbogen", "Aus dem Haken heraus ist der Ellbogen der nächste, noch kürzere Weg."],
+             ["1 – 2 – Knie", "Aus der Schlagdistanz einen halben Schritt vor, dann das Knie aus der Hüfte."],
+             ["Ellbogen – Knie", "Reine Nahdistanz: Der Ellbogen bricht die Deckung, das Knie geht zur Mitte."]])),
+        ("Konter", "<p>Konter trainierst du alleine als Bewegungsablauf: erst die Verteidigung, dann sofort die Antwort. Das Timing gegen echte Angriffe kommt nur mit Partner.</p>\n" + table(
+            ["Kombination", "Warum sie funktioniert"],
+            [["Check – Low Kick", "Nach dem Abblocken eines Low Kicks mit dem Schienbein steht der Gegner kurz auf einem Bein."],
+             ["Parade – 2 – Low Kick", "Jab des Gegners zur Seite lenken, mit dem Cross antworten und mit dem Kick abschließen."],
+             ["Zurücklehnen – Body Kick", "Dem Schlag nach hinten ausweichen; das Gewicht liegt hinten und lädt den Kick."]])),
+        ("So trainierst du die Kombinationen", "<p>Nimm dir pro Runde eine Gruppe vor – etwa nur Low-Kick-Setups – und schlag jede Kombination zuerst langsam, dann im Wettkampftempo. Ein bewährter Aufbau mit dem <a href=\"/muay-thai-timer.html?rounds=5&rest=60\">Muay-Thai-Timer</a>:</p>\n" + table(
+            ["Runde", "Inhalt"],
+            [["1", "Schattenboxen: Low Kick vorbereiten"], ["2", "Schattenboxen: Teep und Körper"], ["3", "Sack: alle Kombinationen gemischt"], ["4", "Sack: Ellbogen und Knie"], ["5", "Auf Ansage: Generator auf Mittel"]])
+         + "<p>Für die letzte Runde lässt du dir die Kombinationen zufällig ansagen – auf <a href=\"" + GEN_DE.format("beginner") + "\">Einsteiger</a>, <a href=\"" + GEN_DE.format("intermediate") + "\">Mittel</a> oder <a href=\"" + GEN_DE.format("advanced") + "\">Fortgeschritten</a>. Wie der Roundhouse Kick selbst sauber aussieht, zeigt die <a href=\"/roundhouse-kick-technik.html\">Roundhouse-Kick-Technik im 3D-Video</a>.</p>\n"),
+    ],
+    faq=[
+        ("Welche Muay-Thai-Kombination sollte man zuerst lernen?",
+         "Jab – Cross – Low Kick. Sie verbindet Hände und Beine, trainiert die Hüftdrehung und ist die Grundlage für fast alle weiteren Kombinationen."),
+        ("Warum endet eine Muay-Thai-Kombination oft mit einem Kick?",
+         "Nach den Schlägen ist die Deckung des Gegners oben beschäftigt, der Kick trifft darunter. Außerdem vergrößert ein Kick die Distanz, sodass du nach der Kombination nicht im Gegenangriff stehst."),
+        ("Kann man Muay-Thai-Kombinationen alleine trainieren?",
+         "Ja, als Schattenboxen und am Sack. Am besten lässt du sie dir ansagen, damit du reagierst statt abzulesen. Konter und Clinch brauchen langfristig einen Partner."),
+    ],
+    read_next='<a href="/muay-thai-training.html">Muay Thai lernen</a> · <a href="/roundhouse-kick-technik.html">Roundhouse Kick im 3D-Video</a> · <a href="/muay-thai-timer.html">Muay-Thai-Timer</a> · <a href="/kickboxen-training.html">Kickboxen für Anfänger</a>',
+    cta_h="Muay Thai mit Ansage",
+    cta_p="Combat Coach sagt dir Muay-Thai-Kombinationen mit Kicks, Knien und Ellbogen an und führt deine Runden – zu Hause, am Sack oder im Gym. Jetzt im App Store, Android folgt bald.",
+)
+
+MT_EN = dict(
+    slug="muay-thai-combinations.html", crumb="Muay Thai combos",
+    title="Muay Thai Combos: 20 Combinations for Bag & Pads",
+    desc="20 Muay Thai combinations sorted by goal: setting up the low kick, teeps, body shots, elbows & knees and counters – each with an explanation and callouts.",
+    h1='<span class="accent">Muay Thai combos</span>: 20 combinations sorted by goal',
+    lead="Good Muay Thai combinations link <strong>punches, kicks, knees and elbows</strong> so that one technique sets up the next: the hands draw the guard up, the kick lands underneath. Here are 20 combinations sorted by what they're meant to achieve – each with a short explanation of why it works.",
+    strip='Combos called out instead of read off a list: <a href="{u}" target="_blank" rel="noopener">get Combat Coach free on the App Store</a> – or start right now in your browser with the <a href="/en/boxing-combo-generator.html?sport=muaythai&level=beginner">combo generator</a>.',
+    sections=[
+        ("The notation", "<p>Punches are numbered as in boxing, everything else is named. That's also how the combinations appear in the <a href=\"/en/boxing-combo-generator.html?sport=muaythai&level=beginner\">combo generator</a>:</p>\n" + table(
+            ["Code", "Technique"],
+            [["1", "Jab (lead hand)"], ["2", "Cross (rear hand)"], ["3", "Lead hook"], ["Low kick", "Roundhouse to the thigh or calf"], ["Body kick", "Roundhouse to the body"], ["High kick", "Roundhouse to the head"], ["Teep", "Push kick with the sole of the foot"], ["Elbow / knee", "Close-range techniques"]])
+         + "<p>All combinations are described for an orthodox stance (left foot forward). In southpaw, switch sides.</p>\n"),
+        ("Setting up the low kick", "<p>The low kick lands best when your opponent is busy reacting to punches. That's why it almost always comes <strong>at the end</strong> of a hand combination.</p>\n" + table(
+            ["Combination", "Why it works"],
+            [["1 – 2 – low kick", "The classic: the cross turns your hips, leaving the rear leg loaded to kick through."],
+             ["1 – 2 – 3 – low kick", "After the hook your weight sits on the lead leg – the rear-leg low kick comes almost by itself."],
+             ["1 – low kick", "Short and fast: the jab blocks the view, the kick follows without a pause."],
+             ["2 – low kick (lead leg)", "Opposite rotation: the cross turns the hips one way, the lead-leg kick turns them back."],
+             ["Teep – 2 – low kick", "The teep stops your opponent, the cross draws the guard up, the low kick lands underneath."]])),
+        ("Working with the teep", "<p>The teep is the jab of Muay Thai: it keeps distance, breaks rhythm and opens the guard for whatever comes next.</p>\n" + table(
+            ["Combination", "Why it works"],
+            [["Teep – teep", "The first one stops, the second pushes on – and trains your balance on one leg."],
+             ["1 – teep", "The jab draws attention up, the teep lands in the stomach."],
+             ["Teep – 1 – 2", "Teep to measure the distance, then follow with the hands."],
+             ["Teep – body kick", "Push away first, then land with the shin at exactly the right range."]])),
+        ("To the body", "<p>Body shots drain your opponent and bring the guard down – then the head opens up.</p>\n" + table(
+            ["Combination", "Why it works"],
+            [["2 – body kick (lead leg)", "As with the low kick: the cross loads the counter-rotation for the lead-leg kick."],
+             ["1 – 2 – body kick", "The hands draw the arms up, the kick lands under the elbow."],
+             ["Body kick – 2", "Your opponent drops the arm after the kick – the cross goes over the guard."],
+             ["1 – 2 – high kick", "For advanced fighters: after two shots to the middle, your opponent doesn't expect the head kick."]])),
+        ("Elbows and knees at close range", "<p>When the range is too short for kicks, elbows and knees decide it. Practise them carefully on the bag – both punish sloppy technique.</p>\n" + table(
+            ["Combination", "Why it works"],
+            [["1 – 2 – elbow", "The straights bring you close, the elbow finishes at the shortest range."],
+             ["3 – elbow", "From the hook, the elbow is the next and even shorter path."],
+             ["1 – 2 – knee", "Half a step in from punching range, then the knee from the hips."],
+             ["Elbow – knee", "Pure close range: the elbow breaks the guard, the knee goes to the middle."]])),
+        ("Counters", "<p>On your own, you drill counters as a movement pattern: defence first, then the answer straight away. Timing against real attacks only comes with a partner.</p>\n" + table(
+            ["Combination", "Why it works"],
+            [["Check – low kick", "After checking a low kick with your shin, your opponent is briefly on one leg."],
+             ["Parry – 2 – low kick", "Deflect your opponent's jab, answer with the cross and finish with the kick."],
+             ["Lean back – body kick", "Slip the punch backwards; your weight is on the rear leg and loads the kick."]])),
+        ("How to train these combos", "<p>Pick one group per round – say only low-kick set-ups – and throw each combination slowly first, then at fight pace. A proven structure with the <a href=\"/en/muay-thai-timer.html?rounds=5&rest=60\">Muay Thai timer</a>:</p>\n" + table(
+            ["Round", "Content"],
+            [["1", "Shadowboxing: setting up the low kick"], ["2", "Shadowboxing: teep and body"], ["3", "Bag: all combinations mixed"], ["4", "Bag: elbows and knees"], ["5", "On command: generator on intermediate"]])
+         + "<p>For the last round, have the combinations called out at random – on <a href=\"" + GEN_EN.format("beginner") + "\">beginner</a>, <a href=\"" + GEN_EN.format("intermediate") + "\">intermediate</a> or <a href=\"" + GEN_EN.format("advanced") + "\">advanced</a>. For what a clean roundhouse kick looks like, see the <a href=\"/en/roundhouse-kick-technique.html\">roundhouse kick technique in 3D video</a>.</p>\n"),
+    ],
+    faq=[
+        ("Which Muay Thai combo should you learn first?",
+         "Jab – cross – low kick. It links hands and legs, trains the hip rotation and is the basis for almost every other combination."),
+        ("Why do Muay Thai combos often end with a kick?",
+         "After the punches your opponent's guard is busy up high, so the kick lands underneath. A kick also increases the distance, so you aren't standing in the counter after the combination."),
+        ("Can you train Muay Thai combos alone?",
+         "Yes, as shadowboxing and on the bag. Ideally have them called out so you react instead of reading. Counters and the clinch need a partner in the long run."),
+    ],
+    read_next='<a href="/en/muay-thai-training.html">Muay Thai for beginners</a> · <a href="/en/roundhouse-kick-technique.html">Roundhouse kick in 3D video</a> · <a href="/en/muay-thai-timer.html">Muay Thai timer</a> · <a href="/en/kickboxing-training.html">Kickboxing for beginners</a>',
+    cta_h="Muay Thai with callouts",
+    cta_p="Combat Coach calls out Muay Thai combinations with kicks, knees and elbows and runs your rounds – at home, on the bag or in the gym. Now on the App Store, Android coming soon.",
+)
+
+
+# ---------------------------------------------------------------------------
+# MMA-Striking (App deckt nur Striking ab - kein Grappling versprechen!)
+# ---------------------------------------------------------------------------
+MMA_DE = dict(
+    slug="mma-striking-training.html", crumb="MMA-Striking",
+    title="MMA-Striking zu Hause trainieren: Stellung, Combos, Plan",
+    desc="MMA-Striking zu Hause trainieren: was anders ist als im Boxen, Stellung, 10 Kombinationen mit Level Change und ein 3×5-Minuten-Plan mit MMA-Timer.",
+    h1='<span class="accent">MMA-Striking</span> zu Hause trainieren',
+    lead="MMA-Striking ist nicht einfach Boxen mit Kicks. Kleine Handschuhe, die Gefahr von Takedowns und gefangene Kicks verändern Stellung, Deckung und Kombinationen. Den <strong>Stand-up</strong> – Schläge, Kicks, Knie, Ellbogen, Ausweichen – kannst du zu Hause gut trainieren. <strong>Ringen, Bodenkampf und Clinch-Arbeit</strong> brauchen einen Partner und ein Gym.",
+    strip='Schläge und Kicks auf Ansage, Runden im MMA-Format: <a href="{u}" target="_blank" rel="noopener">Combat Coach kostenlos im App Store laden</a> – oder sofort im Browser mit dem <a href="/mma-timer.html">MMA-Timer</a>.',
+    sections=[
+        ("Was MMA-Striking anders macht", "<ul><li><strong>Kleine Handschuhe:</strong> Mit 4-Unzen-Handschuhen kannst du dich nicht hinter den Fäusten verstecken wie im Boxen. Kopfbewegung und Distanz werden wichtiger.</li><li><strong>Takedown-Gefahr:</strong> Jeder Schlag und jeder Kick kann mit einem Takedown beantwortet werden. Deshalb stehst du etwas breiter und bleibst nach Kombinationen nicht mit dem Gewicht vorn hängen.</li><li><strong>Gefangene Kicks:</strong> Ein hoher, langsamer Kick wird gefangen. Low Kicks und Kicks am Ende einer Handkombination sind sicherer.</li><li><strong>Level Change:</strong> Das Absenken der Hüfte, als würdest du zum Takedown ansetzen, ist eine Finte, die die Hände des Gegners nach unten zieht.</li></ul>\n"),
+        ("Die Stellung im MMA", "<p>Die Grundprinzipien sind dieselben wie in der <a href=\"/boxstellung.html\">Boxstellung</a>: Kinn unten, Hände oben, Gewicht auf den Ballen. Die Unterschiede:</p><ul><li>Die Füße stehen etwas breiter und das Gewicht etwas tiefer, damit du einen Takedown abfangen kannst.</li><li>Die Hände sind etwas weiter vorn, um Distanz zu kontrollieren und Griffe abzuwehren.</li><li>Die Hüfte bleibt beweglich – aus der Stellung musst du jederzeit nach hinten absprawlen können.</li></ul>\n"),
+        ("10 MMA-Kombinationen für den Stand-up", "<p>Die Kombinationen nutzen Schläge, Kicks, Knie und Level Changes. Level Change und Sprawl übst du als Bewegung ohne Partner.</p>\n" + table(
+            ["Kombination", "Wofür"],
+            [["1 – 2 – Low Kick", "Das Fundament: Hände oben ablenken, Bein unten treffen."],
+             ["1 – 2 – Level Change", "Die Finte zum Takedown zieht die Hände nach unten."],
+             ["Level Change – 2", "Nach der Finte ist der Kopf offen – Cross darüber."],
+             ["1 – 2 – 3 – Sprawl", "Nach der Kombination sofort die Hüfte zurück, falls der Gegner reinschießt."],
+             ["2 – Body Kick (vorderes Bein)", "Gegenläufige Drehung, Kick am Ende statt am Anfang."],
+             ["1 – Knie", "Der Jab misst die Distanz, das Knie trifft den Gegner, der reinkommt."],
+             ["1 – 2 – Ellbogen", "Aus der Schlagdistanz in die Nahdistanz und mit dem Ellbogen abschließen."],
+             ["Teep – 1 – 2", "Der Stoßtritt stoppt den Druck nach vorn, die Hände folgen."],
+             ["Ducken – 3 – 2", "Unter dem Schlag durch, mit Haken und Cross antworten."],
+             ["Low Kick – 1 – 2 – Seitschritt", "Treffen und aus der Linie gehen, statt geradeaus stehen zu bleiben."]])),
+        ("3 × 5 Minuten: dein MMA-Striking-Plan", "<p>MMA-Runden dauern 5 Minuten. Starte mit 3 Runden und 1 Minute Pause im <a href=\"/mma-timer.html\">MMA-Timer</a>:</p>\n" + table(
+            ["Runde", "Inhalt"],
+            [["1", "Schattenboxen: nur Schläge und Kicks, viel Bewegung zur Seite"],
+             ["2", "Schattenboxen: nach jeder Kombination ein Level Change oder Sprawl"],
+             ["3", "Sack: Knie, Ellbogen und Low Kicks, letzte Minute Vollgas"]])
+         + "<p>Fortgeschrittene steigern auf 5 Runden – das Format eines Titelkampfs. Wie lange MMA-Runden in Wettkämpfen dauern, steht im Ratgeber <a href=\"/rundenzeiten-boxen.html\">Rundenzeiten</a>.</p>\n"),
+        ("Was du alleine nicht trainieren kannst", "<p>Ringen, Takedowns, Bodenkampf und Clinch-Kontrolle lernst du nur mit Partner und Trainer. Zu Hause kannst du die Bewegungen vorbereiten – Sprawl, Level Change, Aufstehen – und deine Kondition aufbauen. Wer MMA ernsthaft betreiben will, braucht dafür ein Gym. Combat Coach deckt bewusst nur den Stand-up ab.</p>\n"),
+    ],
+    faq=[
+        ("Kann man MMA zu Hause lernen?",
+         "Den Stand-up teilweise: Schläge, Kicks, Knie, Ellbogen und Bewegungen wie Sprawl und Level Change. Ringen und Bodenkampf brauchen einen Partner und ein Gym."),
+        ("Ist MMA-Striking anders als Kickboxen?",
+         "Ja. Wegen der kleinen Handschuhe und der Takedown-Gefahr stehst du breiter, arbeitest mehr mit Kopfbewegung und setzt Kicks vorsichtiger ein, weil sie gefangen werden können."),
+        ("Eignet sich Combat Coach für MMA?",
+         "Für das Striking ja: Die App sagt dir Schläge, Kicks, Knie und Ellbogen an und führt Runden im MMA-Format. Grappling und Bodenkampf deckt sie nicht ab."),
+    ],
+    read_next='<a href="/mma-timer.html">MMA-Timer</a> · <a href="/muay-thai-kombinationen.html">Muay-Thai-Kombinationen</a> · <a href="/box-techniken.html">Techniken im 3D-Video</a> · <a href="/kickboxen-training.html">Kickboxen für Anfänger</a>',
+    cta_h="Dein Stand-up mit Ansage",
+    cta_p="Combat Coach sagt dir Schläge, Kicks, Knie und Ellbogen an und führt deine Runden – auch im 5-Minuten-Format. Jetzt im App Store, Android folgt bald.",
+)
+
+MMA_EN = dict(
+    slug="mma-striking-training.html", crumb="MMA striking",
+    title="MMA Striking at Home: Stance, Combos and a Plan",
+    desc="Train MMA striking at home: what's different from boxing, the stance, 10 combinations with level changes and a 3×5-minute plan with an MMA timer.",
+    h1='Train <span class="accent">MMA striking</span> at home',
+    lead="MMA striking isn't just boxing with kicks. Small gloves, the threat of takedowns and caught kicks change your stance, guard and combinations. You can train the <strong>stand-up</strong> – punches, kicks, knees, elbows, head movement – well at home. <strong>Wrestling, ground fighting and clinch work</strong> need a partner and a gym.",
+    strip='Punches and kicks called out, rounds in MMA format: <a href="{u}" target="_blank" rel="noopener">get Combat Coach free on the App Store</a> – or start right now in your browser with the <a href="/en/mma-timer.html">MMA timer</a>.',
+    sections=[
+        ("What makes MMA striking different", "<ul><li><strong>Small gloves:</strong> with 4 oz gloves you can't hide behind your fists like in boxing. Head movement and distance matter more.</li><li><strong>Takedown threat:</strong> any punch or kick can be answered with a takedown. So you stand a little wider and don't stay leaning forward after combinations.</li><li><strong>Caught kicks:</strong> a high, slow kick gets caught. Low kicks and kicks at the end of a hand combination are safer.</li><li><strong>Level change:</strong> dropping your hips as if shooting for a takedown is a feint that pulls your opponent's hands down.</li></ul>\n"),
+        ("The MMA stance", "<p>The principles are the same as in the <a href=\"/en/boxing-stance.html\">boxing stance</a>: chin down, hands up, weight on the balls of your feet. The differences:</p><ul><li>Feet a little wider and weight a little lower, so you can stop a takedown.</li><li>Hands a little further forward to control distance and fight off grips.</li><li>Hips stay mobile – from your stance you must be able to sprawl back at any time.</li></ul>\n"),
+        ("10 MMA combinations for the stand-up", "<p>The combinations use punches, kicks, knees and level changes. You practise the level change and sprawl as movements without a partner.</p>\n" + table(
+            ["Combination", "What it's for"],
+            [["1 – 2 – low kick", "The foundation: distract up high, hit the leg down low."],
+             ["1 – 2 – level change", "The takedown feint pulls the hands down."],
+             ["Level change – 2", "After the feint the head is open – cross over the top."],
+             ["1 – 2 – 3 – sprawl", "Hips back straight after the combination, in case your opponent shoots."],
+             ["2 – body kick (lead leg)", "Opposite rotation, kick at the end instead of the start."],
+             ["1 – knee", "The jab measures the distance, the knee meets an opponent coming in."],
+             ["1 – 2 – elbow", "From punching range into close range, finishing with the elbow."],
+             ["Teep – 1 – 2", "The push kick stops forward pressure, the hands follow."],
+             ["Duck – 3 – 2", "Under the punch, answer with hook and cross."],
+             ["Low kick – 1 – 2 – side step", "Land and step off the line instead of standing straight in front."]])),
+        ("3 × 5 minutes: your MMA striking plan", "<p>MMA rounds last 5 minutes. Start with 3 rounds and 1 minute of rest on the <a href=\"/en/mma-timer.html\">MMA timer</a>:</p>\n" + table(
+            ["Round", "Content"],
+            [["1", "Shadowboxing: punches and kicks only, lots of lateral movement"],
+             ["2", "Shadowboxing: a level change or sprawl after every combination"],
+             ["3", "Bag: knees, elbows and low kicks, last minute all out"]])
+         + "<p>Advanced fighters build up to 5 rounds – the championship format. How long MMA rounds last in competition is covered in <a href=\"/en/boxing-round-length.html\">round times for every sport</a>.</p>\n"),
+        ("What you can't train alone", "<p>Wrestling, takedowns, ground fighting and clinch control only come with a partner and a coach. At home you can prepare the movements – sprawl, level change, getting up – and build your conditioning. If you're serious about MMA, you'll need a gym for that. Combat Coach deliberately covers the stand-up only.</p>\n"),
+    ],
+    faq=[
+        ("Can you learn MMA at home?",
+         "The stand-up partly: punches, kicks, knees, elbows and movements like the sprawl and level change. Wrestling and ground fighting need a partner and a gym."),
+        ("Is MMA striking different from kickboxing?",
+         "Yes. Because of the small gloves and the takedown threat you stand wider, rely more on head movement and kick more carefully, since kicks can be caught."),
+        ("Is Combat Coach suitable for MMA?",
+         "For striking, yes: the app calls out punches, kicks, knees and elbows and runs rounds in MMA format. It doesn't cover grappling or ground fighting."),
+    ],
+    read_next='<a href="/en/mma-timer.html">MMA timer</a> · <a href="/en/muay-thai-combinations.html">Muay Thai combos</a> · <a href="/en/boxing-techniques.html">Techniques in 3D video</a> · <a href="/en/kickboxing-training.html">Kickboxing for beginners</a>',
+    cta_h="Your stand-up with callouts",
+    cta_p="Combat Coach calls out punches, kicks, knees and elbows and runs your rounds – including the 5-minute format. Now on the App Store, Android coming soon.",
+)
+
+
+def main():
+    shells = {"de": g.shell("rundenzeiten-boxen.html"), "en": g.shell("en/boxing-round-length.html")}
+    pages = [("de", MT_DE, MT_EN["slug"], "Ratgeber"), ("en", MT_EN, MT_DE["slug"], "Guides"),
+             ("de", MMA_DE, MMA_EN["slug"], "Ratgeber"), ("en", MMA_EN, MMA_DE["slug"], "Guides")]
+    for lang, d, other, hub in pages:
+        p = ROOT / ("" if lang == "de" else "en") / d["slug"]
+        p.write_text(build(lang, d, other, shells, hub), encoding="utf-8")
+        print(p.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()

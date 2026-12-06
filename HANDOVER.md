@@ -35,14 +35,14 @@ Veröffentlichen = `git push origin main`. GitHub Pages baut automatisch (1–2 
 | Bereich | Dateien |
 |---|---|
 | Startseiten | `index.html` (DE), `en/index.html` (EN) — Wörterbuch-i18n, EN-Text ist in die EN-Seite eingebacken |
-| Ratgeber (je DE + EN) | `boxen-alleine-trainieren` / `train-boxing-alone`, `boxsack-training-anfaenger` / `heavy-bag-training-beginners`, `schattenboxen-kombinationen` / `shadowboxing-combinations`, `kickboxen-training` / `kickboxing-training`, `muay-thai-training` / `muay-thai-training` |
+| Ratgeber (je DE + EN) | `boxen-alleine-trainieren` / `train-boxing-alone`, `boxsack-training-anfaenger` / `heavy-bag-training-beginners`, `schattenboxen-kombinationen` / `shadowboxing-combinations`, `kickboxen-training` / `kickboxing-training`, `muay-thai-training` / `muay-thai-training`, `muay-thai-kombinationen` / `muay-thai-combinations` (20 Combos), `mma-striking-training` (DE + EN gleicher Slug; nur Stand-up). Die beiden letzten erzeugt `tools/gen_guides_dec.py` (überschreibt sie) |
 | Tools (je DE + EN) | `box-kombinationen-generator` / `boxing-combo-generator` (zufällige Combos nach Level, Ansage, Namen/Zahlen, URL-Presets) |
 | Rundenzeiten (je DE + EN) | `rundenzeiten-boxen` / `boxing-round-length` (Formate aller Sportarten, jede Zeile verlinkt einen voreingestellten Timer) |
 | Technik-Seiten (je DE + EN) | Hub `box-techniken` / `boxing-techniques` + 7 Seiten: `boxstellung`, `jab-technik`, `cross-technik`, `haken-boxen-technik`, `uppercut-technik`, `blocken-boxen`, `roundhouse-kick-technik` (EN: `boxing-stance`, `jab-technique`, `cross-punch-technique`, `hook-punch-technique`, `uppercut-technique`, `how-to-block-punches`, `roundhouse-kick-technique`). Erzeugt von `tools/gen_technique_pages.py` (überschreibt die 16 Seiten – Texte dort ändern, nicht im HTML). Clips in `/videos/` |
 | Timer (je DE + EN) | `box-timer` / `boxing-timer`, `muay-thai-timer`, `mma-timer`, `tabata-timer` (EN unter `/en/`) |
 | Sonstiges | `ratgeber.html` / `en/guides.html` (Hub), `ueber-uns.html` / `en/about.html`, `privacy.html` (clientseitig DE/EN), `legal.html` (Impressum + Nutzungsbedingungen) |
 | Technik | `sitemap.xml`, `robots.txt`, `llms.txt`, `CNAME`, `.nojekyll`, `fonts/`, `assets/`, `screenshots/` (PNG-Originale + ausgelieferte WebP), `og-image.png`, `reveal.html` (Intro-Animation, per robots gesperrt) |
-| Werkzeuge | `tools/optimize_images.py`, `add_toc.py`, `gen_timer_formats.py` (überschreibt die 6 Format-Timer-Seiten!), `gen_technique_pages.py` (überschreibt die 16 Technik-Seiten!), `update_sitemap.py` |
+| Werkzeuge | `tools/optimize_images.py`, `add_toc.py`, `gen_timer_formats.py` (überschreibt die 6 Format-Timer-Seiten!), `gen_technique_pages.py` (überschreibt die 16 Technik-Seiten!), `gen_guides_dec.py` (überschreibt Muay-Thai-Kombinationen + MMA-Striking, DE+EN), `update_sitemap.py` |
 
 Seitenpaare sind **statische Einzeldateien je Sprache** (außer den Startseiten). Der Sprachumschalter navigiert zwischen den URLs; `localStorage cc_lang` merkt die Wahl (nur `privacy.html` schaltet clientseitig).
 
@@ -90,6 +90,12 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - JSON-LD: Article + VideoObject je Clip + FAQPage + Breadcrumb. Verlinkt aus Ratgeber-Hub, Kickboxen-, Schattenboxen- und Boxsack-Ratgeber (Weiterlesen), Sitemap, llms.txt.
 - Inhalte (Cues, Stellung) stammen aus den Video-Einblendungen und dem Stance-Narrations-Transkript; Erklärtexte sind allgemeines Trainerwissen – vom Nutzer fachlich gegenlesen lassen.
 
+## 4d. Muay Thai + MMA-Striking (06.12.2026)
+- Neue Ratgeber `muay-thai-kombinationen` / `en/muay-thai-combinations` (20 Combos in Gruppen: Low Kick vorbereiten, Teep, Körper, Ellbogen & Knie, Konter; Plan mit voreingestelltem MT-Timer) und `mma-striking-training` (DE/EN; 10 Combos inkl. Level Change/Sprawl, 3×5-min-Plan). Grappling/Bodenkampf ausdrücklich **nicht** Teil der App – so formuliert.
+- Startseiten: neue FAQ `faq.q7`/`faq.a7` („Kann ich Combat Coach für MMA nutzen?") in Markup, beiden Wörterbüchern und FAQPage-JSON-LD.
+- Verlinkt aus: Ratgeber-Hubs (Karten + ItemList), Muay-Thai-Ratgeber (Callout + Weiterlesen), Rundenzeiten-Seiten (MMA-Callout), MT-/MMA-Timer (related-Links via `gen_timer_formats.py`), Sitemap, llms.txt.
+- Search Console 06.12.: Indexierung beantragt für Technik-Hub, Jab, Cross, Haken, Uppercut (je DE+EN). Tageskontingent erschöpft → **noch einreichen:** blocken-boxen, how-to-block-punches, roundhouse DE/EN, boxstellung/boxing-stance, Muay-Thai-Kombinationen DE/EN, MMA-Striking DE/EN.
+
 ## 5. Offene Aufgaben (nach Priorität)
 
 1. **Android-Release nachziehen:** Play-Link in beide Startseiten (Badge aktivieren), Wartelisten-Block ersetzen/entfernen, Wording „Jetzt für iOS & Android", Schema `operatingSystem` prüfen, Wartelisten-Mails aus Formspree zum Start versenden.
@@ -97,7 +103,7 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 3. **Formspree:** Auftragsverarbeitungsvertrag abschließen, Eingänge prüfen; Datenschutz-Abschnitt 4 vom Betreiber prüfen lassen.
 4. **Search Console:** Indexierung beantragen für `/privacy.html`, `/tabata-timer.html`, englische Seiten; nach 2–4 Wochen Daten erneut auswerten (Export „Leistung" + „Seiten") und Titel/Inhalte nachziehen.
 5. **App-Screens einbauen:** zwei neue Screens (Drills, Digital Sparring) als WebP in Telefonrahmen; die Platzhalter „Screenshot folgt" (Combat Camp, KI-Plan) warten auf Bilder (`screenshots/combat_camp`, `ai_plan`; `python3 tools/optimize_images.py`).
-6. **SEO-Plan (06.12.), noch offen:** Muay Thai ausbauen (Ratgeber vertiefen + Seite „Muay-Thai-Kombinationen“), MMA-Striking in Startseiten/FAQ + Ratgeber, ehrlicher Box-App-Vergleich, einbettbarer Timer/Generator für Backlinks, en-*-Marketing-URL in ASC auf /en/ (nur nach OK).
+6. **SEO-Plan (06.12.), noch offen:** (Muay Thai + MMA erledigt, s. 4d) ehrlicher Box-App-Vergleich, einbettbarer Timer/Generator für Backlinks, en-*-Marketing-URL in ASC auf /en/ (nur nach OK).
 7. **Ideen, noch offen:** installierbare Timer-PWA (Manifest + vorsichtiger Service Worker, offline im Gym); Technik-Grafiken aus den Blender-Animationen für die Ratgeber (Schlagnummern-System); weitere Ratgeber nach Suchdaten (z. B. „Kickbox-Kombinationen"); Backlinks/Reichweite.
 
 ## 6. Gelernte Stolpersteine

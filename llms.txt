@@ -10,6 +10,8 @@ Built in Berlin by a martial artist with 10+ years of training experience. Conta
 - [Shadowboxing combinations](https://combatcoach.org/en/shadowboxing-combinations.html): punch-number system, 4-week beginner plan, ten combinations
 - [Kickboxing for beginners](https://combatcoach.org/en/kickboxing-training.html): techniques, ten combinations by level, 20-minute workout
 - [Muay Thai for beginners](https://combatcoach.org/en/muay-thai-training.html): teep, roundhouse, elbows, knees, ten combinations
+- [Muay Thai combos](https://combatcoach.org/en/muay-thai-combinations.html): 20 combinations sorted by goal (low-kick set-ups, teeps, body, elbows & knees, counters)
+- [MMA striking at home](https://combatcoach.org/en/mma-striking-training.html): stand-up only (Combat Coach does not cover grappling), stance, 10 combos, 3x5 plan
 - [All guides](https://combatcoach.org/en/guides.html)
 
 ## Technique pages with 3D clips (English)
@@ -36,6 +38,8 @@ Built in Berlin by a martial artist with 10+ years of training experience. Conta
 - [Schattenboxen für Anfänger](https://combatcoach.org/schattenboxen-kombinationen.html)
 - [Kickboxen für Anfänger](https://combatcoach.org/kickboxen-training.html)
 - [Muay Thai Training für Anfänger](https://combatcoach.org/muay-thai-training.html)
+- [Muay-Thai-Kombinationen](https://combatcoach.org/muay-thai-kombinationen.html)
+- [MMA-Striking zu Hause trainieren](https://combatcoach.org/mma-striking-training.html)
 - [Alle Ratgeber](https://combatcoach.org/ratgeber.html)
 
 ## Technik-Seiten mit 3D-Clips (Deutsch)
