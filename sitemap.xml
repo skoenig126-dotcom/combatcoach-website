@@ -66,6 +66,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/shadowboxing-combinations.html" />
   </url>
   <url>
+    <loc>https://combatcoach.org/rundenzeiten-boxen.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/rundenzeiten-boxen.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/boxing-round-length.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/en/boxing-round-length.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/rundenzeiten-boxen.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/boxing-round-length.html" />
+  </url>
+  <url>
     <loc>https://combatcoach.org/box-timer.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>

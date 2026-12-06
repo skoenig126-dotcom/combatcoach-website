@@ -13,6 +13,7 @@ Built in Berlin by a martial artist with 10+ years of training experience. Conta
 - [All guides](https://combatcoach.org/en/guides.html)
 
 ## Free tools (English)
+- [How long is a boxing round?](https://combatcoach.org/en/boxing-round-length.html): round and rest times for amateur/pro boxing, kickboxing, Muay Thai and MMA
 - [Boxing timer with combo callouts](https://combatcoach.org/en/boxing-timer.html): configurable rounds, rest and combo pace; shareable links
 - [Boxing combo generator](https://combatcoach.org/en/boxing-combo-generator.html): random boxing, kickboxing and Muay Thai combos by level, called out loud
 - [Muay Thai timer (5x3)](https://combatcoach.org/en/muay-thai-timer.html)
@@ -28,6 +29,7 @@ Built in Berlin by a martial artist with 10+ years of training experience. Conta
 - [Alle Ratgeber](https://combatcoach.org/ratgeber.html)
 
 ## Kostenlose Timer (Deutsch)
+- [Wie lange dauert eine Boxrunde?](https://combatcoach.org/rundenzeiten-boxen.html)
 - [Box-Timer mit Combo-Ansage](https://combatcoach.org/box-timer.html)
 - [Box-Kombinationen-Generator](https://combatcoach.org/box-kombinationen-generator.html)
 - [Muay-Thai-Timer](https://combatcoach.org/muay-thai-timer.html)
