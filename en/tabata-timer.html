@@ -204,6 +204,16 @@
     .cta-box a{display:inline-block;background:var(--red);color:var(--cream);border-radius:999px;
       padding:.8rem 1.8rem;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
     .cta-box a:hover{text-decoration:none;filter:brightness(1.12)}
+    .embed-code{width:100%;font:inherit;font-size:.74rem;color:var(--cream-dim);background:var(--glass);border:1px solid var(--border-2);border-radius:14px;padding:.8rem 1rem;resize:vertical;margin:.4rem 0 .8rem}
+    .embed-credit{display:none}
+    .embed body{background:var(--black)}
+    .embed body::before,.embed .site-header,.embed footer,.embed .appbar,.embed .done-cta,.embed main .container>:not(.timer){display:none!important}
+    .embed main{padding:0}
+    .embed main .container{width:100%;padding:.5rem}
+    .embed .timer{margin:0}
+    .embed .embed-credit{display:block;text-align:center;font-size:.72rem;margin:.9rem 0 0}
+    .embed-toggle{font:inherit;background:none;border:0;padding:0;color:var(--cream-dim);text-decoration:underline;cursor:pointer}
+    .embed:not(.embed-open) .settings,.embed:not(.embed-open) .presets{display:none}
     .workout{width:100%;border-collapse:collapse;margin:1.4rem 0 2rem;font-size:.9rem}
     .workout th,.workout td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--border);color:var(--cream-dim);vertical-align:top}
     .workout th{color:var(--cream);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
@@ -232,6 +242,7 @@
     .done-cta a:hover{text-decoration:none}
   </style>
   <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+  <script>if(/[?&]embed=1(&|$)/.test(location.search))document.documentElement.className+=' embed'</script>
 </head>
 <body>
 
@@ -326,6 +337,7 @@
         </div>
         <p class="note" id="note"></p>
         <p class="note" id="share-status" role="status" aria-live="polite"></p>
+        <p class="embed-credit"><button class="embed-toggle" id="embed-toggle" type="button" aria-expanded="false">Settings</button> · <a id="embed-credit" href="/" target="_blank" rel="noopener">Free timer by Combat Coach ↗</a></p>
         <div class="done-cta" id="done-cta" hidden><p style="margin:0"><strong>Strong work.</strong> Want the next session planned for you? The Combat Coach app builds training plans, runs your rounds and teaches techniques with 3D videos.</p><a href="https://apps.apple.com/app/apple-store/id6744414102?pt=127759282&ct=website-timer-done&mt=8" target="_blank" rel="noopener">Download free on the App Store</a></div>
       </section>
 
@@ -348,6 +360,13 @@
         <li><strong>Rest between blocks</strong> — one minute, then the next block; more than two to three blocks per session is too much for most people.</li>
       </ul>
       <p>Read next: <a href="/en/heavy-bag-training-beginners.html">Heavy bag drills for beginners</a> · <a href="/en/boxing-timer.html">Boxing timer</a> · <a href="/en/muay-thai-timer.html">Muay Thai timer</a></p>
+
+      <!-- embed -->
+      <h2 id="embed">Embed the timer on your website</h2>
+      <p>Run a gym, a club or a training blog? Embed the timer on your site for free – with exactly the settings selected above. It runs entirely in your visitors' browser, no sign-up and no tracking.</p>
+      <textarea class="embed-code" id="embed-code" readonly rows="5" aria-label="Embed code"></textarea>
+      <p><button class="btn btn--ghost" id="btn-embed" type="button">Copy code</button> <span class="note" id="embed-status" role="status" aria-live="polite"></span></p>
+      <!-- /embed -->
 
       <h2>Frequently asked questions</h2>
       <details>
@@ -612,6 +631,40 @@
     readConfig();
     elClock.textContent = fmt(cfg.roundSec * 1000);
     elPhase.textContent = T.ready;
+  })();
+  </script>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var BASE = 'https://combatcoach.org' + location.pathname;
+    var cr = $('embed-credit'); if (cr) cr.href = location.pathname;
+    var tg = $('embed-toggle');
+    if (tg) tg.addEventListener('click', function () {
+      var o = document.documentElement.classList.toggle('embed-open'); tg.setAttribute('aria-expanded', o ? 'true' : 'false');
+    });
+    var ta = $('embed-code'); if (!ta) return;
+    var MSG = {ok: "Code copied – paste it into your page.", fail: "Could not copy – please select the code above.", by: "by Combat Coach"};
+    function n(id) { return +($(id).value) || 0; }
+    function code() {
+      var q = new URLSearchParams({ embed: '1', rounds: n('f-rounds'), round: n('f-round-min') * 60 + n('f-round-sec'),
+        rest: n('f-rest-min') * 60 + n('f-rest-sec'), prep: n('f-prep'), sport: $('f-sport').value,
+        caller: $('f-caller').value, speed: $('f-speed').value });
+      var t = document.querySelector('h1').textContent.trim();
+      var esc = function (x) { return x.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
+      return '<iframe src="' + esc(BASE + '?' + q.toString()) + '" title="' + esc(t) + '" width="100%" height="520" style="border:0;max-width:640px" allow="screen-wake-lock" loading="lazy"></iframe>\n' +
+             '<p><a href="' + BASE + '">' + esc(t) + ' ' + MSG.by + '</a></p>';
+    }
+    function upd() { ta.value = code(); }
+    upd();
+    var tm = $('timer');
+    tm.addEventListener('change', upd); tm.addEventListener('input', upd);
+    tm.addEventListener('click', function () { setTimeout(upd, 0); });
+    $('btn-embed').addEventListener('click', function () {
+      upd(); var st = $('embed-status');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(function () { st.textContent = MSG.ok; }, function () { ta.select(); st.textContent = MSG.fail; });
+      } else { ta.select(); st.textContent = MSG.fail; }
+    });
   })();
   </script>
   <div class="appbar" id="appbar" role="complementary" aria-label="App">

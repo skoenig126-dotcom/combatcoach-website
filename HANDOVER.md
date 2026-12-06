@@ -96,6 +96,13 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - Verlinkt aus: Ratgeber-Hubs (Karten + ItemList), Muay-Thai-Ratgeber (Callout + Weiterlesen), Rundenzeiten-Seiten (MMA-Callout), MT-/MMA-Timer (related-Links via `gen_timer_formats.py`), Sitemap, llms.txt.
 - Search Console 06.12.: Indexierung beantragt für Technik-Hub, Jab, Cross, Haken, Uppercut (je DE+EN). Tageskontingent erschöpft → **noch einreichen:** blocken-boxen, how-to-block-punches, roundhouse DE/EN, boxstellung/boxing-stance, Muay-Thai-Kombinationen DE/EN, MMA-Striking DE/EN.
 
+## 4e. Einbettbarer Timer + Generator (06.12.2026, für Backlinks)
+- `?embed=1` an jedem Timer (Box, Muay Thai, MMA, Tabata) und am Kombinationen-Generator (DE+EN): Ein Inline-Skript im `<head>` setzt die Klasse `embed` auf `<html>`; CSS blendet Header, Footer, Appbar, Abschluss-CTA und alles außer dem Timer-Block aus. Die Einstellungen sind hinter dem Knopf „Einstellungen“ eingeklappt (Werte kommen aus der URL), damit die Höhe klein bleibt (~400 px auf dem Handy).
+- Im Timer-Block steht dann die Zeile „Kostenloser Timer von Combat Coach ↗“ (öffnet die Seite in neuem Tab).
+- Abschnitt „Timer/Generator auf deiner Website einbinden“ vor den FAQ: Textfeld mit iframe-Snippet (aktuelle Einstellungen, `allow="screen-wake-lock"`, Höhe 520 Timer / 560 Generator) **plus einem normalen Link** darunter – das ist der eigentliche Backlink.
+- Format-Timer übernehmen das alles aus `box-timer.html` über `gen_timer_formats.py` (Block zwischen `<!-- embed -->`-Markern). Änderungen am Einbett-Modus also in den Basisseiten machen und das Skript neu laufen lassen.
+- Embed-URLs haben das Canonical der Hauptseite, kein eigenes Indexierungsproblem.
+
 ## 5. Offene Aufgaben (nach Priorität)
 
 1. **Android-Release nachziehen:** Play-Link in beide Startseiten (Badge aktivieren), Wartelisten-Block ersetzen/entfernen, Wording „Jetzt für iOS & Android", Schema `operatingSystem` prüfen, Wartelisten-Mails aus Formspree zum Start versenden.
@@ -103,7 +110,7 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 3. **Formspree:** Auftragsverarbeitungsvertrag abschließen, Eingänge prüfen; Datenschutz-Abschnitt 4 vom Betreiber prüfen lassen.
 4. **Search Console:** Indexierung beantragen für `/privacy.html`, `/tabata-timer.html`, englische Seiten; nach 2–4 Wochen Daten erneut auswerten (Export „Leistung" + „Seiten") und Titel/Inhalte nachziehen.
 5. **App-Screens einbauen:** zwei neue Screens (Drills, Digital Sparring) als WebP in Telefonrahmen; die Platzhalter „Screenshot folgt" (Combat Camp, KI-Plan) warten auf Bilder (`screenshots/combat_camp`, `ai_plan`; `python3 tools/optimize_images.py`).
-6. **SEO-Plan (06.12.), noch offen:** (Muay Thai + MMA erledigt, s. 4d) ehrlicher Box-App-Vergleich, einbettbarer Timer/Generator für Backlinks, en-*-Marketing-URL in ASC auf /en/ (nur nach OK).
+6. **SEO-Plan (06.12.), noch offen:** (Muay Thai + MMA erledigt s. 4d, Einbetten erledigt s. 4e – Gyms/Vereine/Blogs gezielt darauf hinweisen) ehrlicher Box-App-Vergleich, en-*-Marketing-URL in ASC auf /en/ (nur nach OK).
 7. **Ideen, noch offen:** installierbare Timer-PWA (Manifest + vorsichtiger Service Worker, offline im Gym); Technik-Grafiken aus den Blender-Animationen für die Ratgeber (Schlagnummern-System); weitere Ratgeber nach Suchdaten (z. B. „Kickbox-Kombinationen"); Backlinks/Reichweite.
 
 ## 6. Gelernte Stolpersteine

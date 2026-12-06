@@ -198,6 +198,16 @@
     .cta-box a{display:inline-block;background:var(--red);color:var(--cream);border-radius:999px;
       padding:.8rem 1.8rem;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
     .cta-box a:hover{text-decoration:none;filter:brightness(1.12)}
+    .embed-code{width:100%;font:inherit;font-size:.74rem;color:var(--cream-dim);background:var(--glass);border:1px solid var(--border-2);border-radius:14px;padding:.8rem 1rem;resize:vertical;margin:.4rem 0 .8rem}
+    .embed-credit{display:none}
+    .embed body{background:var(--black)}
+    .embed body::before,.embed .site-header,.embed footer,.embed .appbar,.embed .done-cta,.embed main .container>:not(.timer){display:none!important}
+    .embed main{padding:0}
+    .embed main .container{width:100%;padding:.5rem}
+    .embed .timer{margin:0}
+    .embed .embed-credit{display:block;text-align:center;font-size:.72rem;margin:.9rem 0 0}
+    .embed-toggle{font:inherit;background:none;border:0;padding:0;color:var(--cream-dim);text-decoration:underline;cursor:pointer}
+    .embed:not(.embed-open) .settings,.embed:not(.embed-open) .presets{display:none}
     footer{border-top:1px solid var(--border);padding:2rem 0 2.6rem;margin-top:2.4rem;font-size:.78rem;color:var(--cream-dim)}
     footer .container{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
     @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -236,6 +246,7 @@
     .done-cta a:hover{text-decoration:none}
   </style>
   <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+  <script>if(/[?&]embed=1(&|$)/.test(location.search))document.documentElement.className+=' embed'</script>
 </head>
 <body>
 
@@ -278,6 +289,7 @@
         </div>
         <p class="note" id="note">Tipp: Leertaste = nächste Kombi</p>
         <p class="note" id="share-status" role="status" aria-live="polite"></p>
+        <p class="embed-credit"><button class="embed-toggle" id="embed-toggle" type="button" aria-expanded="false">Einstellungen</button> · <a id="embed-credit" href="/" target="_blank" rel="noopener">Kostenloser Generator von Combat Coach ↗</a></p>
         <div class="done-cta" id="done-cta" hidden><p style="margin:0"><strong>Gefällt dir die Ansage?</strong> In der Combat-Coach-App läuft sie in echten Runden mit Gong, gefiltert nach Sportart und Level — dazu Trainingspläne und 3D-Technikvideos.</p><a href="https://apps.apple.com/app/apple-store/id6744414102?pt=127759282&ct=website-generator-done&mt=8" target="_blank" rel="noopener">Kostenlos im App Store laden</a></div>
       </section>
 
@@ -312,6 +324,13 @@
         <li><strong>Technik-Block:</strong> Modus „Per Tipp“, eine Kombination zehnmal sauber, dann die nächste. Langsam ist hier richtig.</li>
       </ul>
       <p>Mit festen Runden und Gong: <a href="/box-timer.html">Box-Timer mit Combo-Ansage</a> · Mehr zum Solo-Training: <a href="/boxen-alleine-trainieren.html">Boxen alleine trainieren</a> · <a href="/boxsack-training-anfaenger.html">Boxsack-Training für Anfänger</a></p>
+
+      <!-- embed -->
+      <h2 id="embed">Generator auf deiner Website einbinden</h2>
+      <p>Du betreibst ein Gym, einen Verein oder einen Trainingsblog? Bau den Generator kostenlos in deine Seite ein – mit genau den Einstellungen, die oben gerade gewählt sind. Er läuft komplett im Browser deiner Besucher, ohne Anmeldung und ohne Tracking.</p>
+      <textarea class="embed-code" id="embed-code" readonly rows="5" aria-label="Code zum Einbinden"></textarea>
+      <p><button class="btn btn--ghost" id="btn-embed" type="button">Code kopieren</button> <span class="note" id="embed-status" role="status" aria-live="polite"></span></p>
+      <!-- /embed -->
 
       <h2>Häufige Fragen</h2>
       <details>
@@ -431,6 +450,38 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(function () { shareStatus.textContent = T.copied; }, function () { shareStatus.textContent = T.fail + ' ' + url; });
       } else { shareStatus.textContent = T.fail + ' ' + url; }
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var BASE = 'https://combatcoach.org' + location.pathname;
+    var cr = $('embed-credit'); if (cr) cr.href = location.pathname;
+    var tg = $('embed-toggle');
+    if (tg) tg.addEventListener('click', function () {
+      var o = document.documentElement.classList.toggle('embed-open'); tg.setAttribute('aria-expanded', o ? 'true' : 'false');
+    });
+    var ta = $('embed-code'); if (!ta) return;
+    var MSG = {ok: "Code kopiert – einfach in deine Seite einfügen.", fail: "Kopieren nicht möglich – bitte den Code oben markieren.", by: "von Combat Coach"};
+    function code() {
+      var q = new URLSearchParams({ embed: '1' });
+      ['sport', 'level', 'mode', 'speed', 'voice', 'notation'].forEach(function (k) { q.set(k, $('f-' + k).value); });
+      var t = document.querySelector('h1').textContent.trim();
+      var esc = function (x) { return x.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
+      return '<iframe src="' + esc(BASE + '?' + q.toString()) + '" title="' + esc(t) + '" width="100%" height="560" style="border:0;max-width:640px" allow="screen-wake-lock" loading="lazy"></iframe>\n' +
+             '<p><a href="' + BASE + '">' + esc(t) + ' ' + MSG.by + '</a></p>';
+    }
+    function upd() { ta.value = code(); }
+    upd();
+    var tm = $('gen');
+    tm.addEventListener('change', upd); tm.addEventListener('input', upd);
+    tm.addEventListener('click', function () { setTimeout(upd, 0); });
+    $('btn-embed').addEventListener('click', function () {
+      upd(); var st = $('embed-status');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(function () { st.textContent = MSG.ok; }, function () { ta.select(); st.textContent = MSG.fail; });
+      } else { ta.select(); st.textContent = MSG.fail; }
     });
   })();
   </script>

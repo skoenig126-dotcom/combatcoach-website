@@ -283,6 +283,10 @@ def build(lang, F, other_slug):
             f'      <table class="workout">\n        <thead><tr>{th}</tr></thead>\n        <tbody>\n{tr}        </tbody>\n      </table>\n\n'
             f'      <h2>{F["h2_train"]}</h2>\n      <ul>\n{li}      </ul>\n      <p>{LBL[lang]["related"]} {rel}</p>\n\n'
             f'      <h2>{LBL[lang]["faq"]}</h2>\n{faq}\n      ')
+    # Einbinden-Block (Snippet) aus der Basisseite uebernehmen - steht vor den FAQ
+    k0 = s.index("<!-- embed -->"); k1 = s.index("<!-- /embed -->") + len("<!-- /embed -->")
+    body = body.replace(f'      <h2>{LBL[lang]["faq"]}</h2>', "      " + s[k0:k1] + f'\n\n      <h2>{LBL[lang]["faq"]}</h2>', 1)
+    assert "<!-- embed -->" in body, (lang, F["slug"], "embed block")
     i = s.index("</section>", s.index('<section class="timer"'))
     j = s.index('<div class="cta-box">')
     s = s[:i] + body + s[j:]
