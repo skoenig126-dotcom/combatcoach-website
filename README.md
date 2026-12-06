@@ -23,4 +23,5 @@ Reproduzierbare Helfer, nicht Teil der Website (per `robots.txt` von der Indexie
 | `tools/optimize_images.py` | erzeugt WebP-Screenshots und das 128-px-Logo aus den PNG-Originalen (nur Pillow) |
 | `tools/add_toc.py` | Inhaltsverzeichnis mit Sprungmarken in den Ratgeberseiten (idempotent) |
 | `tools/gen_timer_formats.py` | erzeugt die Format-Timer (Muay Thai, MMA, Tabata; DE+EN) aus den Basis-Timern — überschreibt die Zielseiten |
+| `tools/gen_technique_pages.py` | erzeugt Technik-Hub + 7 Technik-Seiten (DE+EN) mit den 3D-Clips aus `/videos/` — überschreibt die Zielseiten |
 | `tools/update_sitemap.py` | setzt `lastmod` in `sitemap.xml` aus dem Git-Verlauf |

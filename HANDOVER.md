@@ -38,10 +38,11 @@ Veröffentlichen = `git push origin main`. GitHub Pages baut automatisch (1–2 
 | Ratgeber (je DE + EN) | `boxen-alleine-trainieren` / `train-boxing-alone`, `boxsack-training-anfaenger` / `heavy-bag-training-beginners`, `schattenboxen-kombinationen` / `shadowboxing-combinations`, `kickboxen-training` / `kickboxing-training`, `muay-thai-training` / `muay-thai-training` |
 | Tools (je DE + EN) | `box-kombinationen-generator` / `boxing-combo-generator` (zufällige Combos nach Level, Ansage, Namen/Zahlen, URL-Presets) |
 | Rundenzeiten (je DE + EN) | `rundenzeiten-boxen` / `boxing-round-length` (Formate aller Sportarten, jede Zeile verlinkt einen voreingestellten Timer) |
+| Technik-Seiten (je DE + EN) | Hub `box-techniken` / `boxing-techniques` + 7 Seiten: `boxstellung`, `jab-technik`, `cross-technik`, `haken-boxen-technik`, `uppercut-technik`, `blocken-boxen`, `roundhouse-kick-technik` (EN: `boxing-stance`, `jab-technique`, `cross-punch-technique`, `hook-punch-technique`, `uppercut-technique`, `how-to-block-punches`, `roundhouse-kick-technique`). Erzeugt von `tools/gen_technique_pages.py` (überschreibt die 16 Seiten – Texte dort ändern, nicht im HTML). Clips in `/videos/` |
 | Timer (je DE + EN) | `box-timer` / `boxing-timer`, `muay-thai-timer`, `mma-timer`, `tabata-timer` (EN unter `/en/`) |
 | Sonstiges | `ratgeber.html` / `en/guides.html` (Hub), `ueber-uns.html` / `en/about.html`, `privacy.html` (clientseitig DE/EN), `legal.html` (Impressum + Nutzungsbedingungen) |
 | Technik | `sitemap.xml`, `robots.txt`, `llms.txt`, `CNAME`, `.nojekyll`, `fonts/`, `assets/`, `screenshots/` (PNG-Originale + ausgelieferte WebP), `og-image.png`, `reveal.html` (Intro-Animation, per robots gesperrt) |
-| Werkzeuge | `tools/optimize_images.py`, `add_toc.py`, `gen_timer_formats.py` (überschreibt die 6 Format-Timer-Seiten!), `update_sitemap.py` |
+| Werkzeuge | `tools/optimize_images.py`, `add_toc.py`, `gen_timer_formats.py` (überschreibt die 6 Format-Timer-Seiten!), `gen_technique_pages.py` (überschreibt die 16 Technik-Seiten!), `update_sitemap.py` |
 
 Seitenpaare sind **statische Einzeldateien je Sprache** (außer den Startseiten). Der Sprachumschalter navigiert zwischen den URLs; `localStorage cc_lang` merkt die Wahl (nur `privacy.html` schaltet clientseitig).
 
@@ -75,11 +76,19 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - 3 Monate: 174 Klicks, ~6.150 Impressionen. Nov: 82 Klicks / 2.660 Impr. / Ø-Pos. 8,4 (Okt 55 / 1.840 / 11,1). Mobil Pos. 8,4, Desktop 16,6.
 - Titel/Descriptions sind ausgereizt; Engpass ist Position (EN Heavy Bag Pos. ~25, Timer 20–60) und die Umwandlung in Installs.
 - Neu: Smart App Banner (`apple-itunes-app`) auf allen Seiten, „App laden"-Button im Header aller Unterseiten, App-Hinweis unter dem Lead der 10 Ratgeber, Druck-/PDF-Funktion auf den Boxsack-Seiten („boxsack übungen pdf"), Kombinations-Generator (Anfragen „random boxing combo generator", „call out boxing", „shadow boxing combos game").
-- **Kampagnen-Tokens (`ct=`) je Platzierung** — in App Store Connect → App Analytics → Kampagnen auswertbar: `website-landingpage` (Startseiten), `website-header`, `website-guide-top`, `website-guide`, `website-timer`, `website-generator`, `website-page` (Hub/Über uns), `website-guide-inline` (App-Links im Ratgeber-Text), `website-stickybar` (mobile App-Leiste), `website-timer-done` / `website-generator-done` (Hinweis nach dem Workout bzw. nach 12 Kombis).
+- **Kampagnen-Tokens (`ct=`) je Platzierung** — in App Store Connect → App Analytics → Kampagnen auswertbar: `website-landingpage` (Startseiten), `website-header`, `website-guide-top`, `website-guide`, `website-timer`, `website-generator`, `website-page` (Hub/Über uns), `website-guide-inline` (App-Links im Ratgeber-Text), `website-stickybar` (mobile App-Leiste), `website-timer-done` / `website-generator-done` (Hinweis nach dem Workout bzw. nach 12 Kombis). Technik-Seiten: `website-technique-top` (Leiste unter dem Lead) und `website-technique` (CTA-Box).
 - App-Fokus (02.12.): Hero zeigt den ComboSim-Screen statt des Avatars; Hinweis „Kostenlos laden · iPhone · Android folgt“; Sparring-Screenshot (`screenshots/sparring_{de,en}.webp`, Quelle `~/Desktop/CombatCoach_ASO/store-screenshots/raw/ios`). Mobile App-Leiste auf allen Unterseiten (nicht in iOS-Safari, dort Smart App Banner; Android → Warteliste; schließbar pro Sitzung). Leiste und Done-Hinweis stecken in `box-timer`/`boxing-timer` — `tools/gen_timer_formats.py` übernimmt sie in die Format-Timer.
 - Auffällig: Konversations-Anfragen aus Googles KI-Modus („are any of the apps free", „welche davon ist kostenlos", „without paying subscription") → Free/Pro klar kommunizieren (FAQ „Ist Combat Coach kostenlos?" existiert).
 - Marke (06.12.): Store-Name ab Version 1.5 „Combat Coach: Boxing Timer" → Startseiten-Titel beginnen damit, JSON-LD `alternateName` + `sameAs` App Store (SoftwareApplication und Organization). „Boxing Timer" ist laut Apple Ads der günstigste Install-Begriff (CPA ~0,84 €).
 - App deckt bei MMA nur Striking ab (Schläge, Kicks, Knie, Ellbogen), kein Grappling — so formulieren. Tabata/Intervall/HIIT ist nicht Zielgruppe (nicht ausbauen). „Strike Lab" ist auch Name einer fremden App (StrikeLab) — Umbenennung offen.
+
+## 4c. Technik-Seiten mit 3D-Clips (06.12.2026)
+- Quelle: `~/Desktop/Blender/Final Videos/*.mp4` (die App-Lernvideos, 1080p). Geschnitten wurden nur Abschnitte mit den **weißen Highlight-Ringen/Klammern** und eingeblendeter Erklärung, je 3,5–8 s, stumm, 960×540, H.264 CRF 27, `+faststart` (26 Clips, zusammen ~4,5 MB) plus Poster-WebP.
+- Schnittliste (Quelle | Clip | Start–Ende s): Jab 46.5–51 / 51.5–58.5 / 59.5–64 / 72–80 · Cross 42–49 / 57–64 / 65.5–69.5 / 70.5–75.5 · Hook 44.5–49.5 / 52–57.5 / 59–66 / 66.5–70 · Uppercut 57.5–63 / 64.8–69 / 71–75 / 76.6–83 · Kick 76–84 / 95–103 / 109–113.5 / 115–121 · Block 52–58 / 90–96 / 123–128 · Stance 83–87.5 / 92–98 / 104–112. Bei neuen Video-Fassungen Schnitte neu prüfen (Kamera-Schnitte per `ffmpeg … select='gt(scene,0.1)'`).
+- Die Einblendungen im Video sind englisch; DE-Seiten zeigen sie als „Einblendung im Clip: …" und erklären auf Deutsch. Stance-Clips haben keine Einblendung → „Weiß markiert: …".
+- Clips starten erst beim Reinscrollen (IntersectionObserver, `preload="none"`), Antippen pausiert; bei `prefers-reduced-motion` nur Controls.
+- JSON-LD: Article + VideoObject je Clip + FAQPage + Breadcrumb. Verlinkt aus Ratgeber-Hub, Kickboxen-, Schattenboxen- und Boxsack-Ratgeber (Weiterlesen), Sitemap, llms.txt.
+- Inhalte (Cues, Stellung) stammen aus den Video-Einblendungen und dem Stance-Narrations-Transkript; Erklärtexte sind allgemeines Trainerwissen – vom Nutzer fachlich gegenlesen lassen.
 
 ## 5. Offene Aufgaben (nach Priorität)
 
@@ -88,7 +97,7 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 3. **Formspree:** Auftragsverarbeitungsvertrag abschließen, Eingänge prüfen; Datenschutz-Abschnitt 4 vom Betreiber prüfen lassen.
 4. **Search Console:** Indexierung beantragen für `/privacy.html`, `/tabata-timer.html`, englische Seiten; nach 2–4 Wochen Daten erneut auswerten (Export „Leistung" + „Seiten") und Titel/Inhalte nachziehen.
 5. **App-Screens einbauen:** zwei neue Screens (Drills, Digital Sparring) als WebP in Telefonrahmen; die Platzhalter „Screenshot folgt" (Combat Camp, KI-Plan) warten auf Bilder (`screenshots/combat_camp`, `ai_plan`; `python3 tools/optimize_images.py`).
-6. **SEO-Plan (06.12.), noch offen:** Muay Thai ausbauen (Ratgeber vertiefen + Seite „Muay-Thai-Kombinationen“), Technik-Seiten mit 3D-Clips aus Blender (VideoObject), MMA-Striking in Startseiten/FAQ + Ratgeber, ehrlicher Box-App-Vergleich, einbettbarer Timer/Generator für Backlinks, en-*-Marketing-URL in ASC auf /en/ (nur nach OK).
+6. **SEO-Plan (06.12.), noch offen:** Muay Thai ausbauen (Ratgeber vertiefen + Seite „Muay-Thai-Kombinationen“), MMA-Striking in Startseiten/FAQ + Ratgeber, ehrlicher Box-App-Vergleich, einbettbarer Timer/Generator für Backlinks, en-*-Marketing-URL in ASC auf /en/ (nur nach OK).
 7. **Ideen, noch offen:** installierbare Timer-PWA (Manifest + vorsichtiger Service Worker, offline im Gym); Technik-Grafiken aus den Blender-Animationen für die Ratgeber (Schlagnummern-System); weitere Ratgeber nach Suchdaten (z. B. „Kickbox-Kombinationen"); Backlinks/Reichweite.
 
 ## 6. Gelernte Stolpersteine

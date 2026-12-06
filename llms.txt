@@ -12,6 +12,16 @@ Built in Berlin by a martial artist with 10+ years of training experience. Conta
 - [Muay Thai for beginners](https://combatcoach.org/en/muay-thai-training.html): teep, roundhouse, elbows, knees, ten combinations
 - [All guides](https://combatcoach.org/en/guides.html)
 
+## Technique pages with 3D clips (English)
+- [Boxing techniques in 3D video (overview)](https://combatcoach.org/en/boxing-techniques.html)
+- [Boxing stance](https://combatcoach.org/en/boxing-stance.html)
+- [How to throw a jab](https://combatcoach.org/en/jab-technique.html)
+- [How to throw a cross](https://combatcoach.org/en/cross-punch-technique.html)
+- [How to throw a hook](https://combatcoach.org/en/hook-punch-technique.html)
+- [How to throw an uppercut](https://combatcoach.org/en/uppercut-technique.html)
+- [How to block punches](https://combatcoach.org/en/how-to-block-punches.html)
+- [How to throw a roundhouse kick](https://combatcoach.org/en/roundhouse-kick-technique.html)
+
 ## Free tools (English)
 - [How long is a boxing round?](https://combatcoach.org/en/boxing-round-length.html): round and rest times for amateur/pro boxing, kickboxing, Muay Thai and MMA
 - [Boxing timer with combo callouts](https://combatcoach.org/en/boxing-timer.html): configurable rounds, rest and combo pace; shareable links
@@ -27,6 +37,16 @@ Built in Berlin by a martial artist with 10+ years of training experience. Conta
 - [Kickboxen für Anfänger](https://combatcoach.org/kickboxen-training.html)
 - [Muay Thai Training für Anfänger](https://combatcoach.org/muay-thai-training.html)
 - [Alle Ratgeber](https://combatcoach.org/ratgeber.html)
+
+## Technik-Seiten mit 3D-Clips (Deutsch)
+- [Boxtechniken im 3D-Video (Übersicht)](https://combatcoach.org/box-techniken.html)
+- [Boxstellung](https://combatcoach.org/boxstellung.html)
+- [Jab richtig schlagen](https://combatcoach.org/jab-technik.html)
+- [Cross richtig schlagen](https://combatcoach.org/cross-technik.html)
+- [Haken richtig schlagen](https://combatcoach.org/haken-boxen-technik.html)
+- [Uppercut richtig schlagen](https://combatcoach.org/uppercut-technik.html)
+- [Schläge blocken](https://combatcoach.org/blocken-boxen.html)
+- [Roundhouse Kick lernen](https://combatcoach.org/roundhouse-kick-technik.html)
 
 ## Kostenlose Timer (Deutsch)
 - [Wie lange dauert eine Boxrunde?](https://combatcoach.org/rundenzeiten-boxen.html)
