@@ -2,6 +2,7 @@
 """Erzeugt die Ratgeber aus der SEO-Runde Dezember 2026 (DE + EN):
 - muay-thai-kombinationen.html / en/muay-thai-combinations.html
 - mma-striking-training.html / en/mma-striking-training.html
+- box-app-checkliste.html / en/boxing-app-checklist.html
 
 Nutzt Kopf/Footer/CSS von tools/gen_technique_pages.py (gleiches Aussehen wie die Technik-Seiten).
 Aufruf: python3 tools/gen_guides_dec.py   (ueberschreibt die Zielseiten - Texte hier aendern)
@@ -297,10 +298,139 @@ MMA_EN = dict(
 )
 
 
+# ---------------------------------------------------------------------------
+# Box-App-Checkliste (herstellerehrlich: keine Konkurrenz-Apps nennen)
+# ---------------------------------------------------------------------------
+BA_DE = dict(
+    slug="box-app-checkliste.html", crumb="Gute Box-App erkennen",
+    title="Gute Box-App erkennen: 8 Kriterien vor dem Download",
+    desc="Woran du eine gute Box-App erkennst: 8 Kriterien von Combo-Ansage bis Kosten, eine Checkliste zum Abhaken und ein Ein-Wochen-Test – herstellerehrlich.",
+    h1='Woran du eine gute <span class="accent">Box-App</span> erkennst',
+    lead="Im App Store gibt es Dutzende Box-Apps, und die Screenshots sehen alle ähnlich aus. Ob eine App dich im Training wirklich weiterbringt, zeigt sich erst am Sack. Diese acht Kriterien helfen dir, vorher zu sortieren. <strong>Offen gesagt:</strong> Dieser Ratgeber kommt vom Combat-Coach-Team, wir sind also nicht neutral. Deshalb nennen wir keine anderen Apps und prüfen am Ende unsere eigene App mit denselben Kriterien – auch dort, wo sie nicht punktet.",
+    strip='Willst du die Kriterien direkt ausprobieren? <a href="{u}" target="_blank" rel="noopener">Combat Coach kostenlos im App Store laden</a> – oder ohne Download den <a href="/box-timer.html">Box-Timer mit Combo-Ansage</a> im Browser testen.',
+    sections=[
+        ("Die 8 Kriterien", """<h3>1. Sie sagt dir an, was du tun sollst</h3>
+<p>Eine Videosammlung ist schnell gebaut. Im Training brauchst du aber etwas, das dich führt, während du schlägst: eine Stimme, die Kombinationen ansagt, und Signale für Rundenbeginn und -ende. Wer zwischen den Runden aufs Handy schauen muss, verliert den Rhythmus.</p>
+<h3>2. Runden wie im Gym</h3>
+<p>Vorbereitungszeit, Rundenlänge, Pause, Gong – das ist Pflicht. Gut ist, wenn sich die Formate frei einstellen lassen, vom Einsteiger-2-Minuten-Format bis zu 5 × 5 Minuten. Welche Rundenzeiten in welcher Sportart üblich sind, steht im Ratgeber <a href="/rundenzeiten-boxen.html">Rundenzeiten</a>.</p>
+<h3>3. Sie passt zu deiner Sportart und deinem Level</h3>
+<p>Ein Muay-Thai-Kämpfer braucht Knie und Ellbogen in den Ansagen, ein Box-Einsteiger kurze Zweier- und Dreierkombinationen. Achte darauf, ob du Sportart und Schwierigkeit filtern und eigene Kombinationen anlegen kannst.</p>
+<h3>4. Technik wird erklärt, nicht nur gezeigt</h3>
+<p>Ein Video in Echtzeit zeigt eine Bewegung, aber nicht, worauf es ankommt. Besser sind Erklärungen mit Fokuspunkten: Wo dreht die Hüfte? Wo bleibt die Deckung? Hilfreich sind Zeitlupe, mehrere Blickwinkel und markierte Körperteile – wie in unseren <a href="/box-techniken.html">Technik-Seiten mit 3D-Clips</a>.</p>
+<h3>5. Struktur statt Zufall</h3>
+<p>Zufällige Kombinationen sind gut für Reaktion, aber ohne Plan trainierst du immer dasselbe. Eine gute App bietet Trainingspläne, einen Lernpfad oder zumindest gespeicherte Einheiten, damit du dich Woche für Woche steigerst.</p>
+<h3>6. Ehrliches Feedback – mit Grenzen</h3>
+<p>Manche Apps werten Videos oder Sensordaten aus. Das kann helfen, Fehler zu finden. Seriöse Anbieter sagen aber dazu, dass KI-Feedback keinen Trainer ersetzt. Misstrauisch werden solltest du bei Versprechen wie „Boxen lernen in 30 Tagen“.</p>
+<h3>7. Klare Kosten</h3>
+<p>Prüfe vor dem Download: Was ist kostenlos, was kostet ein Abo, und wird der Preis vor dem Kauf angezeigt? Bei einer Testphase solltest du wissen, wann sie endet und dass du in den Abo-Einstellungen deines Geräts kündigen kannst.</p>
+<h3>8. Datenschutz und Bedienbarkeit</h3>
+<p>Lies kurz die Datenschutzerklärung, vor allem wenn du Videos von dir hochlädst. Und prüfe im Training: Sind Zahlen und Ansagen aus zwei Metern lesbar? Kannst du die App mit Handschuhen bedienen – oder musst du gar nicht tippen?</p>
+"""),
+        ("Checkliste zum Abhaken", "<p>Geh diese Fragen vor dem Download und in der ersten Woche durch:</p>\n" + table(
+            ["Kriterium", "Prüffrage"],
+            [["Ansage", "Sagt die App Kombinationen per Stimme an, während ich trainiere?"],
+             ["Runden", "Kann ich Rundenlänge, Pause und Vorbereitung frei einstellen?"],
+             ["Sportart &amp; Level", "Passt der Inhalt zu meiner Disziplin und meinem Können?"],
+             ["Technik", "Wird erklärt, worauf es ankommt – nicht nur vorgemacht?"],
+             ["Struktur", "Gibt es Pläne oder einen Lernpfad, der sich steigert?"],
+             ["Feedback", "Gibt es Feedback, und wird ehrlich gesagt, was es nicht kann?"],
+             ["Kosten", "Weiß ich, was gratis ist und was das Abo kostet?"],
+             ["Daten &amp; Bedienung", "Ist der Datenschutz klar, und kann ich die App mitten im Training nutzen?"]])),
+        ("Der Ein-Wochen-Test", "<p>Screenshots verraten wenig. Teste eine App eine Woche lang so, wie du wirklich trainierst:</p><ul><li><strong>Tag 1:</strong> 3 Runden <a href=\"/schattenboxen-kombinationen.html\">Schattenboxen</a> mit Ansage. Hörst du die Stimme? Kommst du mit dem Tempo mit?</li><li><strong>Tag 3:</strong> 5 Runden am <a href=\"/boxsack-training-anfaenger.html\">Sack</a>. Musstest du zwischendurch aufs Handy schauen?</li><li><strong>Tag 5:</strong> eine Technik lernen. Weißt du danach, worauf du achten musst?</li><li><strong>Tag 7:</strong> Würdest du die nächste Woche wieder mit dieser App planen?</li></ul>\n"),
+        ("Ehrlich: Wie Combat Coach dabei abschneidet", "<p>Dieselben Kriterien auf unsere eigene App angewendet – mit dem, was sie kann, und dem, was sie nicht kann:</p>\n" + table(
+            ["Kriterium", "Combat Coach"],
+            [["Ansage", "Ja: ComboSim ruft Kombinationen per Stimme zu, auch im Sparring-Modus ohne festes Muster."],
+             ["Runden", "Ja: Timer-Suite mit Countdown-, Intervall-, Tabata-, Stretching- und Drill-Timern."],
+             ["Sportart &amp; Level", "Boxen, Kickboxen und Muay Thai, nach Level gefiltert, plus eigene Combos. MMA nur im Stand-up – kein Grappling, kein Bodenkampf."],
+             ["Technik", "3D-Lernvideos mit markierten Fokuspunkten im Combat Camp und im Learning Path."],
+             ["Struktur", "Eigene Trainingspläne und Learning Path in Free; KI-Plan-Generator in Pro."],
+             ["Feedback", "Strike Lab analysiert ein Video deiner Technik (Pro). KI-Feedback ersetzt kein Coaching vor Ort."],
+             ["Kosten", "ComboSim, Sparring, Timer, Drills und Learning Path sind kostenlos; SmartCoach, Strike Lab und KI-Pläne gehören zu Pro. Die App zeigt die Preise vor dem Kauf."],
+             ["Verfügbarkeit", "Bisher nur für iPhone; die Android-Version folgt."]])
+         + "<p>Ob das zu deinem Training passt, entscheidest du am besten mit dem Ein-Wochen-Test oben.</p>\n"),
+        ("Was keine App ersetzt", "<p>Eine App kann ansagen, strukturieren und erklären. Was sie nicht kann: deinen Ellbogen im richtigen Moment korrigieren, dir im Sparring echte Gegenwehr geben oder dir Pratzen halten. Nutze eine App als Ergänzung zum Gym oder als Brücke, wenn du gerade allein trainierst – nicht als Ersatz für einen Trainer. Wie das allein gut funktioniert, steht in <a href=\"/boxen-alleine-trainieren.html\">Boxen alleine trainieren</a>.</p>\n"),
+    ],
+    faq=[
+        ("Welche ist die beste Box-App?",
+         "Das hängt davon ab, wie du trainierst. Wichtig sind Ansagen während des Trainings, frei einstellbare Runden, Inhalte für deine Sportart und dein Level und verständliche Technik-Erklärungen. Teste eine App am besten eine Woche lang im echten Training."),
+        ("Kann man mit einer App Boxen lernen?",
+         "Die Grundlagen und das Training zu Hause: ja, wenn die App Technik erklärt und dich durch Runden führt. Sparring, Partnerübungen und die Korrektur durch einen Trainer ersetzt sie nicht."),
+        ("Brauche ich eine kostenpflichtige Box-App?",
+         "Für den Anfang nicht unbedingt. Ein Runden-Timer mit Combo-Ansage reicht für viele Einheiten – zum Beispiel unser kostenloser Box-Timer im Browser. Ein Abo lohnt sich, wenn du Pläne, Feedback oder mehr Inhalte willst."),
+    ],
+    read_next='<a href="/box-timer.html">Box-Timer</a> · <a href="/box-kombinationen-generator.html">Kombinationen-Generator</a> · <a href="/box-techniken.html">Techniken im 3D-Video</a> · <a href="/boxen-alleine-trainieren.html">Boxen alleine trainieren</a>',
+    cta_h="Mach den Test mit Combat Coach",
+    cta_p="Ansage, Runden, 3D-Technik und Lernpfad – kostenlos zum Ausprobieren. Jetzt im App Store, Android folgt bald.",
+)
+
+BA_EN = dict(
+    slug="boxing-app-checklist.html", crumb="Choosing a boxing app",
+    title="How to Choose a Boxing App: 8 Things to Check",
+    desc="How to spot a good boxing app: 8 criteria from combo callouts to pricing, a checklist to tick off and a one-week test – written honestly by an app maker.",
+    h1='How to choose a good <span class="accent">boxing app</span>',
+    lead="There are dozens of boxing apps on the App Store, and the screenshots all look alike. Whether an app really helps your training only shows on the bag. These eight criteria help you sort them out first. <strong>Full disclosure:</strong> this guide comes from the Combat Coach team, so we're not neutral. That's why we don't name other apps, and at the end we check our own app against the same criteria – including where it falls short.",
+    strip='Want to try the criteria right away? <a href="{u}" target="_blank" rel="noopener">Get Combat Coach free on the App Store</a> – or, without downloading anything, test the <a href="/en/boxing-timer.html">boxing timer with combo callouts</a> in your browser.',
+    sections=[
+        ("The 8 criteria", """<h3>1. It tells you what to do</h3>
+<p>A video library is easy to build. In training, though, you need something that guides you while you're punching: a voice calling out combinations and signals for the start and end of each round. If you have to look at your phone between rounds, you lose your rhythm.</p>
+<h3>2. Rounds like in the gym</h3>
+<p>Preparation time, round length, rest, bell – that's the minimum. Ideally the formats are fully adjustable, from a 2-minute beginner format up to 5 × 5 minutes. Which round times are common in each sport is covered in <a href="/en/boxing-round-length.html">round times</a>.</p>
+<h3>3. It fits your sport and level</h3>
+<p>A Muay Thai fighter needs knees and elbows in the callouts, a boxing beginner short two- and three-punch combinations. Check whether you can filter by sport and difficulty and add your own combinations.</p>
+<h3>4. Technique is explained, not just shown</h3>
+<p>A real-time video shows a movement, but not what matters. Explanations with focus points are better: where does the hip turn? Where does the guard stay? Slow motion, several angles and highlighted body parts help – like on our <a href="/en/boxing-techniques.html">technique pages with 3D clips</a>.</p>
+<h3>5. Structure, not just randomness</h3>
+<p>Random combinations are great for reactions, but without a plan you end up training the same thing. A good app offers training plans, a learning path or at least saved sessions, so you progress week by week.</p>
+<h3>6. Honest feedback – with limits</h3>
+<p>Some apps analyse videos or sensor data. That can help you spot mistakes. Serious providers also tell you that AI feedback doesn't replace a coach. Be wary of promises like “learn boxing in 30 days”.</p>
+<h3>7. Clear pricing</h3>
+<p>Check before downloading: what's free, what does a subscription cost, and is the price shown before you buy? With a free trial you should know when it ends and that you can cancel in your device's subscription settings.</p>
+<h3>8. Privacy and usability</h3>
+<p>Skim the privacy policy, especially if you upload videos of yourself. And check during training: can you read the numbers and callouts from two metres away? Can you use the app with gloves on – or do you not need to tap at all?</p>
+"""),
+        ("Checklist to tick off", "<p>Go through these questions before downloading and during your first week:</p>\n" + table(
+            ["Criterion", "Question to ask"],
+            [["Callouts", "Does the app call out combinations by voice while I train?"],
+             ["Rounds", "Can I freely set round length, rest and preparation time?"],
+             ["Sport &amp; level", "Does the content fit my discipline and my skill level?"],
+             ["Technique", "Does it explain what matters – not just demonstrate?"],
+             ["Structure", "Are there plans or a learning path that progresses?"],
+             ["Feedback", "Is there feedback, and is it honest about its limits?"],
+             ["Pricing", "Do I know what's free and what the subscription costs?"],
+             ["Data &amp; usability", "Is the privacy policy clear, and can I use the app mid-workout?"]])),
+        ("The one-week test", "<p>Screenshots tell you little. Test an app for a week the way you actually train:</p><ul><li><strong>Day 1:</strong> 3 rounds of <a href=\"/en/shadowboxing-combinations.html\">shadowboxing</a> with callouts. Can you hear the voice? Can you keep up with the pace?</li><li><strong>Day 3:</strong> 5 rounds on the <a href=\"/en/heavy-bag-training-beginners.html\">heavy bag</a>. Did you have to look at your phone in between?</li><li><strong>Day 5:</strong> learn one technique. Do you know what to focus on afterwards?</li><li><strong>Day 7:</strong> would you plan next week with this app again?</li></ul>\n"),
+        ("Honestly: how Combat Coach measures up", "<p>The same criteria applied to our own app – with what it does and what it doesn't:</p>\n" + table(
+            ["Criterion", "Combat Coach"],
+            [["Callouts", "Yes: ComboSim calls out combinations by voice, also in sparring mode with no fixed pattern."],
+             ["Rounds", "Yes: a timer suite with countdown, interval, Tabata, stretching and drill timers."],
+             ["Sport &amp; level", "Boxing, kickboxing and Muay Thai, filtered by level, plus your own combos. MMA stand-up only – no grappling, no ground fighting."],
+             ["Technique", "3D learning videos with highlighted focus points in Combat Camp and the Learning Path."],
+             ["Structure", "Your own training plans and the Learning Path in Free; AI plan generator in Pro."],
+             ["Feedback", "Strike Lab analyses a video of your technique (Pro). AI feedback doesn't replace in-person coaching."],
+             ["Pricing", "ComboSim, sparring, timers, drills and the Learning Path are free; SmartCoach, Strike Lab and AI plans are part of Pro. The app shows prices before you buy."],
+             ["Availability", "iPhone only so far; the Android version is coming."]])
+         + "<p>Whether that fits your training is best decided with the one-week test above.</p>\n"),
+        ("What no app replaces", "<p>An app can call out, structure and explain. What it can't do: correct your elbow at the right moment, give you real resistance in sparring or hold pads for you. Use an app alongside the gym or as a bridge while you're training alone – not as a replacement for a coach. How to make solo training work is covered in <a href=\"/en/train-boxing-alone.html\">how to train boxing alone</a>.</p>\n"),
+    ],
+    faq=[
+        ("What is the best boxing app?",
+         "It depends on how you train. What matters are callouts during training, adjustable rounds, content for your sport and level and clear technique explanations. The best way is to test an app for a week in real training."),
+        ("Can you learn boxing with an app?",
+         "The basics and training at home: yes, if the app explains technique and guides you through rounds. It doesn't replace sparring, partner drills or corrections from a coach."),
+        ("Do I need a paid boxing app?",
+         "Not necessarily to start with. A round timer with combo callouts covers many sessions – for example our free boxing timer in the browser. A subscription is worth it if you want plans, feedback or more content."),
+    ],
+    read_next='<a href="/en/boxing-timer.html">Boxing timer</a> · <a href="/en/boxing-combo-generator.html">Combo generator</a> · <a href="/en/boxing-techniques.html">Techniques in 3D video</a> · <a href="/en/train-boxing-alone.html">Train boxing alone</a>',
+    cta_h="Run the test with Combat Coach",
+    cta_p="Callouts, rounds, 3D technique and a learning path – free to try. Now on the App Store, Android coming soon.",
+)
+
+
 def main():
     shells = {"de": g.shell("rundenzeiten-boxen.html"), "en": g.shell("en/boxing-round-length.html")}
     pages = [("de", MT_DE, MT_EN["slug"], "Ratgeber"), ("en", MT_EN, MT_DE["slug"], "Guides"),
-             ("de", MMA_DE, MMA_EN["slug"], "Ratgeber"), ("en", MMA_EN, MMA_DE["slug"], "Guides")]
+             ("de", MMA_DE, MMA_EN["slug"], "Ratgeber"), ("en", MMA_EN, MMA_DE["slug"], "Guides"),
+             ("de", BA_DE, BA_EN["slug"], "Ratgeber"), ("en", BA_EN, BA_DE["slug"], "Guides")]
     for lang, d, other, hub in pages:
         p = ROOT / ("" if lang == "de" else "en") / d["slug"]
         p.write_text(build(lang, d, other, shells, hub), encoding="utf-8")

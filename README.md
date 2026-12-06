@@ -24,5 +24,5 @@ Reproduzierbare Helfer, nicht Teil der Website (per `robots.txt` von der Indexie
 | `tools/add_toc.py` | Inhaltsverzeichnis mit Sprungmarken in den Ratgeberseiten (idempotent) |
 | `tools/gen_timer_formats.py` | erzeugt die Format-Timer (Muay Thai, MMA, Tabata; DE+EN) aus den Basis-Timern — überschreibt die Zielseiten |
 | `tools/gen_technique_pages.py` | erzeugt Technik-Hub + 7 Technik-Seiten (DE+EN) mit den 3D-Clips aus `/videos/` — überschreibt die Zielseiten |
-| `tools/gen_guides_dec.py` | erzeugt Muay-Thai-Kombinationen + MMA-Striking (DE+EN) — überschreibt die Zielseiten |
+| `tools/gen_guides_dec.py` | erzeugt Muay-Thai-Kombinationen, MMA-Striking und Box-App-Checkliste (DE+EN) — überschreibt die Zielseiten |
 | `tools/update_sitemap.py` | setzt `lastmod` in `sitemap.xml` aus dem Git-Verlauf |

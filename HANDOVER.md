@@ -35,7 +35,7 @@ Veröffentlichen = `git push origin main`. GitHub Pages baut automatisch (1–2 
 | Bereich | Dateien |
 |---|---|
 | Startseiten | `index.html` (DE), `en/index.html` (EN) — Wörterbuch-i18n, EN-Text ist in die EN-Seite eingebacken |
-| Ratgeber (je DE + EN) | `boxen-alleine-trainieren` / `train-boxing-alone`, `boxsack-training-anfaenger` / `heavy-bag-training-beginners`, `schattenboxen-kombinationen` / `shadowboxing-combinations`, `kickboxen-training` / `kickboxing-training`, `muay-thai-training` / `muay-thai-training`, `muay-thai-kombinationen` / `muay-thai-combinations` (20 Combos), `mma-striking-training` (DE + EN gleicher Slug; nur Stand-up). Die beiden letzten erzeugt `tools/gen_guides_dec.py` (überschreibt sie) |
+| Ratgeber (je DE + EN) | `boxen-alleine-trainieren` / `train-boxing-alone`, `boxsack-training-anfaenger` / `heavy-bag-training-beginners`, `schattenboxen-kombinationen` / `shadowboxing-combinations`, `kickboxen-training` / `kickboxing-training`, `muay-thai-training` / `muay-thai-training`, `muay-thai-kombinationen` / `muay-thai-combinations` (20 Combos), `mma-striking-training` (DE + EN gleicher Slug; nur Stand-up), `box-app-checkliste` / `boxing-app-checklist`. Die drei letzten erzeugt `tools/gen_guides_dec.py` (überschreibt sie) |
 | Tools (je DE + EN) | `box-kombinationen-generator` / `boxing-combo-generator` (zufällige Combos nach Level, Ansage, Namen/Zahlen, URL-Presets) |
 | Rundenzeiten (je DE + EN) | `rundenzeiten-boxen` / `boxing-round-length` (Formate aller Sportarten, jede Zeile verlinkt einen voreingestellten Timer) |
 | Technik-Seiten (je DE + EN) | Hub `box-techniken` / `boxing-techniques` + 7 Seiten: `boxstellung`, `jab-technik`, `cross-technik`, `haken-boxen-technik`, `uppercut-technik`, `blocken-boxen`, `roundhouse-kick-technik` (EN: `boxing-stance`, `jab-technique`, `cross-punch-technique`, `hook-punch-technique`, `uppercut-technique`, `how-to-block-punches`, `roundhouse-kick-technique`). Erzeugt von `tools/gen_technique_pages.py` (überschreibt die 16 Seiten – Texte dort ändern, nicht im HTML). Clips in `/videos/` |
@@ -103,6 +103,8 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - Format-Timer übernehmen das alles aus `box-timer.html` über `gen_timer_formats.py` (Block zwischen `<!-- embed -->`-Markern). Änderungen am Einbett-Modus also in den Basisseiten machen und das Skript neu laufen lassen.
 - Embed-URLs haben das Canonical der Hauptseite, kein eigenes Indexierungsproblem.
 
+- **Box-App-Checkliste** (`box-app-checkliste` / `en/boxing-app-checklist`, 06.12.): 8 Kriterien, Checkliste, Ein-Wochen-Test, eigene App ehrlich bewertet (inkl. Grenzen: kein Grappling, nur iPhone, KI ersetzt keinen Trainer). **Bewusst keine Konkurrenz-Apps nennen** – Offenlegung im Lead („wir sind nicht neutral“). App-Fakten nur aus den Startseiten-Texten (Free/Pro-Liste); bei Änderungen am Funktionsumfang dort UND in `gen_guides_dec.py` nachziehen.
+
 ## 5. Offene Aufgaben (nach Priorität)
 
 1. **Android-Release nachziehen:** Play-Link in beide Startseiten (Badge aktivieren), Wartelisten-Block ersetzen/entfernen, Wording „Jetzt für iOS & Android", Schema `operatingSystem` prüfen, Wartelisten-Mails aus Formspree zum Start versenden.
@@ -110,7 +112,7 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 3. **Formspree:** Auftragsverarbeitungsvertrag abschließen, Eingänge prüfen; Datenschutz-Abschnitt 4 vom Betreiber prüfen lassen.
 4. **Search Console:** Indexierung beantragen für `/privacy.html`, `/tabata-timer.html`, englische Seiten; nach 2–4 Wochen Daten erneut auswerten (Export „Leistung" + „Seiten") und Titel/Inhalte nachziehen.
 5. **App-Screens einbauen:** zwei neue Screens (Drills, Digital Sparring) als WebP in Telefonrahmen; die Platzhalter „Screenshot folgt" (Combat Camp, KI-Plan) warten auf Bilder (`screenshots/combat_camp`, `ai_plan`; `python3 tools/optimize_images.py`).
-6. **SEO-Plan (06.12.), noch offen:** (Muay Thai + MMA erledigt s. 4d, Einbetten erledigt s. 4e – Gyms/Vereine/Blogs gezielt darauf hinweisen) ehrlicher Box-App-Vergleich, en-*-Marketing-URL in ASC auf /en/ (nur nach OK).
+6. **SEO-Plan (06.12.), noch offen:** (Muay Thai + MMA erledigt s. 4d, Einbetten erledigt s. 4e – Gyms/Vereine/Blogs gezielt darauf hinweisen) Box-App-Checkliste erledigt s. 4e, en-*-Marketing-URL in ASC auf /en/ (nur nach OK).
 7. **Ideen, noch offen:** installierbare Timer-PWA (Manifest + vorsichtiger Service Worker, offline im Gym); Technik-Grafiken aus den Blender-Animationen für die Ratgeber (Schlagnummern-System); weitere Ratgeber nach Suchdaten (z. B. „Kickbox-Kombinationen"); Backlinks/Reichweite.
 
 ## 6. Gelernte Stolpersteine

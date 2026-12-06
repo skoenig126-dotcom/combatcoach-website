@@ -12,6 +12,7 @@ Built in Berlin by a martial artist with 10+ years of training experience. Conta
 - [Muay Thai for beginners](https://combatcoach.org/en/muay-thai-training.html): teep, roundhouse, elbows, knees, ten combinations
 - [Muay Thai combos](https://combatcoach.org/en/muay-thai-combinations.html): 20 combinations sorted by goal (low-kick set-ups, teeps, body, elbows & knees, counters)
 - [MMA striking at home](https://combatcoach.org/en/mma-striking-training.html): stand-up only (Combat Coach does not cover grappling), stance, 10 combos, 3x5 plan
+- [How to choose a boxing app](https://combatcoach.org/en/boxing-app-checklist.html): 8 criteria, checklist, one-week test; written by the Combat Coach team, names no competitors and lists our own app's limits
 - [All guides](https://combatcoach.org/en/guides.html)
 
 ## Technique pages with 3D clips (English)
@@ -40,6 +41,7 @@ Built in Berlin by a martial artist with 10+ years of training experience. Conta
 - [Muay Thai Training für Anfänger](https://combatcoach.org/muay-thai-training.html)
 - [Muay-Thai-Kombinationen](https://combatcoach.org/muay-thai-kombinationen.html)
 - [MMA-Striking zu Hause trainieren](https://combatcoach.org/mma-striking-training.html)
+- [Woran du eine gute Box-App erkennst](https://combatcoach.org/box-app-checkliste.html)
 - [Alle Ratgeber](https://combatcoach.org/ratgeber.html)
 
 ## Technik-Seiten mit 3D-Clips (Deutsch)
