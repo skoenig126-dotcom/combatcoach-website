@@ -61,6 +61,7 @@
       },
       "sameAs": [
         "https://instagram.com/combat.coach_app",
+        "https://www.tiktok.com/@combat.coach_app",
         "https://bsky.app/profile/combatcoach.bsky.social",
         "https://apps.apple.com/app/id6744414102"
       ]
@@ -544,6 +545,12 @@
     .footer__logo { width: min(330px, 76%); height: auto; margin-bottom: 1.5rem; }
     .footer__lead h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); }
     .footer__lead p { color: var(--cream-dim); margin-top: 0.8rem; max-width: 460px; }
+    .follow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--gap); }
+    .follow__card { display: flex; align-items: center; gap: 1.1rem; padding: 1.4rem 1.6rem; background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius); color: var(--cream); transition: border-color .25s, transform .25s; }
+    .follow__card:hover { border-color: var(--red); transform: translateY(-3px); }
+    .follow__card svg { width: 34px; height: 34px; flex: none; color: var(--red); }
+    .follow__card strong { display: block; font-size: 1.1rem; }
+    .follow__card span span { display: block; color: var(--cream-dim); font-size: .92rem; overflow-wrap: anywhere; }
     .socials { display: flex; gap: 0.8rem; margin-top: 1.6rem; flex-wrap: wrap; }
     .social {
       width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px;
@@ -1151,6 +1158,27 @@
     </div>
   </section>
 
+  <!-- ====================== SOCIAL ====================== -->
+  <section id="social">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="social.eyebrow">Social media</span>
+        <h2 data-i18n="social.h2">Follow Combat Coach.</h2>
+        <p data-i18n="social.p">Combos to follow along, technique tips and training plans on Instagram and TikTok.</p>
+      </div>
+      <div class="follow reveal">
+        <a class="follow__card" href="https://www.instagram.com/combat.coach_app/" target="_blank" rel="me noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <span><strong>Instagram</strong><span>@combat.coach_app</span></span>
+        </a>
+        <a class="follow__card" href="https://www.tiktok.com/@combat.coach_app" target="_blank" rel="me noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.6 1.5V6.8a4.8 4.8 0 0 1-4.7-4.8z"/></svg>
+          <span><strong>TikTok</strong><span>@combat.coach_app</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ====================== CTA ====================== -->
   <section id="download" class="cta">
     <div class="container">
@@ -1200,6 +1228,9 @@
           <div class="socials">
             <a class="social" href="https://instagram.com/combat.coach_app" target="_blank" rel="noopener" aria-label="Instagram">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="social" href="https://www.tiktok.com/@combat.coach_app" target="_blank" rel="me noopener" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.6 1.5V6.8a4.8 4.8 0 0 1-4.7-4.8z"/></svg>
             </a>
             <a class="social" href="mailto:info@combatcoach.org" aria-label="E-Mail">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7L22 6"/></svg>
@@ -1288,6 +1319,9 @@
         "cta.p": "Combat Coach ist für das iPhone verfügbar. Die Android-Version folgt in den nächsten Wochen.",
         "cta.soon": "Demnächst bei",
         "cta.now": "Jetzt im",
+        "social.eyebrow": "Social Media",
+        "social.h2": "Folge Combat Coach.",
+        "social.p": "Kombinationen zum Mitmachen, Technik-Tipps und Trainingspläne auf Instagram und TikTok.",
         "foot.eyebrow": "Kontakt aufnehmen",
         "foot.h2": "Wir freuen uns über dein Feedback.",
         "foot.p": "Wenn du Fragen hast oder uns zu neuen Features inspirieren möchtest, melde dich einfach bei uns.",
@@ -1440,6 +1474,9 @@
         "cta.p": "Combat Coach is available for iPhone. The Android version follows in the coming weeks.",
         "cta.soon": "Coming soon to",
         "cta.now": "Download on the",
+        "social.eyebrow": "Social media",
+        "social.h2": "Follow Combat Coach.",
+        "social.p": "Combos to follow along, technique tips and training plans on Instagram and TikTok.",
         "foot.eyebrow": "Get in touch",
         "foot.h2": "We'd love to hear your feedback.",
         "foot.p": "If you have any questions or would like to provide us inspiration for new features, just get in touch.",
