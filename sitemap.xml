@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://combatcoach.org/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/" />
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://combatcoach.org/en/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/" />
@@ -19,7 +19,7 @@
   </url>
   <url>
     <loc>https://combatcoach.org/boxen-alleine-trainieren.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/boxen-alleine-trainieren.html" />
@@ -339,7 +339,7 @@
   </url>
   <url>
     <loc>https://combatcoach.org/ueber-uns.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/ueber-uns.html" />
@@ -347,7 +347,7 @@
   </url>
   <url>
     <loc>https://combatcoach.org/en/about.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/ueber-uns.html" />
