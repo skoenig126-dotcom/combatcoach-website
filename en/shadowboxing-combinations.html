@@ -44,7 +44,7 @@
         }
       },
       "datePublished": "2026-07-11",
-      "dateModified": "2026-09-14",
+      "dateModified": "2026-12-17",
       "mainEntityOfPage": "https://combatcoach.org/en/shadowboxing-combinations.html",
       "inLanguage": "en"
     },
@@ -239,6 +239,12 @@
     .appbar__x{flex:0 0 auto;background:none;border:0;color:var(--cream-faint);font-size:1.2rem;line-height:1;padding:.2rem .3rem;cursor:pointer}
     @media(max-width:820px){.appbar{display:flex}body{padding-bottom:88px}}
     @media print{.appbar{display:none!important}}
+    .clip{margin:.8rem 0 1.4rem;max-width:620px;border:1px solid var(--border-2,var(--border));border-radius:var(--radius);overflow:hidden;background:#000}
+    .clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;cursor:pointer}
+    .clip figcaption{padding:.75rem 1rem;font-size:.8rem;color:var(--cream-dim);border-top:1px solid var(--border)}
+    .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;margin:1rem 0 1.4rem}
+    .clips .clip{margin:0}
+    .tldr{margin:1.2rem 0;padding:1rem 1.2rem;border-left:3px solid var(--red);background:var(--glass);border-radius:0 14px 14px 0}
   </style>
   <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -263,9 +269,10 @@
       <nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Combat Coach</a> / Guide</nav>
 
       <h1>Shadowboxing: combinations and how to <span class="accent">structure your training</span></h1>
-      <p class="byline">By the <a href="/en/about.html">founder &amp; developer</a> of Combat Coach · Updated 14 September 2026</p>
+      <p class="byline">By the <a href="/en/about.html">founder &amp; developer</a> of Combat Coach · Updated 17 December 2026</p>
       <p class="lead">No equipment, no space needed, no excuses: shadowboxing is the most honest training in fight sports — it exposes every technical weakness. Here you get 10 combinations from beginner to advanced, three round formats and a ready-made 15-minute workout.</p>
       <p class="app-strip">Want the combos called out instead of reading them? <a href="https://apps.apple.com/app/apple-store/id6744414102?pt=127759282&ct=website-guide-top&mt=8" target="_blank" rel="noopener">Get Combat Coach free on the App Store</a> — or try it right now in your browser with the <a href="/en/boxing-combo-generator.html">combo generator</a>.</p>
+      <p class="tldr"><strong>In short:</strong> 15–25 minutes in 3–5 rounds of 2–3 minutes is plenty to start, without weights. Begin with jab and cross (1-2), then add the hook (1-2-3) and keep your guard up. Ready to copy: the <a href="#example-15-minute-shadowboxing-workout">15-minute workout</a>.</p>
 
       <nav class="toc" aria-label="Table of contents">
         <p class="toc__title">In this guide</p>
@@ -302,6 +309,21 @@
 
       <h2 id="the-number-system-the-language-of-combinations">The number system: the language of combinations</h2>
       <p>In boxing, the basic punches have numbers — that's how combinations are called out fast: <strong>1 = jab, 2 = cross, 3 = lead hook, 4 = rear hook, 5 = lead uppercut, 6 = rear uppercut</strong>. A "1-2-3" is jab–cross–hook. Learn the numbers — every good combo callout builds on them.</p>
+
+      <div class="clips">
+        <figure class="clip">
+          <video muted loop playsinline preload="none" poster="/videos/jab-guard.webp" width="960" height="540" aria-label="Jab: Keep your guard up"><source src="/videos/jab-guard.mp4" type="video/mp4" /></video>
+          <figcaption>Jab: Keep your guard up. <a href="/en/jab-technique.html">Jab technique step by step</a></figcaption>
+        </figure>
+        <figure class="clip">
+          <video muted loop playsinline preload="none" poster="/videos/cross-legs.webp" width="960" height="540" aria-label="Cross: Force starts in the foot"><source src="/videos/cross-legs.mp4" type="video/mp4" /></video>
+          <figcaption>Cross: Force starts in the foot. <a href="/en/cross-punch-technique.html">Cross technique step by step</a></figcaption>
+        </figure>
+        <figure class="clip">
+          <video muted loop playsinline preload="none" poster="/videos/hook-hips.webp" width="960" height="540" aria-label="Hook: The body follows the hips"><source src="/videos/hook-hips.mp4" type="video/mp4" /></video>
+          <figcaption>Hook: The body follows the hips. <a href="/en/hook-punch-technique.html">Hook technique step by step</a></figcaption>
+        </figure>
+      </div>
 
       <h2 id="your-4-week-plan-learning-shadowboxing-step-by-step">Your 4-week plan: learning shadowboxing step by step</h2>
       <p>Three to four sessions a week of 15 minutes each is plenty. Only move on to the next week when the current movement runs without thinking — speed follows once the technique is solid.</p>
@@ -439,6 +461,24 @@
     document.getElementById('appbar-x').addEventListener('click', function () {
       bar.classList.remove('is-on'); try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
     });
+  })();
+  </script>
+  <script>
+  (function () {
+    var vids = document.querySelectorAll('.clip video');
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    vids.forEach(function (v) {
+      v.addEventListener('click', function () { if (v.paused) { v.play(); v.dataset.user = ''; } else { v.pause(); v.dataset.user = '1'; } });
+    });
+    if (still || !('IntersectionObserver' in window)) { vids.forEach(function (v) { v.controls = true; }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v.dataset.user) { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); } }
+        else { v.pause(); }
+      });
+    }, { threshold: 0.5 });
+    vids.forEach(function (v) { io.observe(v); });
   })();
   </script>
 </body>

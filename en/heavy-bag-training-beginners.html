@@ -44,7 +44,7 @@
         }
       },
       "datePublished": "2026-07-11",
-      "dateModified": "2026-09-14",
+      "dateModified": "2026-12-17",
       "mainEntityOfPage": "https://combatcoach.org/en/heavy-bag-training-beginners.html",
       "inLanguage": "en"
     },
@@ -257,6 +257,12 @@
     .appbar__x{flex:0 0 auto;background:none;border:0;color:var(--cream-faint);font-size:1.2rem;line-height:1;padding:.2rem .3rem;cursor:pointer}
     @media(max-width:820px){.appbar{display:flex}body{padding-bottom:88px}}
     @media print{.appbar{display:none!important}}
+    .clip{margin:.8rem 0 1.4rem;max-width:620px;border:1px solid var(--border-2,var(--border));border-radius:var(--radius);overflow:hidden;background:#000}
+    .clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;cursor:pointer}
+    .clip figcaption{padding:.75rem 1rem;font-size:.8rem;color:var(--cream-dim);border-top:1px solid var(--border)}
+    .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;margin:1rem 0 1.4rem}
+    .clips .clip{margin:0}
+    .tldr{margin:1.2rem 0;padding:1rem 1.2rem;border-left:3px solid var(--red);background:var(--glass);border-radius:0 14px 14px 0}
   </style>
   <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -281,9 +287,10 @@
       <nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Combat Coach</a> / Guide</nav>
 
       <h1>Heavy bag drills for beginners: 10 drills, 3 workouts &amp; a <span class="accent">weekly routine</span></h1>
-      <p class="byline">By the <a href="/en/about.html">founder &amp; developer</a> of Combat Coach · Updated 14 September 2026</p>
+      <p class="byline">By the <a href="/en/about.html">founder &amp; developer</a> of Combat Coach · Updated 17 December 2026</p>
       <p class="lead">The bag is hanging, the gloves are ready — now what? Most beginners just swing away and quit after ten minutes, exhausted and frustrated. Here's the structured way in: basic punches, ten drills and ready-made workouts.</p>
       <p class="app-strip">Want the combos called out instead of reading them? <a href="https://apps.apple.com/app/apple-store/id6744414102?pt=127759282&ct=website-guide-top&mt=8" target="_blank" rel="noopener">Get Combat Coach free on the App Store</a> — or try it right now in your browser with the <a href="/en/boxing-combo-generator.html">combo generator</a>.</p>
+      <p class="tldr"><strong>In short:</strong> Train two to three times a week with at least one rest day, always with hand wraps and boxing gloves. Start with 3×2 easy minutes, then move on to the <a href="#heavy-bag-workouts-for-beginners-10-20-and-30-minutes">10, 20 or 30-minute workout</a>.</p>
 
       <nav class="toc" aria-label="Table of contents">
         <p class="toc__title">In this guide</p>
@@ -323,12 +330,24 @@
 
       <h3>Jab — the lead hand</h3>
       <p>The straight punch with your front hand. Short, fast, back to guard. The jab is your metronome: it measures distance and opens almost every combination.</p>
+      <figure class="clip">
+        <video muted loop playsinline preload="none" poster="/videos/jab-shoulder.webp" width="960" height="540" aria-label="Jab: Shoulder rolls forward and up"><source src="/videos/jab-shoulder.mp4" type="video/mp4" /></video>
+        <figcaption>Jab: Shoulder rolls forward and up. <a href="/en/jab-technique.html">Jab technique step by step</a></figcaption>
+      </figure>
 
       <h3>Cross — the rear hand</h3>
       <p>The straight punch with your back hand, driven by hip rotation. Power comes from the ground through the hips — not from the arm. The bag tells you instantly whether your rotation is right.</p>
+      <figure class="clip">
+        <video muted loop playsinline preload="none" poster="/videos/cross-hips.webp" width="960" height="540" aria-label="Cross: Rotate from the hips"><source src="/videos/cross-hips.mp4" type="video/mp4" /></video>
+        <figcaption>Cross: Rotate from the hips. <a href="/en/cross-punch-technique.html">Cross technique step by step</a></figcaption>
+      </figure>
 
       <h3>Hook</h3>
       <p>A sideways punch with a bent arm, elbow at shoulder height. Beginner mistake number one: winding up too far. The hook is short and comes from turning the torso.</p>
+      <figure class="clip">
+        <video muted loop playsinline preload="none" poster="/videos/hook-arm.webp" width="960" height="540" aria-label="Hook: Arm bent at 90 degrees"><source src="/videos/hook-arm.mp4" type="video/mp4" /></video>
+        <figcaption>Hook: Arm bent at 90 degrees. <a href="/en/hook-punch-technique.html">Hook technique step by step</a></figcaption>
+      </figure>
 
       <h3>Body hook</h3>
       <p>Like the hook, but aimed low with bent knees. Trains legs and core — and lands with a deeply satisfying thud on the bag.</p>
@@ -520,6 +539,24 @@
     document.getElementById('appbar-x').addEventListener('click', function () {
       bar.classList.remove('is-on'); try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
     });
+  })();
+  </script>
+  <script>
+  (function () {
+    var vids = document.querySelectorAll('.clip video');
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    vids.forEach(function (v) {
+      v.addEventListener('click', function () { if (v.paused) { v.play(); v.dataset.user = ''; } else { v.pause(); v.dataset.user = '1'; } });
+    });
+    if (still || !('IntersectionObserver' in window)) { vids.forEach(function (v) { v.controls = true; }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v.dataset.user) { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); } }
+        else { v.pause(); }
+      });
+    }, { threshold: 0.5 });
+    vids.forEach(function (v) { io.observe(v); });
   })();
   </script>
 </body>

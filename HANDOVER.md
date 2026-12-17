@@ -106,6 +106,12 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 
 - **Box-App-Checkliste** (`box-app-checkliste` / `en/boxing-app-checklist`, 06.12.): 8 Kriterien, Checkliste, Ein-Wochen-Test, eigene App ehrlich bewertet (inkl. Grenzen: kein Grappling, nur iPhone, KI ersetzt keinen Trainer). **Bewusst keine Konkurrenz-Apps nennen** – Offenlegung im Lead („wir sind nicht neutral“). App-Fakten nur aus den Startseiten-Texten (Free/Pro-Liste); bei Änderungen am Funktionsumfang dort UND in `gen_guides_dec.py` nachziehen.
 
+## 4f. SEO-Runde 17.12.2026 (GSC-Export 6 Monate bis 15.12.)
+- Stand: 1.–15.12. = 63 Klicks / 2.803 Impressionen (1.–15.11.: 35 / 1.090).
+- Umgesetzt: Technik-Clips + „Kurz gesagt“-Box auf Boxsack-Ratgeber (DE/EN) und Schattenboxen (DE/EN), Links auf die Technik-Seiten. Neuer Titel `en/train-boxing-alone`: „Solo Boxing Training: How to Train Boxing Alone at Home“.
+- **Vergleichen ab 15.01.2027** (Ausgangswerte, 6-Monats-Schnitt): boxsack-training-anfaenger Pos. 11,8 / CTR 1,6 %; en/heavy-bag Pos. 25,3 / 0,4 %; schattenboxen Pos. 8,8 / 2,4 %; en/shadowboxing Pos. 8,7 / 2,3 %; en/train-boxing-alone Pos. 8,7 / 0,9 %. Für den Vergleich im Export nur den Zeitraum ab 18.12. wählen.
+- Zurückgestellt: „boxing timer“ (Pos. 60), weitere Sprachen. Technik-/MMA-Seiten im Januar neu bewerten.
+
 ## 5. Offene Aufgaben (nach Priorität)
 
 1. **Android-Release nachziehen:** Play-Link in beide Startseiten (Badge aktivieren), Wartelisten-Block ersetzen/entfernen, Wording „Jetzt für iOS & Android", Schema `operatingSystem` prüfen, Wartelisten-Mails aus Formspree zum Start versenden.
