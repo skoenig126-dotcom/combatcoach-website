@@ -413,4 +413,52 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://combatcoach.org/box-kombinationen.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/box-kombinationen.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/boxing-combinations.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/en/boxing-combinations.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/box-kombinationen.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/boxing-combinations.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/kickbox-kombinationen.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/kickbox-kombinationen.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/kickboxing-combinations.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/en/kickboxing-combinations.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/kickbox-kombinationen.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/kickboxing-combinations.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/beinarbeit-boxen.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/beinarbeit-boxen.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/boxing-footwork-drills.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/en/boxing-footwork-drills.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/beinarbeit-boxen.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/boxing-footwork-drills.html" />
+  </url>
 </urlset>

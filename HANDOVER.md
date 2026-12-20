@@ -112,6 +112,13 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - **Vergleichen ab 15.01.2027** (Ausgangswerte, 6-Monats-Schnitt): boxsack-training-anfaenger Pos. 11,8 / CTR 1,6 %; en/heavy-bag Pos. 25,3 / 0,4 %; schattenboxen Pos. 8,8 / 2,4 %; en/shadowboxing Pos. 8,7 / 2,3 %; en/train-boxing-alone Pos. 8,7 / 0,9 %. Für den Vergleich im Export nur den Zeitraum ab 18.12. wählen.
 - Zurückgestellt: „boxing timer“ (Pos. 60), weitere Sprachen. Technik-/MMA-Seiten im Januar neu bewerten.
 
+## 4g. SEO-Runde 20.12.2026 (GSC-Export 3 Monate bis 18.12.)
+- 15.–18.12. = 90–121 Impressionen/Tag (Spitze 08.–10.12.: 251–271). Google-Core-Update läuft seit 02.12., bis zu 3 Wochen.
+- Drei neue Ratgeber (DE+EN): `box-kombinationen`/`en/boxing-combinations` (Schlagnummern 1–6, 20 Combos), `kickbox-kombinationen`/`en/kickboxing-combinations` (18 Combos), `beinarbeit-boxen`/`en/boxing-footwork-drills` (8 Übungen). Texte in `tools/gen_guides_dec20.py`.
+- Verlinkt aus Startseiten (Zeile „Neu:“), Hubs, 8 Ratgebern („Weiterlesen“), Generator, Sitemap, llms.txt. Titel/Texte der Seiten aus 4f bewusst nicht geändert, damit der Vergleich ab 15.01. gilt.
+- Beobachten: `kickboxen-training` rankte für „kickbox kombinationen“ (Pos. ~8) – prüfen, ob die neue Seite übernimmt oder beide sich behindern.
+- Inhalte vom Nutzer fachlich gegenlesen lassen.
+
 ## 5. Offene Aufgaben (nach Priorität)
 
 1. **Android-Release nachziehen:** Play-Link in beide Startseiten (Badge aktivieren), Wartelisten-Block ersetzen/entfernen, Wording „Jetzt für iOS & Android", Schema `operatingSystem` prüfen, Wartelisten-Mails aus Formspree zum Start versenden.

@@ -10,6 +10,9 @@ Built in Berlin by a martial artist with 10+ years of training experience. Conta
 - [Shadowboxing combinations](https://combatcoach.org/en/shadowboxing-combinations.html): punch-number system, 4-week beginner plan, ten combinations
 - [Kickboxing for beginners](https://combatcoach.org/en/kickboxing-training.html): techniques, ten combinations by level, 20-minute workout
 - [Muay Thai for beginners](https://combatcoach.org/en/muay-thai-training.html): teep, roundhouse, elbows, knees, ten combinations
+- [Boxing combinations by number](https://combatcoach.org/en/boxing-combinations.html): punch numbers 1-6 and 20 combos (basics, hooks, body, uppercuts, counters)
+- [Kickboxing combinations](https://combatcoach.org/en/kickboxing-combinations.html): 18 combos sorted by goal, 5-round plan
+- [Boxing footwork drills](https://combatcoach.org/en/boxing-footwork-drills.html): basic steps, pivot, 8 drills, 15-minute home plan
 - [Muay Thai combos](https://combatcoach.org/en/muay-thai-combinations.html): 20 combinations sorted by goal (low-kick set-ups, teeps, body, elbows & knees, counters)
 - [MMA striking at home](https://combatcoach.org/en/mma-striking-training.html): stand-up only (Combat Coach does not cover grappling), stance, 10 combos, 3x5 plan
 - [How to choose a boxing app](https://combatcoach.org/en/boxing-app-checklist.html): 8 criteria, checklist, one-week test; written by the Combat Coach team, names no competitors and lists our own app's limits
@@ -39,6 +42,9 @@ Built in Berlin by a martial artist with 10+ years of training experience. Conta
 - [Schattenboxen für Anfänger](https://combatcoach.org/schattenboxen-kombinationen.html)
 - [Kickboxen für Anfänger](https://combatcoach.org/kickboxen-training.html)
 - [Muay Thai Training für Anfänger](https://combatcoach.org/muay-thai-training.html)
+- [Box-Kombinationen mit Nummern](https://combatcoach.org/box-kombinationen.html)
+- [Kickbox-Kombinationen](https://combatcoach.org/kickbox-kombinationen.html)
+- [Beinarbeit im Boxen](https://combatcoach.org/beinarbeit-boxen.html)
 - [Muay-Thai-Kombinationen](https://combatcoach.org/muay-thai-kombinationen.html)
 - [MMA-Striking zu Hause trainieren](https://combatcoach.org/mma-striking-training.html)
 - [Woran du eine gute Box-App erkennst](https://combatcoach.org/box-app-checkliste.html)
