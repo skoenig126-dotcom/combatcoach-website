@@ -170,7 +170,8 @@
     .field input:focus,.field select:focus{outline:none;border-color:var(--red)}
     .field select option{background:#141414;color:var(--cream)}
     .field--split{display:flex;gap:.4rem;align-items:center}
-    .field--split input{text-align:center}
+    .field--split input{text-align:center;min-width:0;padding-left:.25rem;padding-right:.25rem;-moz-appearance:textfield;appearance:textfield}
+    .field--split input::-webkit-inner-spin-button,.field--split input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
     .field--split span{color:var(--cream-faint);font-size:.7rem}
     .presets{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1.3rem}
     .presets>span{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-faint);margin-right:.2rem}
