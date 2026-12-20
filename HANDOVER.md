@@ -117,6 +117,8 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - Drei neue Ratgeber (DE+EN): `box-kombinationen`/`en/boxing-combinations` (Schlagnummern 1–6, 20 Combos), `kickbox-kombinationen`/`en/kickboxing-combinations` (18 Combos), `beinarbeit-boxen`/`en/boxing-footwork-drills` (8 Übungen). Texte in `tools/gen_guides_dec20.py`.
 - Verlinkt aus Startseiten (Zeile „Neu:“), Hubs, 8 Ratgebern („Weiterlesen“), Generator, Sitemap, llms.txt. Titel/Texte der Seiten aus 4f bewusst nicht geändert, damit der Vergleich ab 15.01. gilt.
 - Beobachten: `kickboxen-training` rankte für „kickbox kombinationen“ (Pos. ~8) – prüfen, ob die neue Seite übernimmt oder beide sich behindern.
+- Ergänzt am selben Tag: `muay-thai-boxsack-training`/`en/muay-thai-heavy-bag-workout` (Anfragen „muay thai shadow boxing/pad/bag combos“, Pos. 7–10). Abgrenzung: Rundenpläne fürs Alleintraining; `muay-thai-kombinationen` bleibt die Combo-Sammlung.
+- Geplant ab ca. 28.12. (nach dem Core-Update): Roundhouse-Kick-Seiten ausbauen („roundhouse kick“: 70 Impressionen, Pos. 11,5, 0 Klicks).
 - Inhalte vom Nutzer fachlich gegenlesen lassen.
 
 ## 5. Offene Aufgaben (nach Priorität)

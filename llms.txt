@@ -14,6 +14,7 @@ Built in Berlin by a martial artist with 10+ years of training experience. Conta
 - [Kickboxing combinations](https://combatcoach.org/en/kickboxing-combinations.html): 18 combos sorted by goal, 5-round plan
 - [Boxing footwork drills](https://combatcoach.org/en/boxing-footwork-drills.html): basic steps, pivot, 8 drills, 15-minute home plan
 - [Muay Thai combos](https://combatcoach.org/en/muay-thai-combinations.html): 20 combinations sorted by goal (low-kick set-ups, teeps, body, elbows & knees, counters)
+- [Muay Thai heavy bag & shadow boxing workouts](https://combatcoach.org/en/muay-thai-heavy-bag-workout.html): 30-minute bag workout, 11-minute shadow boxing workout, 6 combos
 - [MMA striking at home](https://combatcoach.org/en/mma-striking-training.html): stand-up only (Combat Coach does not cover grappling), stance, 10 combos, 3x5 plan
 - [How to choose a boxing app](https://combatcoach.org/en/boxing-app-checklist.html): 8 criteria, checklist, one-week test; written by the Combat Coach team, names no competitors and lists our own app's limits
 - [All guides](https://combatcoach.org/en/guides.html)
@@ -46,6 +47,7 @@ Built in Berlin by a martial artist with 10+ years of training experience. Conta
 - [Kickbox-Kombinationen](https://combatcoach.org/kickbox-kombinationen.html)
 - [Beinarbeit im Boxen](https://combatcoach.org/beinarbeit-boxen.html)
 - [Muay-Thai-Kombinationen](https://combatcoach.org/muay-thai-kombinationen.html)
+- [Muay Thai am Boxsack & Schattenboxen](https://combatcoach.org/muay-thai-boxsack-training.html)
 - [MMA-Striking zu Hause trainieren](https://combatcoach.org/mma-striking-training.html)
 - [Woran du eine gute Box-App erkennst](https://combatcoach.org/box-app-checkliste.html)
 - [Alle Ratgeber](https://combatcoach.org/ratgeber.html)

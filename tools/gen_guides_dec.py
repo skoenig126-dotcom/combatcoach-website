@@ -142,7 +142,7 @@ MT_DE = dict(
         ("Kann man Muay-Thai-Kombinationen alleine trainieren?",
          "Ja, als Schattenboxen und am Sack. Am besten lässt du sie dir ansagen, damit du reagierst statt abzulesen. Konter und Clinch brauchen langfristig einen Partner."),
     ],
-    read_next='<a href="/muay-thai-training.html">Muay Thai lernen</a> · <a href="/roundhouse-kick-technik.html">Roundhouse Kick im 3D-Video</a> · <a href="/muay-thai-timer.html">Muay-Thai-Timer</a> · <a href="/kickboxen-training.html">Kickboxen für Anfänger</a>',
+    read_next='<a href="/muay-thai-boxsack-training.html">Muay Thai am Boxsack</a> · <a href="/muay-thai-training.html">Muay Thai lernen</a> · <a href="/roundhouse-kick-technik.html">Roundhouse Kick im 3D-Video</a> · <a href="/muay-thai-timer.html">Muay-Thai-Timer</a> · <a href="/kickboxen-training.html">Kickboxen für Anfänger</a>',
     cta_h="Muay Thai mit Ansage",
     cta_p="Combat Coach sagt dir Muay-Thai-Kombinationen mit Kicks, Knien und Ellbogen an und führt deine Runden – zu Hause, am Sack oder im Gym. Jetzt im App Store, Android folgt bald.",
 )
@@ -202,7 +202,7 @@ MT_EN = dict(
         ("Can you train Muay Thai combos alone?",
          "Yes, as shadowboxing and on the bag. Ideally have them called out so you react instead of reading. Counters and the clinch need a partner in the long run."),
     ],
-    read_next='<a href="/en/muay-thai-training.html">Muay Thai for beginners</a> · <a href="/en/roundhouse-kick-technique.html">Roundhouse kick in 3D video</a> · <a href="/en/muay-thai-timer.html">Muay Thai timer</a> · <a href="/en/kickboxing-training.html">Kickboxing for beginners</a>',
+    read_next='<a href="/en/muay-thai-heavy-bag-workout.html">Muay Thai bag workout</a> · <a href="/en/muay-thai-training.html">Muay Thai for beginners</a> · <a href="/en/roundhouse-kick-technique.html">Roundhouse kick in 3D video</a> · <a href="/en/muay-thai-timer.html">Muay Thai timer</a> · <a href="/en/kickboxing-training.html">Kickboxing for beginners</a>',
     cta_h="Muay Thai with callouts",
     cta_p="Combat Coach calls out Muay Thai combinations with kicks, knees and elbows and runs your rounds – at home, on the bag or in the gym. Now on the App Store, Android coming soon.",
 )

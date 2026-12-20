@@ -461,4 +461,20 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/beinarbeit-boxen.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/boxing-footwork-drills.html" />
   </url>
+  <url>
+    <loc>https://combatcoach.org/muay-thai-boxsack-training.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/muay-thai-boxsack-training.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/muay-thai-heavy-bag-workout.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/en/muay-thai-heavy-bag-workout.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/muay-thai-boxsack-training.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/muay-thai-heavy-bag-workout.html" />
+  </url>
 </urlset>

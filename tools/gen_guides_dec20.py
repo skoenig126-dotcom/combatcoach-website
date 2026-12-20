@@ -3,6 +3,7 @@
 - box-kombinationen.html / en/boxing-combinations.html
 - kickbox-kombinationen.html / en/kickboxing-combinations.html
 - beinarbeit-boxen.html / en/boxing-footwork-drills.html
+- muay-thai-boxsack-training.html / en/muay-thai-heavy-bag-workout.html
 
 Nutzt build()/table() aus gen_guides_dec.py und die 3D-Clips aus /videos/.
 Aufruf: python3 tools/gen_guides_dec20.py   (ueberschreibt die Zielseiten - Texte hier aendern)
@@ -370,10 +371,132 @@ FW_EN = dict(
     cta_p="Combat Coach runs your rounds and calls out combinations so you can keep your eyes forward. Now on the App Store, Android coming soon.",
 )
 
+# ---------------------------------------------------------------------------
+# Muay Thai am Sack + Schattenboxen (Plan fuers Alleintraining)
+# ---------------------------------------------------------------------------
+MS_DE = dict(
+    slug="muay-thai-boxsack-training.html", crumb="Muay Thai am Sack",
+    title="Muay Thai am Boxsack & Schattenboxen: 2 Workouts",
+    desc="Muay Thai alleine trainieren: ein 30-Minuten-Workout am Boxsack, 11 Minuten Schattenboxen ohne Geräte, passende Combos, Sack-Tipps und typische Fehler.",
+    h1='<span class="accent">Muay Thai am Boxsack</span> und im Schattenboxen: 2 fertige Workouts',
+    lead="Für Muay Thai alleine brauchst du zwei Dinge: <strong>Schattenboxen für saubere Bewegung und den Sack für Distanz und Treffer.</strong> Hier sind zwei fertige Workouts: 30 Minuten am Boxsack und 11 Minuten Schattenboxen ohne Geräte, Runde für Runde mit passenden Kombinationen.",
+    strip='Runden und Kombinationen auf Ansage: <a href="{u}" target="_blank" rel="noopener">Combat Coach kostenlos im App Store laden</a> – oder sofort im Browser mit dem <a href="/muay-thai-timer.html">Muay-Thai-Timer</a>.',
+    sections=[
+        ("Workout 1: 30 Minuten Muay Thai am Boxsack", p('Fünf Minuten aufwärmen, sechs Runden, zwei Minuten auslaufen. Stell den <a href="/muay-thai-timer.html?rounds=6&round=180&rest=60">Muay-Thai-Timer auf 6 × 3 Minuten</a> mit 1 Minute Pause. Wenn dir drei Minuten zu lang sind, nimm <a href="/muay-thai-timer.html?rounds=6&round=120&rest=60">6 × 2 Minuten</a>.')
+         + table(["Runde", "Inhalt"], [
+            ["1", "Distanz: nur Jab und Teep, nach jeder Aktion wieder raus"],
+            ["2", "Roundhouse Kicks, einzeln und sauber, nach der Hälfte die Seite wechseln"],
+            ["3", "Hände und Kick: 1 – 2 – Body Kick, dann 1 – 1 – 2 – Low Kick"],
+            ["4", "Teep – Schritt zurück – Roundhouse Kick: Abstand immer neu finden"],
+            ["5", "Nahdistanz: Knie am Sack, dazwischen kontrollierte Ellbogen"],
+            ["6", 'Auf Ansage: <a href="/box-kombinationen-generator.html?sport=muaythai&level=beginner">Einsteiger</a> oder <a href="/box-kombinationen-generator.html?sport=muaythai&level=intermediate">Mittel</a>']])
+         + p("Als Anfänger startest du mit den Runden 1 bis 3 und nimmst alle ein bis zwei Wochen eine Runde dazu.")
+         + clip("kick-hips", "Roundhouse Kick: Aus der Hüfte drehen", "/roundhouse-kick-technik.html", "Roundhouse Kick Schritt für Schritt")),
+        ("Workout 2: 11 Minuten Muay-Thai-Schattenboxen", p('Vier Runden ohne Geräte, gut für zu Hause oder als Aufwärmen vor dem Sack. Stell den <a href="/muay-thai-timer.html?rounds=4&round=120&rest=60">Muay-Thai-Timer auf 4 × 2 Minuten</a> mit 1 Minute Pause.')
+         + table(["Runde", "Inhalt"], [
+            ["1", "Nur Stand und Schritte, dazu ab und zu ein Jab"],
+            ["2", "Hände und Teep, jeden Tritt kontrolliert zurücksetzen"],
+            ["3", "Kombinationen mit Roundhouse Kick in halbem Tempo"],
+            ["4", "Frei: Stell dir einen Gegner vor, der auch zurückschlägt"]])
+         + p("Ohne Sack bremst nichts deinen Kick. Tritt deshalb locker, dreh nach dem Kick einmal durch oder setz das Bein bewusst wieder ab. Das Knie soll den Schwung nie allein stoppen.")),
+        ("6 Muay-Thai-Combos für Sack und Schattenboxen", p("1 = Jab, 2 = Cross, 3 = Führhand-Haken. Alle sechs funktionieren mit und ohne Sack.")
+         + table(K_DE, [
+            ["1 – 1 – 2 – Low Kick", "Der zweite Jab bringt dich in Reichweite für Cross und Kick."],
+            ["1 – 2 – 3 – Body Kick", "Der Haken holt die Hüfte zurück und lädt den Kick."],
+            ["Teep – 1 – 2 – Low Kick", "Erst Abstand, dann Hände, dann Bein."],
+            ["1 – 2 – Teep", "Nach den Schlägen schiebst du dich wieder auf Distanz."],
+            ["Body Kick – 1 – 2", "Den Fuß sauber absetzen, dann sofort schlagen."],
+            ["1 – 2 – Knie – Schritt zurück", "Rein, treffen, wieder raus."]])
+         + p('Mehr Auswahl mit Erklärungen, sortiert nach Ziel: <a href="/muay-thai-kombinationen.html">20 Muay-Thai-Kombinationen</a>.')),
+        ("So triffst du den Sack richtig", ul([
+            "<strong>Roundhouse Kick:</strong> Mit dem unteren bis mittleren Schienbein treffen, nicht mit dem Fußrücken. Das Standbein dreht mit.",
+            "<strong>Teep:</strong> Mit dem Fußballen in die Mitte drücken. Schwingt der Sack gerade weg, hast du die Mitte getroffen, dreht er sich, warst du daneben.",
+            "<strong>Knie:</strong> Nah heran, Hüfte nach vorn schieben, auf dem Standbein leicht hochkommen.",
+            "<strong>Ellbogen:</strong> Langsam und locker. Am Sack geht es um den Weg, nicht um Härte.",
+            "<strong>Timing:</strong> Triff den Sack, wenn er auf dich zukommt oder ruhig hängt, statt ihm hinterherzulaufen."])),
+        ("Welcher Boxsack passt für Muay Thai?", p("Für Low Kicks und Knie ist ein langer Sack praktisch, der fast bis zum Boden reicht, oft als Thai-Sack oder Bananensack verkauft. An einem kurzen Boxsack kannst du trotzdem gut üben: Hände, Teeps, Body Kicks und Knie funktionieren, den Low Kick trainierst du dann im Schattenboxen.")
+         + p("Trag Bandagen und Handschuhe. Wenn deine Schienbeine noch nicht an den Sack gewöhnt sind, helfen Schienbeinschoner am Anfang.")),
+        ("Typische Fehler beim Training alleine", ul([
+            "<strong>Nur auf Kraft gehen:</strong> Zwei harte Kicks und dann Pause bringen wenig. Ein gleichmäßiges Tempo über die Runde ist nützlicher.",
+            "<strong>Hände unten lassen:</strong> Der Sack schlägt nicht zurück, deshalb fällt die Deckung hier am schnellsten.",
+            "<strong>Vor dem Sack stehen bleiben:</strong> Nach jeder Kombination den Platz wechseln.",
+            "<strong>Nur die starke Seite treten:</strong> Plane für das schwächere Bein genauso viel Zeit ein.",
+            "<strong>Weitertreten bei Schmerzen:</strong> Druck am Schienbein ist am Anfang normal, stechende Schmerzen sind es nicht. Dann hör auf und lass es abklären, wenn es bleibt."])),
+    ],
+    faq=[
+        ("Kann man Muay Thai alleine am Boxsack lernen?", "Technik, Ausdauer und Kombinationen kannst du am Sack gut üben. Timing, Verteidigung und Clinch brauchen einen Partner, und ein Trainer erkennt Fehler, die du selbst nicht siehst."),
+        ("Wie oft sollte man Muay Thai am Sack trainieren?", "Für Anfänger sind zwei Einheiten pro Woche ein guter Start. So haben Schienbeine, Handgelenke und Hüfte Zeit, sich an die Belastung zu gewöhnen."),
+        ("Wie lange dauert eine Runde am Sack?", "Im Muay Thai sind drei Minuten üblich. Anfänger beginnen besser mit zwei Minuten und einer Minute Pause."),
+        ("Bringt Schattenboxen im Muay Thai etwas?", "Ja. Du trainierst Stand, Gleichgewicht und Übergänge zwischen Händen und Beinen, ohne dass der Sack Fehler verdeckt."),
+    ],
+    read_next='<a href="/muay-thai-kombinationen.html">20 Muay-Thai-Kombinationen</a> · <a href="/muay-thai-training.html">Muay Thai lernen</a> · <a href="/roundhouse-kick-technik.html">Roundhouse Kick im 3D-Video</a> · <a href="/beinarbeit-boxen.html">Beinarbeit im Boxen</a>',
+    cta_h="Dein Muay-Thai-Training auf Ansage",
+    cta_p="Combat Coach führt deine Runden und sagt dir Muay-Thai-Kombinationen an, am Sack oder im Schattenboxen. Jetzt im App Store, Android folgt bald.",
+)
+MS_EN = dict(
+    slug="muay-thai-heavy-bag-workout.html", crumb="Muay Thai bag workout",
+    title="Muay Thai Heavy Bag & Shadow Boxing: 2 Workouts",
+    desc="Train Muay Thai alone: a 30-minute heavy bag workout, 11 minutes of shadow boxing without equipment, matching combos, bag tips and common mistakes.",
+    h1='<span class="accent">Muay Thai heavy bag</span> and shadow boxing: 2 ready-made workouts',
+    lead="To train Muay Thai alone you need two things: <strong>shadow boxing for clean movement and the bag for distance and impact.</strong> Here are two ready-made workouts: 30 minutes on the heavy bag and 11 minutes of shadow boxing without equipment, round by round with matching combos.",
+    strip='Rounds and combos on command: <a href="{u}" target="_blank" rel="noopener">get Combat Coach free on the App Store</a> – or start right now in your browser with the <a href="/en/muay-thai-timer.html">Muay Thai timer</a>.',
+    sections=[
+        ("Workout 1: 30-minute Muay Thai heavy bag workout", p('Five minutes of warm-up, six rounds, two minutes to cool down. Set the <a href="/en/muay-thai-timer.html?rounds=6&round=180&rest=60">Muay Thai timer to 6 × 3 minutes</a> with 1 minute of rest. If three minutes is too long, use <a href="/en/muay-thai-timer.html?rounds=6&round=120&rest=60">6 × 2 minutes</a>.')
+         + table(["Round", "Content"], [
+            ["1", "Distance: only jab and teep, move back out after every action"],
+            ["2", "Roundhouse kicks, single and clean, switch sides halfway"],
+            ["3", "Hands and kick: 1 – 2 – body kick, then 1 – 1 – 2 – low kick"],
+            ["4", "Teep – step back – roundhouse kick: find your distance again each time"],
+            ["5", "Close range: knees on the bag with controlled elbows in between"],
+            ["6", 'On command: <a href="/en/boxing-combo-generator.html?sport=muaythai&level=beginner">beginner</a> or <a href="/en/boxing-combo-generator.html?sport=muaythai&level=intermediate">intermediate</a>']])
+         + p("As a beginner, start with rounds 1 to 3 and add one round every week or two.")
+         + clip("kick-hips", "Roundhouse kick: Rotate from the hips", "/en/roundhouse-kick-technique.html", "Roundhouse kick step by step")),
+        ("Workout 2: 11 minutes of Muay Thai shadow boxing", p('Four rounds without equipment, good for home or as a warm-up before the bag. Set the <a href="/en/muay-thai-timer.html?rounds=4&round=120&rest=60">Muay Thai timer to 4 × 2 minutes</a> with 1 minute of rest.')
+         + table(["Round", "Content"], [
+            ["1", "Only stance and steps, with a jab now and then"],
+            ["2", "Hands and teep, bring every kick back under control"],
+            ["3", "Combos with the roundhouse kick at half speed"],
+            ["4", "Freestyle: imagine an opponent who hits back"]])
+         + p("Without a bag, nothing stops your kick. So kick loosely, and either spin all the way through or put the leg down deliberately. Your knee should never have to stop the swing on its own.")),
+        ("6 Muay Thai combos for bag and shadow boxing", p("1 = jab, 2 = cross, 3 = lead hook. All six work with or without a bag.")
+         + table(K_EN, [
+            ["1 – 1 – 2 – low kick", "The second jab brings you into range for the cross and the kick."],
+            ["1 – 2 – 3 – body kick", "The hook brings your hips back and loads the kick."],
+            ["Teep – 1 – 2 – low kick", "Distance first, then hands, then leg."],
+            ["1 – 2 – teep", "After the punches you push yourself back to distance."],
+            ["Body kick – 1 – 2", "Put the foot down cleanly, then punch straight away."],
+            ["1 – 2 – knee – step back", "In, land, out again."]])
+         + p('For more choice with explanations, sorted by goal, see <a href="/en/muay-thai-combinations.html">20 Muay Thai combos</a>.')),
+        ("How to hit the bag properly", ul([
+            "<strong>Roundhouse kick:</strong> Land with the lower to middle shin, not the top of the foot. The standing leg turns with you.",
+            "<strong>Teep:</strong> Push into the centre with the ball of your foot. If the bag swings straight back, you hit the middle; if it spins, you missed it.",
+            "<strong>Knee:</strong> Get close, push the hips forward and rise slightly on the standing leg.",
+            "<strong>Elbow:</strong> Slow and loose. On the bag it is about the path, not the power.",
+            "<strong>Timing:</strong> Hit the bag when it comes towards you or hangs still, instead of chasing it."])),
+        ("Which heavy bag is right for Muay Thai?", p("For low kicks and knees, a long bag that almost reaches the floor is practical, often sold as a Thai bag or banana bag. You can still train well on a short boxing bag: hands, teeps, body kicks and knees all work, and you practise the low kick in shadow boxing.")
+         + p("Wear hand wraps and gloves. If your shins aren't used to the bag yet, shin guards help at the start.")),
+        ("Common mistakes when training alone", ul([
+            "<strong>Only going for power:</strong> Two hard kicks followed by a break won't do much. A steady pace through the round is more useful.",
+            "<strong>Dropping your hands:</strong> The bag doesn't hit back, which is why your guard slips fastest here.",
+            "<strong>Standing still in front of the bag:</strong> Change position after every combination.",
+            "<strong>Only kicking with your strong side:</strong> Plan just as much time for the weaker leg.",
+            "<strong>Kicking through pain:</strong> Pressure on the shin is normal at first, sharp pain is not. Stop, and have it checked if it doesn't go away."])),
+    ],
+    faq=[
+        ("Can you learn Muay Thai alone on a heavy bag?", "You can practise technique, conditioning and combos well on the bag. Timing, defence and the clinch need a partner, and a coach spots mistakes you can't see yourself."),
+        ("How often should you do a Muay Thai bag workout?", "Two sessions a week are a good start for beginners. That gives your shins, wrists and hips time to get used to the load."),
+        ("How long is a round on the bag?", "Three minutes is common in Muay Thai. Beginners do better with two minutes and one minute of rest."),
+        ("Is shadow boxing useful for Muay Thai?", "Yes. You train stance, balance and the transitions between hands and legs without the bag hiding mistakes."),
+    ],
+    read_next='<a href="/en/muay-thai-combinations.html">20 Muay Thai combos</a> · <a href="/en/muay-thai-training.html">Muay Thai for beginners</a> · <a href="/en/roundhouse-kick-technique.html">Roundhouse kick in 3D video</a> · <a href="/en/boxing-footwork-drills.html">Boxing footwork drills</a>',
+    cta_h="Your Muay Thai training on command",
+    cta_p="Combat Coach runs your rounds and calls out Muay Thai combos, on the bag or in shadow boxing. Now on the App Store, Android coming soon.",
+)
+
 # Zweispaltige Tabellen passen aufs Handy: Mindestbreite aufheben, erste Spalte darf umbrechen
 MOBILE_CSS = "    @media(max-width:600px){.table-wrap .workout{min-width:0}.table-wrap .workout td:first-child{white-space:normal}}\n"
 
-PAIRS = [(BOX_DE, BOX_EN), (KB_DE, KB_EN), (FW_DE, FW_EN)]
+PAIRS = [(BOX_DE, BOX_EN), (KB_DE, KB_EN), (FW_DE, FW_EN), (MS_DE, MS_EN)]
 
 
 def main():
