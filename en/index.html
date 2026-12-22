@@ -544,6 +544,16 @@
     .footer__logo { width: min(330px, 76%); height: auto; margin-bottom: 1.5rem; }
     .footer__lead h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); }
     .footer__lead p { color: var(--cream-dim); margin-top: 0.8rem; max-width: 460px; }
+    .clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); max-width: 960px; margin: 0 auto; }
+    .clip { margin: 0; min-width: 0; }
+    .clip video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #050505; border: 1px solid var(--border); border-radius: var(--radius); }
+    .clip figcaption { margin-top: .8rem; color: var(--cream-dim); font-size: .92rem; }
+    .clip figcaption strong { display: block; color: var(--cream); font-size: 1.05rem; margin-bottom: .2rem; }
+    .clips__note { text-align: center; color: var(--cream-dim); font-size: .85rem; margin: 1.2rem 0 2rem; }
+    @media (max-width: 700px) {
+      .clips { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .8rem; -webkit-overflow-scrolling: touch; }
+      .clip { flex: 0 0 min(72%, 300px); scroll-snap-align: start; }
+    }
     .follow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--gap); }
     .follow__card { display: flex; align-items: center; gap: 1.1rem; padding: 1.4rem 1.6rem; background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius); color: var(--cream); transition: border-color .25s, transform .25s; }
     .follow__card:hover { border-color: var(--red); transform: translateY(-3px); }
@@ -1166,6 +1176,21 @@
         <h2 data-i18n="social.h2">Follow Combat Coach.</h2>
         <p data-i18n="social.p">Combos to follow along, technique tips and training plans on Instagram and TikTok.</p>
       </div>
+      <div class="clips reveal">
+        <figure class="clip">
+          <video controls playsinline preload="none" width="540" height="960" poster="/videos/social-meet.webp" aria-label="Video: Your phone is your coach"><source src="/videos/social-meet.mp4" type="video/mp4" /></video>
+          <figcaption><strong data-i18n="social.v.meet.t">Your phone is your coach</strong><span data-i18n="social.v.meet.p">How Combat Coach works: the app calls, you throw.</span></figcaption>
+        </figure>
+        <figure class="clip">
+          <video controls playsinline preload="none" width="540" height="960" poster="/videos/social-bell.webp" aria-label="Video: 30-second challenge"><source src="/videos/social-bell.mp4" type="video/mp4" /></video>
+          <figcaption><strong data-i18n="social.v.bell.t">30-second challenge</strong><span data-i18n="social.v.bell.p">Straight punches only, hands up, until the bell.</span></figcaption>
+        </figure>
+        <figure class="clip">
+          <video controls playsinline preload="none" width="540" height="960" poster="/videos/social-keep-up.webp" aria-label="Video: Can you keep up?"><source src="/videos/social-keep-up.mp4" type="video/mp4" /></video>
+          <figcaption><strong data-i18n="social.v.keep.t">Can you keep up?</strong><span data-i18n="social.v.keep.p">Six boxing combos to follow along. The last one is five punches long.</span></figcaption>
+        </figure>
+      </div>
+      <p class="clips__note" data-i18n="social.v.note">Clips with sound, calls in English.</p>
       <div class="follow reveal">
         <a class="follow__card" href="https://www.instagram.com/combat.coach_app/" target="_blank" rel="me noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
@@ -1319,6 +1344,13 @@
         "social.eyebrow": "Social Media",
         "social.h2": "Folge Combat Coach.",
         "social.p": "Kombinationen zum Mitmachen, Technik-Tipps und Trainingspläne auf Instagram und TikTok.",
+        "social.v.meet.t": "Dein Handy ist dein Coach",
+        "social.v.meet.p": "So funktioniert Combat Coach: Die App sagt an, du schlägst.",
+        "social.v.bell.t": "30-Sekunden-Challenge",
+        "social.v.bell.p": "Nur gerade Schläge, Hände oben, bis zur Glocke.",
+        "social.v.keep.t": "Hältst du mit?",
+        "social.v.keep.p": "Sechs Box-Kombinationen zum Mitmachen. Die letzte hat fünf Schläge.",
+        "social.v.note": "Clips mit Ton, Ansagen auf Englisch.",
         "guides.new": "Neu:",
         "guides.n1": "Box-Kombinationen mit Nummern",
         "guides.n2": "Kickbox-Kombinationen",
@@ -1478,6 +1510,13 @@
         "social.eyebrow": "Social media",
         "social.h2": "Follow Combat Coach.",
         "social.p": "Combos to follow along, technique tips and training plans on Instagram and TikTok.",
+        "social.v.meet.t": "Your phone is your coach",
+        "social.v.meet.p": "How Combat Coach works: the app calls, you throw.",
+        "social.v.bell.t": "30-second challenge",
+        "social.v.bell.p": "Straight punches only, hands up, until the bell.",
+        "social.v.keep.t": "Can you keep up?",
+        "social.v.keep.p": "Six boxing combos to follow along. The last one is five punches long.",
+        "social.v.note": "Clips with sound, calls in English.",
         "guides.new": "New:",
         "guides.n1": "Boxing combinations by number",
         "guides.n2": "Kickboxing combinations",
@@ -1671,6 +1710,16 @@
         }, { threshold: 0.12 });
         els.forEach(function (el) { io.observe(el); });
       }
+    })();
+
+    // Social-Clips: nur ein Clip gleichzeitig mit Ton
+    (function () {
+      var vids = document.querySelectorAll('.clip video');
+      vids.forEach(function (v) {
+        v.addEventListener('play', function () {
+          vids.forEach(function (o) { if (o !== v) o.pause(); });
+        });
+      });
     })();
 
     // Warteliste: sendet an WAITLIST_ENDPOINT, sonst vorbereitete E-Mail als Rueckfallebene

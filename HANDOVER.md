@@ -121,6 +121,12 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - Geplant ab ca. 28.12. (nach dem Core-Update): Roundhouse-Kick-Seiten ausbauen („roundhouse kick“: 70 Impressionen, Pos. 11,5, 0 Klicks). Freigegeben am 20.12.; geplante Aufgabe `combatcoach-roundhouse-ausbau` (28.12., 10:00).
 - Inhalte vom Nutzer fachlich gegenlesen lassen.
 
+## 4h. Social-Clips auf den Startseiten (22.12.2026)
+- Abschnitt `#social` (DE + EN): drei eigene, selbst gehostete Clips über den Karten für Instagram und TikTok: `videos/social-meet`, `social-bell`, `social-keep-up` (je `.mp4` + Poster `.webp`, 540×960, H.264 mit AAC-Ton, zusammen ~4,9 MB). Quelle: `~/CombatCoachAI/social_pilot/clips/` 00, 04, 01.
+- `<video controls playsinline preload="none">`, kein Autoplay; startet ein Clip, pausieren die anderen. Unter 700 px seitlich wischbare Reihe (scrollt nur in sich).
+- Texte `social.v.*` in beiden Wörterbüchern beider Seiten; `aria-label` steht fest im Markup je Seite. Texte und Ansagen im Clip sind englisch.
+- Bekannt: `tools/update_sitemap.py` erkennt die erste Zeile von `git status` nicht als geändert (`strip()`), dadurch blieb `/en/` alt. Abhilfe: nach dem Commit noch einmal laufen lassen.
+
 ## 5. Offene Aufgaben (nach Priorität)
 
 1. **Android-Release nachziehen:** Play-Link in beide Startseiten (Badge aktivieren), Wartelisten-Block ersetzen/entfernen, Wording „Jetzt für iOS & Android", Schema `operatingSystem` prüfen, Wartelisten-Mails aus Formspree zum Start versenden.
