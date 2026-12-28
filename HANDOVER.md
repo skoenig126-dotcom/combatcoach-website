@@ -118,7 +118,7 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - Verlinkt aus Startseiten (Zeile „Neu:“), Hubs, 8 Ratgebern („Weiterlesen“), Generator, Sitemap, llms.txt. Titel/Texte der Seiten aus 4f bewusst nicht geändert, damit der Vergleich ab 15.01. gilt.
 - Beobachten: `kickboxen-training` rankte für „kickbox kombinationen“ (Pos. ~8) – prüfen, ob die neue Seite übernimmt oder beide sich behindern.
 - Ergänzt am selben Tag: `muay-thai-boxsack-training`/`en/muay-thai-heavy-bag-workout` (Anfragen „muay thai shadow boxing/pad/bag combos“, Pos. 7–10). Abgrenzung: Rundenpläne fürs Alleintraining; `muay-thai-kombinationen` bleibt die Combo-Sammlung.
-- Geplant ab ca. 28.12. (nach dem Core-Update): Roundhouse-Kick-Seiten ausbauen („roundhouse kick“: 70 Impressionen, Pos. 11,5, 0 Klicks). Freigegeben am 20.12.; geplante Aufgabe `combatcoach-roundhouse-ausbau` (28.12., 10:00).
+- Geplant ab ca. 28.12. (nach dem Core-Update): Roundhouse-Kick-Seiten ausbauen („roundhouse kick“: 70 Impressionen, Pos. 11,5, 0 Klicks). Freigegeben am 20.12.; geplante Aufgabe `combatcoach-roundhouse-ausbau` (28.12., 10:00). **Erledigt, siehe 4i.**
 - Inhalte vom Nutzer fachlich gegenlesen lassen.
 
 ## 4h. Social-Clips auf den Startseiten (22.12.2026)
@@ -126,6 +126,13 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - `<video controls playsinline preload="none">`, kein Autoplay; startet ein Clip, pausieren die anderen. Unter 700 px seitlich wischbare Reihe (scrollt nur in sich).
 - Texte `social.v.*` in beiden Wörterbüchern beider Seiten; `aria-label` steht fest im Markup je Seite. Texte und Ansagen im Clip sind englisch.
 - Bekannt: `tools/update_sitemap.py` erkennt die erste Zeile von `git status` nicht als geändert (`strip()`), dadurch blieb `/en/` alt. Abhilfe: nach dem Commit noch einmal laufen lassen.
+
+## 4i. Roundhouse-Kick-Seiten ausgebaut (28.12.2026)
+- `roundhouse-kick-technik` / `en/roundhouse-kick-technique`: neue Abschnitte Low Kick, Body/Middle Kick, High Kick (je Ziel, Distanz, Ausführung, darauf achten), Boxsack-Übungen mit 5×2-min-Rundenplan (Link auf den voreingestellten Muay-Thai-Timer), zwei neue Fehler und Korrekturen bei den alten, drei neue FAQ, „Weiterlesen“. URL, Title, Description und Clips unverändert.
+- **Ausgangswerte** (GSC-Export 20.12., Daten bis 18.12.): beide Seiten zusammen 155 Impressionen, 0 Klicks, Positionen ca. 12,4 und 18,9; Anfrage „roundhouse kick“ 70 Impressionen, Pos. 11,5. Für den Vergleich nur den Zeitraum ab 29.12. wählen.
+- Google: Das Dezember-Core-Update ist seit 18.12. abgeschlossen. Das nächste ist für Januar 2027 angekündigt – beim Auswerten beachten (auch beim Vergleich ab 15.01. aus 4f).
+- `tools/gen_technique_pages.py` kennt jetzt optionale Felder je Seite: `updated`, `sections`, `bag`, `read_next` (nur beim Kick gesetzt; die anderen 14 Seiten bleiben unverändert).
+- Offen: Technik-Texte fachlich gegenlesen lassen (kein Trainer hat sie geprüft). Indexierung noch nicht beantragt. Armschwung: Die Kick-Seiten sagen wie der Clip „vorderer Arm“, `muay-thai-training` sagt „Arm der Trittseite“ – klären, was gelten soll.
 
 ## 5. Offene Aufgaben (nach Priorität)
 

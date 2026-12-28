@@ -37,6 +37,10 @@ def shell(path):
     return css, tail
 
 
+# Nur fuer Seiten mit Tabelle: zwei Spalten passen auch auf 320 px.
+TABLE_CSS = """    @media(max-width:600px){.table-wrap .workout{min-width:0}.table-wrap .workout td:first-child{white-space:normal;width:22%}}
+"""
+
 EXTRA_CSS = """    .clip{margin:1.2rem 0 .6rem;border:1px solid var(--border-2);border-radius:var(--radius);overflow:hidden;background:#000}
     .clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;cursor:pointer}
     .clip figcaption{padding:.75rem 1rem;font-size:.8rem;color:var(--cream-dim);border-top:1px solid var(--border)}
@@ -81,6 +85,8 @@ CLIP_JS = """  <script>
 # ---------------------------------------------------------------------------
 # Jede Technik: slug je Sprache, Seitentexte, Schritte (Clip, Cue aus dem Video, Erklaerung),
 # Fehler, Training, FAQ. Cues sind die englischen Einblendungen im Clip.
+# Optional: updated (ISO-Datum der letzten Textaenderung), sections [(H2, HTML)] nach extra,
+# bag (H2, HTML) nach den Fehlern, read_next (HTML-Links) nach den FAQ.
 
 T = []
 
@@ -565,15 +571,56 @@ T.append(dict(
              "Der vordere Arm schwingt mit nach unten-hinten für mehr Drehung – oder bleibt vorn, um die Distanz zum Gegner zu halten."),
         ],
         extra_h2="Schienbein oder Spann?",
-        extra="<p>Das <strong>Schienbein</strong> bringt mehr Kraft und ist stabiler – im Muay Thai ist es Standard. Der <strong>Spann</strong> bringt mehr Reichweite, ist aber verletzungsanfälliger. Welche Höhe du wählst, hängt vom Ziel ab: Low Kicks auf Oberschenkel oder Wade, Middle Kicks auf Hüfte oder Leber, High Kicks auf den Kopf.</p>",
-        mistakes=[
-            "<strong>Standbein dreht nicht:</strong> Ohne Drehung auf dem Ballen fehlt die Hüfte – und das Knie wird belastet.",
-            "<strong>Zu hoch wollen:</strong> Ein sauberer Low oder Middle Kick ist mehr wert als ein wackeliger High Kick.",
-            "<strong>Deckung fällt komplett:</strong> Beide Hände unten heißt: offen für den Konter.",
-            "<strong>Kick ohne Vorbereitung:</strong> Aus dem Stand getreten, wird der Kick gesehen und abgefangen – lieber nach einer Schlagkombination.",
-            "<strong>Nicht zurück in Stellung:</strong> Nach dem Kick sofort wieder in die Grundstellung.",
+        extra="<p>Das <strong>Schienbein</strong> bringt mehr Kraft und ist stabiler – im Muay Thai ist es Standard. Der <strong>Spann</strong> bringt mehr Reichweite, ist aber verletzungsanfälliger. Schritt, Hüftdrehung und Deckung bleiben bei jeder Höhe gleich. Was sich ändert, sind Ziel, Abstand und Flugbahn – dazu die nächsten drei Abschnitte.</p>",
+        updated="2026-12-28",
+        sections=[
+            ("Low Kick: Oberschenkel und Wade",
+             "<p>Der Low Kick ist der kürzeste Weg zum Ziel und der beste Einstieg, weil du dafür kaum Beweglichkeit brauchst.</p>"
+             "<ul><li><strong>Ziel:</strong> die Außenseite des Oberschenkels, ein Stück über dem Knie. Der Calf Kick geht auf die Wade unterhalb des Knies. Das Knie selbst ist kein Ziel.</li>"
+             "<li><strong>Distanz:</strong> knapp außerhalb der Schlagdistanz. Nach einem Cross stehst du meist schon richtig und musst nicht mehr nachrücken.</li>"
+             "<li><strong>Ausführung:</strong> kleiner Schritt nach außen, Standbein auf dem Ballen drehen, Hüfte durchdrehen. Das Schienbein trifft quer oder leicht von oben nach unten.</li>"
+             "<li><strong>Darauf achten:</strong> Triff mit dem Schienbein, nicht mit dem Fuß. Hebt dein Gegenüber das Bein zum Check, prallt sonst der Fuß auf ein Schienbein oder Knie. Bereite den Kick deshalb mit den Händen vor.</li></ul>"
+             "<p>Low Kicks sind nicht in jedem Kickbox-Regelwerk erlaubt. Frag vor Sparring und Wettkampf nach.</p>"),
+            ("Body Kick (Middle Kick): Rippen, Leber, Arme",
+             "<p>Der Body Kick, auch Middle Kick genannt, trifft den Rumpf. Im Muay Thai gehört er zu den wichtigsten Techniken.</p>"
+             "<ul><li><strong>Ziel:</strong> die Seite zwischen Hüfte und Achsel. Die Leber liegt rechts im Körper. Du erreichst sie also mit deinem linken Bein. Der rechte Kick landet auf der anderen Seite, oft auf Arm und Rippen.</li>"
+             "<li><strong>Distanz:</strong> etwa eine Beinlänge, sodass das Schienbein trifft. Landet nur der Fuß, bist du zu weit weg. Landet der Oberschenkel, bist du zu nah.</li>"
+             "<li><strong>Ausführung:</strong> Das Knie kommt zuerst hoch, dann dreht die Hüfte über und das Bein schwingt quer ins Ziel. Auf dem Standbein darfst du dich dabei lang machen.</li>"
+             "<li><strong>Darauf achten:</strong> Kommt der Kick nur von unten nach oben, streift er am Arm entlang, statt einzuschlagen. Zieh das Bein nach dem Treffer sofort zurück, sonst kann es gefangen werden.</li></ul>"),
+            ("High Kick: Kopf und Hals",
+             "<p>Der High Kick braucht am meisten Beweglichkeit, Gleichgewicht und Timing. Er kommt dran, wenn dein Body Kick auch müde noch sauber ist.</p>"
+             "<ul><li><strong>Ziel:</strong> die Seite von Kopf und Hals.</li>"
+             "<li><strong>Distanz:</strong> ähnlich wie beim Body Kick, wenn das Schienbein treffen soll. Mit dem Spann kannst du etwas weiter weg stehen.</li>"
+             "<li><strong>Ausführung:</strong> Das Standbein dreht weit auf, die Ferse zeigt beim Treffer ungefähr zum Ziel. Zieh das Knie hoch, bevor du das Bein streckst, und lehn den Oberkörper nur so weit zurück, dass du stabil stehst.</li>"
+             "<li><strong>Darauf achten:</strong> Die Höhe kommt aus der Hüfte, nicht aus Schwung im Rücken. Wärm Hüfte und Beinrückseite vorher auf. Im Partnertraining trittst du zum Kopf nur locker und nach Absprache.</li></ul>"
+             "<p>Oft bereitet ein Kick den nächsten vor: Wer ein paar Low oder Body Kicks abwehren musste, nimmt die Hände eher runter. Beispiele findest du bei den <a href=\"/kickbox-kombinationen.html#3-kombinationen-mit-high-kick\">Kickbox-Kombinationen mit High Kick</a>.</p>"),
         ],
-        train="Kombinationen mit Low Kick und Roundhouse zum Körper liefert der <a href=\"/box-kombinationen-generator.html?sport=kickboxing&level=beginner\">Kombinations-Generator</a> im Kickbox-Modus, für Muay Thai gibt es den <a href=\"/muay-thai-timer.html\">Muay-Thai-Timer</a>. Mehr zu Kicks im Ratgeber <a href=\"/kickboxen-training.html\">Kickboxen für Anfänger</a>.",
+        bag=("Roundhouse Kick am Boxsack üben",
+             "<p>Mit diesen drei Übungen baust du den Kick am Sack auf:</p>"
+             "<ul><li><strong>Schritt und Drehung:</strong> Mach nur den Schritt, dreh das Standbein auf und leg das Schienbein langsam an den Sack. Prüf kurz: Ist die Hüfte durchgedreht, ist eine Hand am Gesicht?</li>"
+             "<li><strong>Einzelkick mit Rückweg:</strong> Tritt einmal, zieh das Bein zurück und stell dich in die Grundstellung. Erst wenn du ruhig stehst, folgt der nächste Kick.</li>"
+             "<li><strong>Doppelkick:</strong> Tritt zweimal mit demselben Bein, der erste Kick locker, der zweite mit voller Drehung. Das übt Gleichgewicht und Rhythmus.</li></ul>"
+             "<h3>5 Runden nur für den Kick</h3>"
+             "<p>Wärm dich vorher auf und stell den <a href=\"/muay-thai-timer.html?rounds=5&round=120&rest=60\">Muay-Thai-Timer auf 5 × 2 Minuten</a> mit 1 Minute Pause. Wechsle in jeder Runde nach der Hälfte die Seite.</p>"
+             "<div class=\"table-wrap\"><table class=\"workout\"><thead><tr><th>Runde</th><th>Inhalt</th></tr></thead><tbody>"
+             "<tr><td>1</td><td>Schritt und Drehung, ganz locker auf Hüfthöhe</td></tr>"
+             "<tr><td>2</td><td>Low Kicks einzeln, nach jedem Kick zurück in die Stellung</td></tr>"
+             "<tr><td>3</td><td>Body Kicks, in den letzten 30 Sekunden als Doppelkick</td></tr>"
+             "<tr><td>4</td><td>Jab – Cross – Kick, abwechselnd tief und zum Körper</td></tr>"
+             "<tr><td>5</td><td>Freie Höhe: nur so hoch, wie der Kick sauber bleibt</td></tr>"
+             "</tbody></table></div>"
+             "<p>Für Low Kicks brauchst du einen langen Sack, der fast bis zum Boden reicht. Hängt deiner höher, übe sie im Schattenboxen und tritt am Sack zum Körper. Ein ganzes Workout mit Teep, Knie und Ellbogen steht unter <a href=\"/muay-thai-boxsack-training.html\">Muay Thai am Boxsack</a>.</p>"),
+        read_next="<a href=\"/muay-thai-boxsack-training.html\">Muay Thai am Boxsack</a> · <a href=\"/muay-thai-kombinationen.html\">20 Muay-Thai-Kombinationen</a> · <a href=\"/kickbox-kombinationen.html\">18 Kickbox-Kombinationen</a> · <a href=\"/kickboxen-training.html\">Kickboxen für Anfänger</a>",
+        mistakes=[
+            "<strong>Standbein dreht nicht:</strong> Ohne Drehung auf dem Ballen fehlt die Hüfte – und das Knie wird belastet. Übe die Drehung erst ohne Kick, mit einer Hand an der Wand.",
+            "<strong>Zu hoch wollen:</strong> Ein sauberer Low oder Middle Kick ist mehr wert als ein wackeliger High Kick. Geh erst höher, wenn du nach dem Kick ruhig stehen bleibst.",
+            "<strong>Deckung fällt komplett:</strong> Beide Hände unten heißt: offen für den Konter. Achte in langsamen Kicks darauf, dass eine Hand die Wange berührt.",
+            "<strong>Kick ohne Vorbereitung:</strong> Aus dem Stand getreten, wird der Kick gesehen und abgefangen – lieber nach einer Schlagkombination, zum Beispiel Jab – Cross – Low Kick.",
+            "<strong>Falscher Abstand:</strong> Trifft immer nur der Fuß, fehlt der Schritt nach vorn. Miss den Abstand am Sack nach jedem Kick neu, statt stehen zu bleiben.",
+            "<strong>Nur aus dem Knie schnappen:</strong> Der Kick klatscht, hat aber wenig Druck. Lass die Hüfte durch das Ziel drehen, statt am Sack abzubremsen.",
+            "<strong>Nicht zurück in Stellung:</strong> Nach dem Kick sofort wieder in die <a href=\"/boxstellung.html\">Grundstellung</a>, statt das Bein vorn fallen zu lassen.",
+        ],
+        train="Ohne Sack übst du den Kick im Schattenboxen: halbes Tempo, saubere Drehung, und das Bein bewusst wieder absetzen. Das Knie soll den Schwung nicht allein bremsen. Sitzt der einzelne Kick, häng ihn an deine Schläge. Passende Kombinationen mit Low Kick und Roundhouse zum Körper liefert der <a href=\"/box-kombinationen-generator.html?sport=kickboxing&level=beginner\">Kombinations-Generator</a> im Kickbox-Modus. Fertig sortiert findest du sie bei den <a href=\"/kickbox-kombinationen.html\">Kickbox-Kombinationen</a> und den <a href=\"/muay-thai-kombinationen.html\">Muay-Thai-Kombinationen</a>.",
         faq=[
             ("Trifft man beim Roundhouse Kick mit dem Schienbein oder dem Fuß?",
              "Beides geht. Das Schienbein bringt mehr Kraft und ist stabiler, der Spann mehr Reichweite. Im Muay Thai ist das Schienbein Standard."),
@@ -581,6 +628,12 @@ T.append(dict(
              "So hoch, wie du sauber und stabil kicken kannst. Low und Middle Kicks sind für Anfänger der bessere Start als High Kicks."),
             ("Warum dreht man beim Kick das Standbein?",
              "Die Drehung auf dem Ballen öffnet die Hüfte. Ohne sie kickst du nur aus dem Bein, verlierst Kraft und belastest das Knie."),
+            ("Was ist der Unterschied zwischen Low Kick, Middle Kick und High Kick?",
+             "Die Grundbewegung ist dieselbe, nur das Ziel ändert sich: Der Low Kick geht auf Oberschenkel oder Wade, der Middle Kick (Body Kick) auf den Rumpf, der High Kick auf Kopf und Hals. Je höher der Kick, desto mehr Beweglichkeit und Gleichgewicht brauchst du."),
+            ("Kann man den Roundhouse Kick ohne Boxsack üben?",
+             "Ja. Schritt, Drehung und Gleichgewicht lernst du gut im Schattenboxen oder mit einer Hand an der Wand. Tritt dabei locker, weil nichts den Schwung abfängt. Für Abstand und Treffer brauchst du später Sack oder Pratzen."),
+            ("Tut das Schienbein beim Kicken am Anfang weh?",
+             "Ein unangenehmer Druck am Schienbein ist am Anfang normal. Fang locker an, steigere dich langsam und nutze bei Bedarf Schienbeinschoner. Stechende oder bleibende Schmerzen sind nicht normal: Dann hör auf und lass es abklären."),
         ],
     ),
     en=dict(
@@ -602,15 +655,56 @@ T.append(dict(
              "The lead arm swings down and back for extra rotation – or stays out front to keep distance from your opponent."),
         ],
         extra_h2="Shin or foot?",
-        extra="<p>The <strong>shin</strong> gives more power and is more robust – it's the standard in Muay Thai. The <strong>instep</strong> gives more reach but is more prone to injury. The height depends on the target: low kicks to the thigh or calf, mid kicks to the hips or liver, high kicks to the head.</p>",
-        mistakes=[
-            "<strong>Standing foot not pivoting:</strong> without turning on the ball the hips stay closed – and the knee takes the strain.",
-            "<strong>Kicking too high:</strong> a clean low or mid kick is worth more than a wobbly high kick.",
-            "<strong>Dropping both hands:</strong> both hands down means open for the counter.",
-            "<strong>Kicking without a set-up:</strong> thrown cold, the kick gets seen and caught – kick off a punch combination instead.",
-            "<strong>Not resetting:</strong> return to your stance immediately after the kick.",
+        extra="<p>The <strong>shin</strong> gives more power and is more robust – it's the standard in Muay Thai. The <strong>instep</strong> gives more reach but is more prone to injury. The step, hip rotation and guard stay the same at every height. What changes is the target, the distance and the path of the kick, which is what the next three sections cover.</p>",
+        updated="2026-12-28",
+        sections=[
+            ("Low kick: thigh and calf",
+             "<p>The low kick takes the shortest path to the target. It's the best place to start because it needs very little flexibility.</p>"
+             "<ul><li><strong>Target:</strong> the outside of the thigh, a little above the knee. The calf kick lands on the calf below the knee. The knee itself is not a target.</li>"
+             "<li><strong>Distance:</strong> just outside punching range. After a cross you're usually in the right spot already and don't need to close the gap.</li>"
+             "<li><strong>How to throw it:</strong> take a small step to the outside, pivot on the ball of the standing foot and turn the hips through. The shin lands level or slightly downwards.</li>"
+             "<li><strong>Watch out for:</strong> land with the shin, not the foot. If your opponent lifts the leg to check, your foot would otherwise hit a shin or a knee. That's why you set the kick up with your hands.</li></ul>"
+             "<p>Low kicks aren't allowed in every kickboxing rule set. Ask before you spar or compete.</p>"),
+            ("Body kick (mid kick): ribs, liver, arms",
+             "<p>The body kick, also called the mid or middle kick, lands on the torso. In Muay Thai it's one of the most important techniques.</p>"
+             "<ul><li><strong>Target:</strong> the side of the body between hip and armpit. The liver sits on the right side of the body, so you reach it with your left leg. A right kick lands on the other side, often on the arm and ribs.</li>"
+             "<li><strong>Distance:</strong> about one leg length, so that the shin lands. If only your foot connects, you're too far away. If your thigh connects, you're too close.</li>"
+             "<li><strong>How to throw it:</strong> the knee comes up first, then the hips turn over and the leg swings across into the target. You can rise tall on the standing leg as you do it.</li>"
+             "<li><strong>Watch out for:</strong> a kick that only travels upwards slides along the arm instead of landing. Pull the leg back straight after impact, otherwise it can be caught.</li></ul>"),
+            ("High kick: head and neck",
+             "<p>The high kick needs the most flexibility, balance and timing. Work on it once your body kick stays clean even when you're tired.</p>"
+             "<ul><li><strong>Target:</strong> the side of the head and neck.</li>"
+             "<li><strong>Distance:</strong> similar to the body kick if you want to land the shin. With the instep you can stand slightly further away.</li>"
+             "<li><strong>How to throw it:</strong> the standing foot pivots a long way, with the heel pointing roughly at the target on impact. Bring the knee up before you extend the leg, and lean back only as far as you can stay stable.</li>"
+             "<li><strong>Watch out for:</strong> the height comes from the hips, not from throwing your back into it. Warm up your hips and hamstrings first. With a partner, only kick to the head lightly and when you've both agreed to it.</li></ul>"
+             "<p>One kick often sets up the next: someone who has had to defend a few low or body kicks is more likely to drop their hands. You'll find examples in the <a href=\"/en/kickboxing-combinations.html#3-combinations-with-the-high-kick\">kickboxing combinations with the high kick</a>.</p>"),
         ],
-        train="The <a href=\"/en/boxing-combo-generator.html?sport=kickboxing&level=beginner\">combo generator</a> in kickboxing mode gives you combinations with low kicks and body kicks; for Muay Thai there's the <a href=\"/en/muay-thai-timer.html\">Muay Thai timer</a>. More on kicks in <a href=\"/en/kickboxing-training.html\">Kickboxing for beginners</a>.",
+        bag=("Roundhouse kick drills on the heavy bag",
+             "<p>These three drills build the kick up on the bag:</p>"
+             "<ul><li><strong>Step and pivot:</strong> take only the step, pivot the standing foot and place your shin on the bag slowly. Check yourself: are the hips turned through, is one hand at your face?</li>"
+             "<li><strong>Single kick and reset:</strong> kick once, bring the leg back and return to your stance. Only throw the next kick once you're standing still.</li>"
+             "<li><strong>Double kick:</strong> kick twice with the same leg, the first one loose, the second with full rotation. This trains balance and rhythm.</li></ul>"
+             "<h3>5 rounds just for the kick</h3>"
+             "<p>Warm up first, then set the <a href=\"/en/muay-thai-timer.html?rounds=5&round=120&rest=60\">Muay Thai timer to 5 × 2 minutes</a> with 1 minute of rest. Switch sides halfway through every round.</p>"
+             "<div class=\"table-wrap\"><table class=\"workout\"><thead><tr><th>Round</th><th>Content</th></tr></thead><tbody>"
+             "<tr><td>1</td><td>Step and pivot, very loose, at hip height</td></tr>"
+             "<tr><td>2</td><td>Single low kicks, back to your stance after each one</td></tr>"
+             "<tr><td>3</td><td>Body kicks, with double kicks for the last 30 seconds</td></tr>"
+             "<tr><td>4</td><td>Jab – cross – kick, alternating low and to the body</td></tr>"
+             "<tr><td>5</td><td>Any height: only as high as the kick stays clean</td></tr>"
+             "</tbody></table></div>"
+             "<p>For low kicks you need a long bag that almost reaches the floor. If yours hangs higher, practise them in shadowboxing and kick to the body on the bag. For a full session with teeps, knees and elbows, see the <a href=\"/en/muay-thai-heavy-bag-workout.html\">Muay Thai heavy bag workout</a>.</p>"),
+        read_next="<a href=\"/en/muay-thai-heavy-bag-workout.html\">Muay Thai heavy bag workout</a> · <a href=\"/en/muay-thai-combinations.html\">20 Muay Thai combos</a> · <a href=\"/en/kickboxing-combinations.html\">18 kickboxing combinations</a> · <a href=\"/en/kickboxing-training.html\">Kickboxing for beginners</a>",
+        mistakes=[
+            "<strong>Standing foot not pivoting:</strong> without turning on the ball the hips stay closed – and the knee takes the strain. Practise the pivot without a kick first, with one hand on a wall.",
+            "<strong>Kicking too high:</strong> a clean low or mid kick is worth more than a wobbly high kick. Only go higher once you can stand still after the kick.",
+            "<strong>Dropping both hands:</strong> both hands down means open for the counter. In slow kicks, make sure one hand touches your cheek.",
+            "<strong>Kicking without a set-up:</strong> thrown cold, the kick gets seen and caught – kick off a punch combination instead, for example jab – cross – low kick.",
+            "<strong>Wrong distance:</strong> if only your foot ever lands, the step forward is missing. Find your distance on the bag again after every kick instead of standing still.",
+            "<strong>Only snapping from the knee:</strong> the kick slaps but has little weight behind it. Let the hips turn through the target instead of braking at the bag.",
+            "<strong>Not resetting:</strong> return to your <a href=\"/en/boxing-stance.html\">stance</a> immediately after the kick instead of letting the leg drop in front.",
+        ],
+        train="Without a bag, practise the kick in shadowboxing: half speed, a clean pivot, and put the leg back down deliberately. Your knee shouldn't have to stop the swing on its own. Once the single kick works, add it to your punches. The <a href=\"/en/boxing-combo-generator.html?sport=kickboxing&level=beginner\">combo generator</a> in kickboxing mode gives you combinations with low kicks and body kicks. For sorted lists, see the <a href=\"/en/kickboxing-combinations.html\">kickboxing combinations</a> and the <a href=\"/en/muay-thai-combinations.html\">Muay Thai combos</a>.",
         faq=[
             ("Do you kick with the shin or the foot in a roundhouse kick?",
              "Both work. The shin gives more power and is more robust, the instep more reach. In Muay Thai the shin is standard."),
@@ -618,6 +712,12 @@ T.append(dict(
              "As high as you can kick cleanly and with balance. Low and mid kicks are a better start for beginners than high kicks."),
             ("Why do you pivot the standing foot?",
              "Pivoting on the ball opens the hips. Without it you kick with the leg only, lose power and strain the knee."),
+            ("What is the difference between a low kick, a mid kick and a high kick?",
+             "The basic movement is the same, only the target changes: the low kick goes to the thigh or calf, the mid kick (body kick) to the torso, the high kick to the head and neck. The higher the kick, the more flexibility and balance you need."),
+            ("Can you practise the roundhouse kick without a heavy bag?",
+             "Yes. You can learn the step, pivot and balance well in shadowboxing or with one hand on a wall. Kick loosely, because nothing absorbs the swing. For distance and impact you'll need a bag or pads later on."),
+            ("Does kicking hurt your shins at first?",
+             "Some uncomfortable pressure on the shin is normal at first. Start light, build up slowly and use shin guards if you need them. Sharp or lasting pain is not normal: stop and have it checked."),
         ],
     ),
 ))
@@ -697,11 +797,18 @@ def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
+def nice_date(lang, iso):
+    y, m, day = iso.split("-")
+    de = "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split()
+    en = "January February March April May June July August September October November December".split()
+    return f"{int(day)}. {de[int(m) - 1]} {y}" if lang == "de" else f"{int(day)} {en[int(m) - 1]} {y}"
+
+
 def strip_tags(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s))
 
 
-def head(lang, d, other_url, de_url, ld, css):
+def head(lang, d, other_url, de_url, ld, css, more_css=""):
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -728,7 +835,7 @@ def head(lang, d, other_url, de_url, ld, css):
 {json.dumps(ld, ensure_ascii=False, indent=2)}
   </script>
 
-{css}{EXTRA_CSS}  </style>
+{css}{EXTRA_CSS}{more_css}  </style>
   <script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
 </head>
 <body>
@@ -759,7 +866,7 @@ def article_ld(lang, d, crumbs):
                    "url": SITE + ("/ueber-uns.html" if lang == "de" else "/en/about.html")},
         "publisher": {"@type": "Organization", "name": "Combat Coach",
                       "logo": {"@type": "ImageObject", "url": SITE + "/og-image.png"}},
-        "datePublished": DATE, "dateModified": DATE,
+        "datePublished": DATE, "dateModified": d.get("updated", DATE),
         "mainEntityOfPage": url(lang, d["slug"]), "inLanguage": lang,
     }
     bc = {"@type": "BreadcrumbList", "itemListElement": [
@@ -820,7 +927,22 @@ def tech_page(t, lang, shells):
         })
     ld = {"@context": "https://schema.org", "@graph": [art] + videos + [faq, bc]}
     css, tail = shells[lang]
-    out = [head(lang, d, url("en", en["slug"]), url("de", de["slug"]), ld, css)]
+    updated = l["updated"]
+    if "updated" in d:
+        old = DATE_DE if lang == "de" else DATE_EN
+        assert old in updated
+        updated = updated.replace(old, nice_date(lang, d["updated"]))
+    sections = d.get("sections", [])
+    bag = [d["bag"]] if "bag" in d else []
+
+    def toc_items(items):
+        return "".join(f"""          <li><a href="#{slugify(h)}">{html.escape(h, quote=False)}</a></li>\n""" for h, _ in items)
+
+    def blocks(items):
+        return "".join(f"""      <h2 id="{slugify(h)}">{html.escape(h, quote=False)}</h2>\n      {body}\n\n""" for h, body in items)
+
+    read_next = f"""      <p><strong>{l['read_next']}:</strong> {d['read_next']}</p>\n\n""" if "read_next" in d else ""
+    out = [head(lang, d, url("en", en["slug"]), url("de", de["slug"]), ld, css, TABLE_CSS if bag else "")]
     ids = dict(steps=slugify(l["steps_h2"]), extra=slugify(d["extra_h2"]), mistakes=slugify(l["mistakes"]),
                train=slugify(l["train"]), faq=slugify(l["faq"]))
     out.append(f"""
@@ -828,7 +950,7 @@ def tech_page(t, lang, shells):
     <div class="container">
       <nav class="crumb" aria-label="Breadcrumb"><a href="{l['home']}">Combat Coach</a> / <a href="{path(lang, hub['slug'])}">{l['hub_crumb']}</a> / {html.escape(d['crumb'], quote=False)}</nav>
       <h1>{d['h1']}</h1>
-      <p class="byline">{l['byline_pre']} <a href="{l['about']}">{l['founder']}</a> von Combat Coach · {l['updated']}</p>
+      <p class="byline">{l['byline_pre']} <a href="{l['about']}">{l['founder']}</a> von Combat Coach · {updated}</p>
       <p class="lead">{d['lead']}</p>
       <p class="app-strip">{l['strip'].format(u=APP.format(ct='website-technique-top'))}</p>
 
@@ -837,8 +959,8 @@ def tech_page(t, lang, shells):
         <ol>
           <li><a href="#{ids['steps']}">{l['steps_h2']}</a></li>
           <li><a href="#{ids['extra']}">{html.escape(d['extra_h2'], quote=False)}</a></li>
-          <li><a href="#{ids['mistakes']}">{l['mistakes']}</a></li>
-          <li><a href="#{ids['train']}">{l['train']}</a></li>
+{toc_items(sections)}          <li><a href="#{ids['mistakes']}">{l['mistakes']}</a></li>
+{toc_items(bag)}          <li><a href="#{ids['train']}">{l['train']}</a></li>
           <li><a href="#{ids['faq']}">{l['faq']}</a></li>
         </ol>
       </nav>
@@ -867,18 +989,18 @@ def tech_page(t, lang, shells):
       <h2 id="{ids['extra']}">{html.escape(d['extra_h2'], quote=False)}</h2>
       {d['extra']}
 
-      <h2 id="{ids['mistakes']}">{l['mistakes']}</h2>
+{blocks(sections)}      <h2 id="{ids['mistakes']}">{l['mistakes']}</h2>
       <ul>
 {chr(10).join('        <li>' + m + '</li>' for m in d['mistakes'])}
       </ul>
 
-      <h2 id="{ids['train']}">{l['train']}</h2>
+{blocks(bag)}      <h2 id="{ids['train']}">{l['train']}</h2>
       <p>{d['train']}</p>
 
       <h2 id="{ids['faq']}">{l['faq']}</h2>
 {faq_html(d)}
 
-{tnav(lang, t['key'])}
+{read_next}{tnav(lang, t['key'])}
 {cta(lang)}    </div>
   </article>
 
