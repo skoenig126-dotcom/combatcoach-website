@@ -103,7 +103,7 @@ BOX_DE = dict(
         ("Wie viele Schläge sollte eine Kombination haben?", "Für Anfänger zwei bis drei. Längere Serien lohnen sich erst, wenn Stand und Deckung bis zum letzten Schlag stabil bleiben."),
         ("Gelten die Nummern auch für Linksausleger?", "Ja. Die Nummern hängen an Führhand und Schlaghand, nicht an links und rechts. Die 1 ist immer der Jab mit der vorderen Hand."),
     ],
-    read_next='<a href="/schattenboxen-kombinationen.html">Schattenboxen für Anfänger</a> · <a href="/boxsack-training-anfaenger.html">Boxsack-Training für Anfänger</a> · <a href="/kickbox-kombinationen.html">Kickbox-Kombinationen</a> · <a href="/box-techniken.html">Boxtechniken im 3D-Video</a>',
+    read_next='<a href="/downloads/schlagnummern-boxen.pdf">Schlagnummern als PDF</a> · <a href="/schattenboxen-workout.html">Schattenboxen-Workout zum Mitmachen</a> · <a href="/schattenboxen-kombinationen.html">Schattenboxen für Anfänger</a> · <a href="/boxsack-training-anfaenger.html">Boxsack-Training für Anfänger</a> · <a href="/kickbox-kombinationen.html">Kickbox-Kombinationen</a> · <a href="/box-techniken.html">Boxtechniken im 3D-Video</a>',
     cta_h="Box-Kombinationen mit Ansage",
     cta_p="Combat Coach sagt dir Kombinationen an, führt deine Runden und passt alles an dein Level an. Jetzt im App Store, Android folgt bald.",
 )
@@ -163,7 +163,7 @@ BOX_EN = dict(
         ("How many punches should a combination have?", "Two to three for beginners. Longer series only pay off once your stance and guard stay solid until the last punch."),
         ("Are the punch numbers the same for southpaws?", "Yes. The numbers refer to the lead and rear hand, not to left and right. The 1 is always the jab with the front hand."),
     ],
-    read_next='<a href="/en/shadowboxing-combinations.html">Shadowboxing combos</a> · <a href="/en/heavy-bag-training-beginners.html">Heavy bag drills for beginners</a> · <a href="/en/kickboxing-combinations.html">Kickboxing combinations</a> · <a href="/en/boxing-techniques.html">Boxing techniques in 3D video</a>',
+    read_next='<a href="/downloads/boxing-punch-numbers.pdf">Punch numbers as a PDF</a> · <a href="/en/shadow-boxing-workout.html">Follow-along shadow boxing workout</a> · <a href="/en/shadowboxing-combinations.html">Shadowboxing combos</a> · <a href="/en/heavy-bag-training-beginners.html">Heavy bag drills for beginners</a> · <a href="/en/kickboxing-combinations.html">Kickboxing combinations</a> · <a href="/en/boxing-techniques.html">Boxing techniques in 3D video</a>',
     cta_h="Boxing combinations with callouts",
     cta_p="Combat Coach calls out combinations, runs your rounds and adapts to your level. Now on the App Store, Android coming soon.",
 )
@@ -220,7 +220,7 @@ KB_DE = dict(
         ("Wie übt man Kickbox-Kombinationen ohne Partner?", "Als Schattenboxen und am Sack. Beginne langsam, nimm dir zwei bis drei Kombinationen pro Einheit vor und lass sie dir danach zufällig ansagen."),
         ("Was ist der Unterschied zu Muay-Thai-Kombinationen?", "Im Muay Thai kommen Ellbogen, mehr Knie und der Clinch dazu. Viele Kombinationen aus Schlägen und Roundhouse Kicks funktionieren in beiden Sportarten."),
     ],
-    read_next='<a href="/kickboxen-training.html">Kickboxen lernen</a> · <a href="/muay-thai-kombinationen.html">Muay-Thai-Kombinationen</a> · <a href="/roundhouse-kick-technik.html">Roundhouse Kick im 3D-Video</a> · <a href="/box-kombinationen.html">Box-Kombinationen mit Nummern</a>',
+    read_next='<a href="/kickboxen-boxsack-training.html">Kickboxen am Boxsack</a> · <a href="/kickboxen-zuhause.html">Kickboxen zu Hause</a> · <a href="/kickboxen-training.html">Kickboxen lernen</a> · <a href="/muay-thai-kombinationen.html">Muay-Thai-Kombinationen</a> · <a href="/roundhouse-kick-technik.html">Roundhouse Kick im 3D-Video</a> · <a href="/box-kombinationen.html">Box-Kombinationen mit Nummern</a>',
     cta_h="Kickboxen mit Ansage",
     cta_p="Combat Coach sagt dir Kickbox-Kombinationen an und führt deine Runden, zu Hause, am Sack oder im Gym. Jetzt im App Store, Android folgt bald.",
 )
@@ -273,7 +273,7 @@ KB_EN = dict(
         ("How do you practise kickboxing combinations without a partner?", "As shadowboxing and on the bag. Start slowly, pick two or three combinations per session and then have them called out at random."),
         ("What is the difference from Muay Thai combinations?", "Muay Thai adds elbows, more knees and the clinch. Many combinations of punches and roundhouse kicks work in both sports."),
     ],
-    read_next='<a href="/en/kickboxing-training.html">Kickboxing for beginners</a> · <a href="/en/muay-thai-combinations.html">Muay Thai combos</a> · <a href="/en/roundhouse-kick-technique.html">Roundhouse kick in 3D video</a> · <a href="/en/boxing-combinations.html">Boxing combinations by number</a>',
+    read_next='<a href="/en/kickboxing-heavy-bag-workout.html">Kickboxing heavy bag workout</a> · <a href="/en/kickboxing-workout-at-home.html">Kickboxing workout at home</a> · <a href="/en/kickboxing-training.html">Kickboxing for beginners</a> · <a href="/en/muay-thai-combinations.html">Muay Thai combos</a> · <a href="/en/roundhouse-kick-technique.html">Roundhouse kick in 3D video</a> · <a href="/en/boxing-combinations.html">Boxing combinations by number</a>',
     cta_h="Kickboxing with callouts",
     cta_p="Combat Coach calls out kickboxing combinations and runs your rounds, at home, on the bag or in the gym. Now on the App Store, Android coming soon.",
 )

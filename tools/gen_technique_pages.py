@@ -568,11 +568,11 @@ T.append(dict(
             ("kick-guard", "Keep your guard up", "Deckung oben lassen",
              "Eine Hand bleibt am Gesicht. Ein Kick öffnet dich für einen Moment – ohne Deckung wird daraus ein Konter."),
             ("kick-swing", "Swing or distance", "Armschwung oder Distanz",
-             "Der vordere Arm schwingt mit nach unten-hinten für mehr Drehung – oder bleibt vorn, um die Distanz zum Gegner zu halten."),
+             "Der Arm der Kickseite schwingt mit nach unten-hinten für mehr Drehung – oder bleibt vorn, um die Distanz zum Gegner zu halten."),
         ],
         extra_h2="Schienbein oder Spann?",
         extra="<p>Das <strong>Schienbein</strong> bringt mehr Kraft und ist stabiler – im Muay Thai ist es Standard. Der <strong>Spann</strong> bringt mehr Reichweite, ist aber verletzungsanfälliger. Schritt, Hüftdrehung und Deckung bleiben bei jeder Höhe gleich. Was sich ändert, sind Ziel, Abstand und Flugbahn – dazu die nächsten drei Abschnitte.</p>",
-        updated="2026-12-28",
+        updated="2026-12-29",
         sections=[
             ("Low Kick: Oberschenkel und Wade",
              "<p>Der Low Kick ist der kürzeste Weg zum Ziel und der beste Einstieg, weil du dafür kaum Beweglichkeit brauchst.</p>"
@@ -652,11 +652,11 @@ T.append(dict(
             ("kick-guard", "Keep your guard up", "Keep your guard up",
              "One hand stays at your face. A kick opens you up for a moment – without a guard, that becomes a counter."),
             ("kick-swing", "Swing or distance", "Swing or distance",
-             "The lead arm swings down and back for extra rotation – or stays out front to keep distance from your opponent."),
+             "The arm on the kicking side swings down and back for extra rotation – or stays out front to keep distance from your opponent."),
         ],
         extra_h2="Shin or foot?",
         extra="<p>The <strong>shin</strong> gives more power and is more robust – it's the standard in Muay Thai. The <strong>instep</strong> gives more reach but is more prone to injury. The step, hip rotation and guard stay the same at every height. What changes is the target, the distance and the path of the kick, which is what the next three sections cover.</p>",
-        updated="2026-12-28",
+        updated="2026-12-29",
         sections=[
             ("Low kick: thigh and calf",
              "<p>The low kick takes the shortest path to the target. It's the best place to start because it needs very little flexibility.</p>"

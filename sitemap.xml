@@ -477,4 +477,68 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/muay-thai-boxsack-training.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/muay-thai-heavy-bag-workout.html" />
   </url>
+  <url>
+    <loc>https://combatcoach.org/schattenboxen-workout.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/schattenboxen-workout.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/shadow-boxing-workout.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/en/shadow-boxing-workout.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/schattenboxen-workout.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/shadow-boxing-workout.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/boxsack-trainingsplan.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/boxsack-trainingsplan.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/heavy-bag-workout-plan.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/en/heavy-bag-workout-plan.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/boxsack-trainingsplan.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/heavy-bag-workout-plan.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/kickboxen-zuhause.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/kickboxen-zuhause.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/kickboxing-workout-at-home.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/en/kickboxing-workout-at-home.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/kickboxen-zuhause.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/kickboxing-workout-at-home.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/kickboxen-boxsack-training.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/kickboxen-boxsack-training.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/kickboxing-heavy-bag-workout.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/en/kickboxing-heavy-bag-workout.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/kickboxen-boxsack-training.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/kickboxing-heavy-bag-workout.html" />
+  </url>
 </urlset>
