@@ -541,4 +541,20 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/kickboxen-boxsack-training.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/kickboxing-heavy-bag-workout.html" />
   </url>
+  <url>
+    <loc>https://combatcoach.org/rechtsausleger-boxen.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/rechtsausleger-boxen.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/southpaw-stance.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/en/southpaw-stance.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/rechtsausleger-boxen.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/southpaw-stance.html" />
+  </url>
 </urlset>

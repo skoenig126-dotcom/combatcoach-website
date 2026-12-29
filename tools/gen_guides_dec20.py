@@ -56,10 +56,10 @@ BOX_DE = dict(
     strip=STRIP_DE.format(s="boxing"),
     sections=[
         ("Die Schlagnummern im Boxen", table(
-            ["Nummer", "Schlag (Rechtsauslage)"],
+            ["Nummer", "Schlag (Normalauslage)"],
             [["1", "Jab (links)"], ["2", "Cross (rechts)"], ["3", "Haken der Führhand (links)"],
              ["4", "Haken der Schlaghand (rechts)"], ["5", "Uppercut der Führhand (links)"], ["6", "Uppercut der Schlaghand (rechts)"]])
-         + p("Ungerade Zahlen kommen also immer mit der vorderen Hand, gerade mit der hinteren. In der Linksauslage tauschst du links und rechts. Ein „K“ hinter der Zahl steht hier für einen Treffer zum <strong>Körper</strong>: 3K ist der Körperhaken mit der Führhand. Die Zählweise ist weit verbreitet, aber nicht genormt. Frag in einem neuen Gym kurz nach, ob dort dieselben Nummern gelten.")),
+         + p("Ungerade Zahlen kommen also immer mit der vorderen Hand, gerade mit der hinteren. Als <a href=\"/rechtsausleger-boxen.html\">Rechtsausleger</a> (rechter Fuß vorn) tauschst du links und rechts. Ein „K“ hinter der Zahl steht hier für einen Treffer zum <strong>Körper</strong>: 3K ist der Körperhaken mit der Führhand. Die Zählweise ist weit verbreitet, aber nicht genormt. Frag in einem neuen Gym kurz nach, ob dort dieselben Nummern gelten.")),
         ("5 Grundkombinationen für Anfänger", p("Wenn diese fünf sitzen, hast du das Gerüst für fast alles, was danach kommt.") + table(K_DE, [
             ["1 – 1", "Doppel-Jab: Der erste misst die Distanz, der zweite trifft."],
             ["1 – 2", "Die wichtigste Kombination im Boxen. Der Jab öffnet, der Cross folgt auf derselben Linie."],
@@ -101,7 +101,7 @@ BOX_DE = dict(
         ("Was bedeutet 1-2-3 beim Boxen?", "Jab, Cross, Haken der Führhand. Die Zahlen stehen für die Grundschläge, damit ein Trainer Kombinationen schnell ansagen kann."),
         ("Welche Box-Kombination sollte man zuerst lernen?", "Die 1-2, also Jab und Cross. Sie trainiert Distanz, Hüftdrehung und den Rückweg zur Deckung und steckt in den meisten längeren Kombinationen."),
         ("Wie viele Schläge sollte eine Kombination haben?", "Für Anfänger zwei bis drei. Längere Serien lohnen sich erst, wenn Stand und Deckung bis zum letzten Schlag stabil bleiben."),
-        ("Gelten die Nummern auch für Linksausleger?", "Ja. Die Nummern hängen an Führhand und Schlaghand, nicht an links und rechts. Die 1 ist immer der Jab mit der vorderen Hand."),
+        ("Gelten die Nummern auch für Rechtsausleger (Southpaws)?", "Ja. Die Nummern hängen an Führhand und Schlaghand, nicht an links und rechts. Die 1 ist immer der Jab mit der vorderen Hand."),
     ],
     read_next='<a href="/downloads/schlagnummern-boxen.pdf">Schlagnummern als PDF</a> · <a href="/schattenboxen-workout.html">Schattenboxen-Workout zum Mitmachen</a> · <a href="/schattenboxen-kombinationen.html">Schattenboxen für Anfänger</a> · <a href="/boxsack-training-anfaenger.html">Boxsack-Training für Anfänger</a> · <a href="/kickbox-kombinationen.html">Kickbox-Kombinationen</a> · <a href="/box-techniken.html">Boxtechniken im 3D-Video</a>',
     cta_h="Box-Kombinationen mit Ansage",
@@ -119,7 +119,7 @@ BOX_EN = dict(
             ["Number", "Punch (orthodox)"],
             [["1", "Jab (left)"], ["2", "Cross (right)"], ["3", "Lead hook (left)"],
              ["4", "Rear hook (right)"], ["5", "Lead uppercut (left)"], ["6", "Rear uppercut (right)"]])
-         + p("Odd numbers are always the lead hand, even numbers the rear hand. In southpaw, swap left and right. A “b” after the number means a punch to the <strong>body</strong> here: 3b is the lead hook to the body. The system is widely used but not standardised, so ask at a new gym whether they count the same way.")),
+         + p("Odd numbers are always the lead hand, even numbers the rear hand. In <a href=\"/en/southpaw-stance.html\">southpaw</a>, swap left and right. A “b” after the number means a punch to the <strong>body</strong> here: 3b is the lead hook to the body. The system is widely used but not standardised, so ask at a new gym whether they count the same way.")),
         ("5 basic combinations for beginners", p("Once these five are solid, you have the frame for almost everything that follows.") + table(K_EN, [
             ["1 – 1", "Double jab: the first measures the distance, the second lands."],
             ["1 – 2", "The most important combination in boxing. The jab opens, the cross follows on the same line."],
@@ -290,7 +290,7 @@ FW_DE = dict(
     lead="Die wichtigste Regel der Beinarbeit: <strong>Der Fuß, der näher an der Bewegungsrichtung steht, geht zuerst, der andere zieht gleich weit nach.</strong> So bleibt dein Stand immer gleich breit und du kannst jederzeit schlagen. Hier sind die Grundschritte, acht Übungen ohne Geräte und ein fertiger 15-Minuten-Plan.",
     strip='Runden, Pausen und Kombinationen auf Ansage: <a href="{u}" target="_blank" rel="noopener">Combat Coach kostenlos im App Store laden</a> – oder sofort im Browser mit dem <a href="/box-timer.html">Box-Timer</a>.',
     sections=[
-        ("Die Grundschritte", p("Ausgangspunkt ist immer die <a href=\"/boxstellung.html\">Boxstellung</a>: Füße etwa schulterbreit, Knie locker, Gewicht auf den Fußballen. Die Tabelle gilt für die Rechtsauslage (linker Fuß vorn), in der Linksauslage tauschst du links und rechts.")
+        ("Die Grundschritte", p("Ausgangspunkt ist immer die <a href=\"/boxstellung.html\">Boxstellung</a>: Füße etwa schulterbreit, Knie locker, Gewicht auf den Fußballen. Die Tabelle gilt für die Normalauslage (linker Fuß vorn), als <a href=\"/rechtsausleger-boxen.html\">Rechtsausleger</a> tauschst du links und rechts.")
          + table(D_DE, [["Vorwärts", "linker (vorderer) Fuß"], ["Rückwärts", "rechter (hinterer) Fuß"], ["Nach links", "linker Fuß"], ["Nach rechts", "rechter Fuß"]])
          + p("Die Schritte sind klein, etwa eine halbe Fußlänge bis eine Fußlänge. Die Füße gleiten knapp über dem Boden, kreuzen sich nie und kommen nie zusammen.")
          + clip("stance-feet", "Boxstellung: Füße und Knie", "/boxstellung.html", "Boxstellung Schritt für Schritt")),
@@ -334,7 +334,7 @@ FW_EN = dict(
     lead="The most important rule of footwork: <strong>the foot closest to the direction you are moving goes first, the other follows by the same distance.</strong> That keeps your stance the same width, so you can punch at any moment. Here are the basic steps, eight drills without equipment and a ready-made 15-minute plan.",
     strip='Rounds, rest and combos on command: <a href="{u}" target="_blank" rel="noopener">get Combat Coach free on the App Store</a> – or start right now in your browser with the <a href="/en/boxing-timer.html">boxing timer</a>.',
     sections=[
-        ("The basic steps", p("You always start from your <a href=\"/en/boxing-stance.html\">boxing stance</a>: feet about shoulder-width apart, knees soft, weight on the balls of your feet. The table is for orthodox (left foot forward); in southpaw, swap left and right.")
+        ("The basic steps", p("You always start from your <a href=\"/en/boxing-stance.html\">boxing stance</a>: feet about shoulder-width apart, knees soft, weight on the balls of your feet. The table is for orthodox (left foot forward); in <a href=\"/en/southpaw-stance.html\">southpaw</a>, swap left and right.")
          + table(D_EN, [["Forward", "left (front) foot"], ["Backward", "right (back) foot"], ["To the left", "left foot"], ["To the right", "right foot"]])
          + p("Keep the steps small, about half a foot length to one foot length. The feet glide just above the floor, never cross and never come together.")
          + clip("stance-feet", "Boxing stance: Feet and knees", "/en/boxing-stance.html", "Boxing stance step by step")),

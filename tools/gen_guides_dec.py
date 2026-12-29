@@ -98,7 +98,7 @@ MT_DE = dict(
         ("Die Notation", "<p>Schläge werden wie im Boxen nummeriert, alles andere mit Namen. So stehen die Kombinationen auch im <a href=\"/box-kombinationen-generator.html?sport=muaythai&level=beginner\">Kombinations-Generator</a>:</p>\n" + table(
             ["Kürzel", "Technik"],
             [["1", "Jab (Führhand)"], ["2", "Cross (Schlaghand)"], ["3", "Haken der Führhand"], ["Low Kick", "Roundhouse auf Oberschenkel oder Wade"], ["Body Kick", "Roundhouse zum Körper"], ["High Kick", "Roundhouse zum Kopf"], ["Teep", "Stoßtritt mit der Fußsohle"], ["Ellbogen / Knie", "Nahdistanz-Techniken"]])
-         + "<p>Alle Kombinationen sind für die Rechtsauslage (linker Fuß vorn) beschrieben. In der Linksauslage tauschst du die Seiten.</p>\n"),
+         + "<p>Alle Kombinationen sind für die Normalauslage (linker Fuß vorn) beschrieben. Als Rechtsausleger (rechter Fuß vorn) tauschst du die Seiten.</p>\n"),
         ("Low Kick vorbereiten", "<p>Der Low Kick trifft am besten, wenn der Gegner gerade auf Schläge reagiert. Deshalb kommt er fast immer <strong>am Ende</strong> einer Handkombination.</p>\n" + table(
             ["Kombination", "Warum sie funktioniert"],
             [["1 – 2 – Low Kick", "Der Klassiker: Der Cross dreht deine Hüfte, das hintere Bein ist danach geladen und tritt durch."],
@@ -303,12 +303,20 @@ MMA_EN = dict(
 # ---------------------------------------------------------------------------
 BA_DE = dict(
     slug="box-app-checkliste.html", crumb="Gute Box-App erkennen",
-    title="Gute Box-App erkennen: 8 Kriterien vor dem Download",
-    desc="Woran du eine gute Box-App erkennst: 8 Kriterien von Combo-Ansage bis Kosten, eine Checkliste zum Abhaken und ein Ein-Wochen-Test – herstellerehrlich.",
+    title="Welche Box-App passt zu dir? 8 Kriterien zur Auswahl", updated="2026-12-29",
+    desc="Timer, Combo-Ansage, Videokurs oder Tracker: Finde heraus, welche Art Box-App zu dir passt. Mit 8 Kriterien, Checkliste und Ein-Wochen-Test.",
     h1='Woran du eine gute <span class="accent">Box-App</span> erkennst',
     lead="Im App Store gibt es Dutzende Box-Apps, und die Screenshots sehen alle ähnlich aus. Ob eine App dich im Training wirklich weiterbringt, zeigt sich erst am Sack. Diese acht Kriterien helfen dir, vorher zu sortieren. <strong>Offen gesagt:</strong> Dieser Ratgeber kommt vom Combat-Coach-Team, wir sind also nicht neutral. Deshalb nennen wir keine anderen Apps und prüfen am Ende unsere eigene App mit denselben Kriterien – auch dort, wo sie nicht punktet.",
     strip='Willst du die Kriterien direkt ausprobieren? <a href="{u}" target="_blank" rel="noopener">Combat Coach kostenlos im App Store laden</a> – oder ohne Download den <a href="/box-timer.html">Box-Timer mit Combo-Ansage</a> im Browser testen.',
     sections=[
+        ("Welche Art Box-App passt zu dir?", "<p>Box-Apps lösen sehr verschiedene Aufgaben. Überleg zuerst, was dir im Training fehlt, und such dann nach der passenden Art:</p>\n<div class=\"kinds\">" + table(
+            ["Art der App", "Passt gut, wenn …", "Passt weniger, wenn …"],
+            [["Rundentimer", "du deinen Plan schon im Kopf hast", "du Ideen für Kombinationen brauchst"],
+             ["Combo-Ansage", "du allein am Sack oder im Schattenboxen trainierst", "du die Schläge erst noch lernen musst"],
+             ["Videokurse", "du Technik in Ruhe anschauen willst", "du beim Schlagen nicht aufs Handy schauen willst"],
+             ["Sensor-Tracker", "du Schlagzahl oder Tempo messen willst", "du kein Zubehör kaufen möchtest"],
+             ["KI-Videoanalyse", "du Hinweise zu deiner Technik suchst", "du dir davon einen Ersatz für den Trainer erhoffst"]])
+         + "</div><p>Viele Apps mischen mehrere Arten. <strong>Combat Coach</strong> verbindet Rundentimer, Combo-Ansage und 3D-Technikvideos, die Videoanalyse gehört zu Pro. Sensoren unterstützen wir nicht, und bisher gibt es die App nur fürs iPhone. Brauchst du nur einen Timer, reicht unser kostenloser <a href=\"/box-timer.html\">Box-Timer im Browser</a>.</p>\n"),
         ("Die 8 Kriterien", """<h3>1. Sie sagt dir an, was du tun sollst</h3>
 <p>Eine Videosammlung ist schnell gebaut. Im Training brauchst du aber etwas, das dich führt, während du schlägst: eine Stimme, die Kombinationen ansagt, und Signale für Rundenbeginn und -ende. Wer zwischen den Runden aufs Handy schauen muss, verliert den Rhythmus.</p>
 <h3>2. Runden wie im Gym</h3>
@@ -365,12 +373,20 @@ BA_DE = dict(
 
 BA_EN = dict(
     slug="boxing-app-checklist.html", crumb="Choosing a boxing app",
-    title="How to Choose a Boxing App: 8 Things to Check",
-    desc="How to spot a good boxing app: 8 criteria from combo callouts to pricing, a checklist to tick off and a one-week test – written honestly by an app maker.",
+    title="Which Boxing App Is Right for You? 8 Things to Check", updated="2026-12-29",
+    desc="Timer, combo callouts, video classes or punch tracker: find out which type of boxing app fits you. With 8 criteria, a checklist and a one-week test.",
     h1='How to choose a good <span class="accent">boxing app</span>',
     lead="There are dozens of boxing apps on the App Store, and the screenshots all look alike. Whether an app really helps your training only shows on the bag. These eight criteria help you sort them out first. <strong>Full disclosure:</strong> this guide comes from the Combat Coach team, so we're not neutral. That's why we don't name other apps, and at the end we check our own app against the same criteria – including where it falls short.",
     strip='Want to try the criteria right away? <a href="{u}" target="_blank" rel="noopener">Get Combat Coach free on the App Store</a> – or, without downloading anything, test the <a href="/en/boxing-timer.html">boxing timer with combo callouts</a> in your browser.',
     sections=[
+        ("Which type of boxing app fits you?", "<p>Boxing apps do very different jobs. First work out what's missing from your training, then look for the type that covers it:</p>\n<div class=\"kinds\">" + table(
+            ["Type of app", "A good fit if …", "Less so if …"],
+            [["Round timer", "you already have a plan in your head", "you need ideas for combinations"],
+             ["Combo callouts", "you train alone on the bag or in shadow boxing", "you still have to learn the punches"],
+             ["Video classes", "you want to watch technique at your own pace", "you don't want to look at your phone while punching"],
+             ["Punch trackers", "you want to measure punch count or speed", "you don't want to buy extra gear"],
+             ["AI video analysis", "you want pointers on your technique", "you hope it will replace a coach"]])
+         + "</div><p>Many apps mix several types. <strong>Combat Coach</strong> combines a round timer, combo callouts and 3D technique videos, and video analysis is part of Pro. We don't support sensors, and so far the app is only available for iPhone. If all you need is a timer, our free <a href=\"/en/boxing-timer.html\">boxing timer in the browser</a> will do.</p>\n"),
         ("The 8 criteria", """<h3>1. It tells you what to do</h3>
 <p>A video library is easy to build. In training, though, you need something that guides you while you're punching: a voice calling out combinations and signals for the start and end of each round. If you have to look at your phone between rounds, you lose your rhythm.</p>
 <h3>2. Rounds like in the gym</h3>
@@ -426,6 +442,15 @@ BA_EN = dict(
 )
 
 
+# Handy: Tabellen ohne Querscrollen, die dreispaltige App-Arten-Tabelle (erste im Text) wird gestapelt
+FITS = {"de": ("Passt gut, wenn ", "Passt weniger, wenn "), "en": ("A good fit if ", "Less so if ")}
+BA_CSS = """    @media(max-width:600px){{.table-wrap .workout{{min-width:0}}.table-wrap .workout td:first-child{{white-space:normal}}
+      .kinds thead{{display:none}}.kinds .workout,.kinds tbody,.kinds tr,.kinds td{{display:block;width:auto}}.kinds tr{{padding:.6rem 0;border-bottom:1px solid rgba(255,253,228,.14)}}.kinds .workout td{{border:0;padding:.2rem 0}}
+      .kinds td:nth-child(2)::before{{content:"{0}";color:#FFFDE4}}.kinds td:nth-child(3)::before{{content:"{1}";color:#FFFDE4}}}}
+"""
+NICE = {"de": {"2026-12-29": "Aktualisiert am 29. Dezember 2026"}, "en": {"2026-12-29": "Updated 29 December 2026"}}
+
+
 def main():
     shells = {"de": g.shell("rundenzeiten-boxen.html"), "en": g.shell("en/boxing-round-length.html")}
     pages = [("de", MT_DE, MT_EN["slug"], "Ratgeber"), ("en", MT_EN, MT_DE["slug"], "Guides"),
@@ -433,7 +458,15 @@ def main():
              ("de", BA_DE, BA_EN["slug"], "Ratgeber"), ("en", BA_EN, BA_DE["slug"], "Guides")]
     for lang, d, other, hub in pages:
         p = ROOT / ("" if lang == "de" else "en") / d["slug"]
-        p.write_text(build(lang, d, other, shells, hub), encoding="utf-8")
+        page = build(lang, d, other, shells, hub)
+        if "updated" in d:  # spaeter ueberarbeitete Seiten: Datum in Byline und Schema
+            old, new = g.L[lang]["updated"], NICE[lang][d["updated"]]
+            assert page.count(old) == 1 and f'"dateModified": "{d["updated"]}"' in page
+            page = page.replace(old, new)
+        if d in (BA_DE, BA_EN):
+            i = page.rindex("  </style>", 0, page.index("</head>"))
+            page = page[:i] + BA_CSS.format(*FITS[lang]) + page[i:]
+        p.write_text(page, encoding="utf-8")
         print(p.relative_to(ROOT))
 
 

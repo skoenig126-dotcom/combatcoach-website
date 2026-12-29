@@ -27,5 +27,6 @@ Reproduzierbare Helfer, nicht Teil der Website (per `robots.txt` von der Indexie
 | `tools/gen_guides_dec.py` | erzeugt Muay-Thai-Kombinationen, MMA-Striking und Box-App-Checkliste (DE+EN) — überschreibt die Zielseiten |
 | `tools/gen_workouts_dec29.py` | erzeugt Schattenboxen-Workout, Kickboxen zu Hause, Kickboxen am Boxsack, Boxsack-Trainingsplan (DE+EN) und mit `--pdf` die vier PDFs in `downloads/` — überschreibt die Zielseiten |
 | `tools/workout_player.py` | Workout-Player (CSS, HTML, JS) für die beiden Mitmach-Seiten |
+| `tools/gen_southpaw.py` | erzeugt Rechtsausleger-/Southpaw-Seite (DE+EN) — überschreibt die Zielseiten |
 | `tools/gen_guides_dec20.py` | erzeugt Box-Kombinationen, Kickbox-Kombinationen, Beinarbeit und Muay Thai am Sack (DE+EN) — überschreibt die Zielseiten |
 | `tools/update_sitemap.py` | setzt `lastmod` in `sitemap.xml` aus dem Git-Verlauf |

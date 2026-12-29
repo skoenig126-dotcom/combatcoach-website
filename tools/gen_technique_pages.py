@@ -93,6 +93,8 @@ T = []
 T.append(dict(
     key="stance",
     de=dict(
+        read_next="<a href=\"/rechtsausleger-boxen.html\">Rechtsausleger: Stand und Kombinationen für Southpaws</a> · <a href=\"/beinarbeit-boxen.html\">Beinarbeit im Boxen</a>",
+        updated="2026-12-29",
         slug="boxstellung.html", nav="Stellung",
         title="Boxstellung lernen: Die richtige Grundstellung (3D)",
         desc="Die richtige Boxstellung: Fußstellung, Deckung, Kinn und Ellbogen – Schritt für Schritt im 3D-Video, mit typischen Fehlern und den Unterschieden zu Muay Thai.",
@@ -120,7 +122,7 @@ T.append(dict(
         train="Stell dich vor einen Spiegel, nimm die Stellung ein und bewege dich 2 Minuten nur vor, zurück und seitlich, ohne dass die Füße zusammenkommen oder sich kreuzen. Danach dieselbe Runde mit Jab. Den <a href=\"/box-timer.html?rounds=3&round=120&rest=60\">Box-Timer</a> stellst du dafür auf 3 × 2 Minuten.",
         faq=[
             ("Welcher Fuß steht beim Boxen vorne?",
-             "Bei Rechtshändern meist der linke (Rechtsauslage, englisch orthodox), bei Linkshändern der rechte (Linksauslage, southpaw). Die stärkere Hand ist hinten."),
+             "Bei Rechtshändern meist der linke (Normalauslage oder Linksauslage, englisch orthodox), bei Linkshändern der rechte (Rechtsauslage, englisch southpaw). Die stärkere Hand ist hinten."),
             ("Wie breit soll man beim Boxen stehen?",
              "Etwa schulterbreit, mit etwas Versatz nach vorn und zur Seite. So stehst du stabil und kannst dich trotzdem schnell bewegen."),
             ("Ist die Stellung im Muay Thai anders als im Boxen?",
@@ -128,6 +130,8 @@ T.append(dict(
         ],
     ),
     en=dict(
+        read_next="<a href=\"/en/southpaw-stance.html\">Southpaw stance: footwork and combinations</a> · <a href=\"/en/boxing-footwork-drills.html\">Boxing footwork drills</a>",
+        updated="2026-12-29",
         slug="boxing-stance.html", nav="Stance",
         title="Boxing Stance: How to Stand Right (3D Video)",
         desc="The right boxing stance: feet, guard, chin and elbows – step by step in 3D video, with common mistakes and how the stance changes in kickboxing and Muay Thai.",
@@ -196,7 +200,7 @@ T.append(dict(
         train="3 Runden à 2 Minuten nur Jab: Einzel-Jab, Doppel-Jab, Jab mit Schritt nach vorn und zurück. Lass dir die Schläge ansagen – im <a href=\"/box-kombinationen-generator.html?sport=boxing&level=beginner\">Kombinations-Generator</a> auf Einsteiger-Level oder mit dem <a href=\"/box-timer.html?rounds=3&round=120&rest=60\">Box-Timer</a>.",
         faq=[
             ("Mit welcher Hand schlägt man den Jab?",
-             "Mit der Führhand, also der vorderen Hand. In der Rechtsauslage (linker Fuß vorn) ist das die linke Hand, in der Linksauslage die rechte."),
+             "Mit der Führhand, also der vorderen Hand. In der Normalauslage (linker Fuß vorn) ist das die linke Hand, in der Rechtsauslage (rechter Fuß vorn) die rechte."),
             ("Dreht man beim Jab die Faust?",
              "Beim klassischen Jab dreht die Faust kurz vor dem Treffer ein, sodass der Handrücken oben ist. Manche Trainer lassen schnelle Stör-Jabs auch mit senkrechter Faust schlagen."),
             ("Wie trainiert man den Jab alleine?",
