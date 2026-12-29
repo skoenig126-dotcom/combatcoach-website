@@ -150,6 +150,13 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - Indexierung am 29.12. beantragt: beide Southpaw-Seiten. Bei den zwei Checklisten war das Tageskontingent erschöpft; beide sind bereits indexiert, neu einreichen ist optional.
 - FitCraft-Anfrage liegt als Entwurf in `~/Scripts/combatcoach-outreach.md`, nicht verschickt. Keinen Gegenlink anbieten (Linktausch).
 
+## 4l. Test Video-Seiten (29.12.2026)
+- Anlass: Die Technik-Seiten melden „Kein Video indexiert“. Google nimmt meist nur Videos auf, die Hauptinhalt der Seite sind.
+- Neu: `jab-video`, `cross-video` (je DE + EN, Slug gleich), `tools/gen_video_pages.py`: vier Clips verlustfrei zusammengehängt (24 / 23 s), Kapitel (`?t=`), Untertitel (`videos/*.vtt`), VideoObject mit Clips, Video-Einträge in der Sitemap.
+- Auswerten ab etwa Ende Januar: Search Console → Indexierung → Videos, und ob `jab-technik`/`cross-technik` Impressionen an die Video-Seiten verlieren. Nur bei Erfolg ausbauen (Haken, Uppercut; Kick erst mit korrigierter Einblendung).
+- Kein YouTube-Kanal geplant (Nutzer, 29.12.).
+- Meta-Descriptions der Startseiten auf ≤ 160 gekürzt. `update_sitemap.py` übersieht die erste geänderte Datei nicht mehr.
+
 ## 5. Offene Aufgaben (nach Priorität)
 
 1. **Android-Release nachziehen:** Play-Link in beide Startseiten (Badge aktivieren), Wartelisten-Block ersetzen/entfernen, Wording „Jetzt für iOS & Android", Schema `operatingSystem` prüfen, Wartelisten-Mails aus Formspree zum Start versenden.

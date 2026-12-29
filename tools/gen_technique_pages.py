@@ -171,6 +171,7 @@ T.append(dict(
 T.append(dict(
     key="jab",
     de=dict(
+        watch=" Alle vier Schritte am Stück: <a href=\"/jab-video.html\">Jab-Video mit Kapiteln</a>.",
         slug="jab-technik.html", nav="Jab",
         title="Jab richtig schlagen: Technik im 3D-Video",
         desc="Jab richtig schlagen: Stand, Schulter, Deckung und Hüfte – Schritt für Schritt in 3D-Clips, mit typischen Fehlern und einem Drill für Boxen und Kickboxen.",
@@ -208,6 +209,7 @@ T.append(dict(
         ],
     ),
     en=dict(
+        watch=" All four steps in one go: <a href=\"/en/jab-video.html\">jab video with chapters</a>.",
         slug="jab-technique.html", nav="Jab",
         title="How to Throw a Jab: Technique in 3D Video",
         desc="How to throw a jab: stance, shoulder, guard and hips – step by step in 3D clips, with common mistakes and a drill for boxing and kickboxing.",
@@ -249,6 +251,7 @@ T.append(dict(
 T.append(dict(
     key="cross",
     de=dict(
+        watch=" Alle vier Schritte am Stück: <a href=\"/cross-video.html\">Cross-Video mit Kapiteln</a>.",
         slug="cross-technik.html", nav="Cross",
         title="Cross richtig schlagen: Technik im 3D-Video",
         desc="Cross (Gerade der Schlaghand) richtig schlagen: Fuß, Hüfte, Deckung und Ellbogen – Schritt für Schritt in 3D-Clips, mit typischen Fehlern und Drill.",
@@ -286,6 +289,7 @@ T.append(dict(
         ],
     ),
     en=dict(
+        watch=" All four steps in one go: <a href=\"/en/cross-video.html\">cross punch video with chapters</a>.",
         slug="cross-punch-technique.html", nav="Cross",
         title="How to Throw a Cross: Technique in 3D Video",
         desc="How to throw a cross (rear straight): foot, hips, guard and elbows – step by step in 3D clips, with common mistakes and a drill.",
@@ -970,7 +974,7 @@ def tech_page(t, lang, shells):
       </nav>
 
       <h2 id="{ids['steps']}">{l['steps_h2']}</h2>
-      <p>{l['video_hint']}</p>
+      <p>{l['video_hint']}{d.get('watch', '')}</p>
       <div class="steps">
 """)
     if lang == "en":
@@ -1052,7 +1056,7 @@ def hub_page(lang, shells):
       <h2 id="{slugify(l['faq'])}">{l['faq']}</h2>
 {faq_html(d)}
 
-      <p><strong>{l['read_next']}:</strong> <a href="{l['guides']}">{l['guides_name']}</a> · <a href="{l['generator']}">{'Kombinations-Generator' if lang == 'de' else 'Combo generator'}</a> · <a href="{l['timer']}">{'Box-Timer' if lang == 'de' else 'Boxing timer'}</a></p>
+      <p><strong>{l['read_next']}:</strong> <a href="{l['guides']}">{l['guides_name']}</a> · <a href="{l['generator']}">{'Kombinations-Generator' if lang == 'de' else 'Combo generator'}</a> · <a href="{l['timer']}">{'Box-Timer' if lang == 'de' else 'Boxing timer'}</a> · {'<a href="/jab-video.html">Jab-Video</a> · <a href="/cross-video.html">Cross-Video</a>' if lang == 'de' else '<a href="/en/jab-video.html">Jab video</a> · <a href="/en/cross-video.html">Cross punch video</a>'}</p>
 
 {cta(lang)}    </div>
   </article>

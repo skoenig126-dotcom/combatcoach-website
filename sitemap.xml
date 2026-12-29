@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://combatcoach.org/</loc>
     <lastmod>2026-12-29</lastmod>
@@ -556,5 +557,69 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/rechtsausleger-boxen.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/southpaw-stance.html" />
+  </url>
+  <url>
+    <loc>https://combatcoach.org/jab-video.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/jab-video.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/jab-video.html" />
+    <video:video>
+      <video:thumbnail_loc>https://combatcoach.org/videos/jab-shoulder.webp</video:thumbnail_loc>
+      <video:title>Jab-Video: die Technik in 24 Sekunden</video:title>
+      <video:description>3D-Video zur Jab-Technik in vier Schritten: Stand, Schulter, Deckung und Hüfte. Mit deutschen Untertiteln.</video:description>
+      <video:content_loc>https://combatcoach.org/videos/jab-technique.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-29T14:00:00+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://combatcoach.org/en/jab-video.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/jab-video.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/jab-video.html" />
+    <video:video>
+      <video:thumbnail_loc>https://combatcoach.org/videos/jab-shoulder.webp</video:thumbnail_loc>
+      <video:title>Jab video: the technique in 24 seconds</video:title>
+      <video:description>3D video of the jab technique in four steps: stance, shoulder, guard and hips. With captions.</video:description>
+      <video:content_loc>https://combatcoach.org/videos/jab-technique.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-29T14:00:00+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://combatcoach.org/cross-video.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/cross-video.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/cross-video.html" />
+    <video:video>
+      <video:thumbnail_loc>https://combatcoach.org/videos/cross-hips.webp</video:thumbnail_loc>
+      <video:title>Cross-Video: die Technik in 23 Sekunden</video:title>
+      <video:description>3D-Video zur Cross-Technik in vier Schritten: Fuß, Hüfte, Deckung und kompakte Haltung. Mit deutschen Untertiteln.</video:description>
+      <video:content_loc>https://combatcoach.org/videos/cross-technique.mp4</video:content_loc>
+      <video:duration>23</video:duration>
+      <video:publication_date>2026-12-29T14:00:00+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://combatcoach.org/en/cross-video.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://combatcoach.org/cross-video.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://combatcoach.org/en/cross-video.html" />
+    <video:video>
+      <video:thumbnail_loc>https://combatcoach.org/videos/cross-hips.webp</video:thumbnail_loc>
+      <video:title>Cross punch video: the technique in 23 seconds</video:title>
+      <video:description>3D video of the cross punch in four steps: foot, hips, guard and staying compact. With captions.</video:description>
+      <video:content_loc>https://combatcoach.org/videos/cross-technique.mp4</video:content_loc>
+      <video:duration>23</video:duration>
+      <video:publication_date>2026-12-29T14:00:00+01:00</video:publication_date>
+    </video:video>
   </url>
 </urlset>

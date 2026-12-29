@@ -7,7 +7,7 @@ Aufruf aus dem Repo-Root:  python3 tools/update_sitemap.py
 """
 import datetime, io, re, subprocess
 
-def sh(*a): return subprocess.run(a, capture_output=True, text=True).stdout.strip()
+def sh(*a): return subprocess.run(a, capture_output=True, text=True).stdout.rstrip()
 
 today = datetime.date.today().isoformat()
 dirty = {l[3:].strip().strip('"') for l in sh("git", "status", "--porcelain").splitlines()}
