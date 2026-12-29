@@ -147,6 +147,7 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - **Kein Vergleich mit Namen** (Entscheidung Nutzer): Die Box-App-Checkliste hat stattdessen den Abschnitt „Welche Art Box-App passt zu dir?“ und einen neuen Titel (DE + EN). Titelwechsel am 29.12. bei Auswertungen beachten.
 - Neu: `rechtsausleger-boxen` / `en/southpaw-stance` (`tools/gen_southpaw.py`, eigene SVG-Draufsicht).
 - **Begriffe korrigiert:** Rechtsausleger = Southpaw = RECHTER Fuß vorn. Linker Fuß vorn heißt bei uns „Normalauslage“. Vorher war das auf 5 deutschen Seiten vertauscht.
+- Indexierung am 29.12. beantragt: beide Southpaw-Seiten. Bei den zwei Checklisten war das Tageskontingent erschöpft; beide sind bereits indexiert, neu einreichen ist optional.
 - FitCraft-Anfrage liegt als Entwurf in `~/Scripts/combatcoach-outreach.md`, nicht verschickt. Keinen Gegenlink anbieten (Linktausch).
 
 ## 5. Offene Aufgaben (nach Priorität)
