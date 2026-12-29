@@ -157,6 +157,12 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - Kein YouTube-Kanal geplant (Nutzer, 29.12.).
 - Meta-Descriptions der Startseiten auf ≤ 160 gekürzt. `update_sitemap.py` übersieht die erste geänderte Datei nicht mehr.
 
+## 4m. Bestehende Seiten verbessert (29.12.2026)
+- Sechs Seiten, die NICHT im Vergleich 4f stecken: `muay-thai-kombinationen`, `boxstellung`, `uppercut-technik` und die EN-Gegenstücke. URLs und Clips unverändert, Titel/Descriptions geändert (nur `boxstellung`: Titel gleich).
+- Neu: Muay Thai = Liste aller 20 nach Level, Abschnitt Pratzen/Sack/Schattenboxen, zwei falsche Begründungen zur Hüftdrehung korrigiert; Stellung = Auslagen/seitlich/frontal im Vergleich, 5 Schritte, 4 Tests; Uppercut = Begriff erklärt, vorn/hinten, 5 Kombinationen, Boxsack-Runden.
+- **Ausgangswerte** (Export 29.12., 3 Monate; Impressionen / Klicks / Position): en/muay-thai-combinations 164 / 2 / 9,4; muay-thai-kombinationen 40 / 4 / 5,6; en/boxing-stance 128 / 0 / 20,9; boxstellung 92 / 2 / 10,1; uppercut-technik 71 / 0 / 8,5; en/uppercut-technique 50 / 0 / 20,2. Vergleich ab Ende Januar, nur Zeitraum ab 30.12. wählen.
+- Texte wurden von keinem Trainer geprüft.
+
 ## 5. Offene Aufgaben (nach Priorität)
 
 1. **Android-Release nachziehen:** Play-Link in beide Startseiten (Badge aktivieren), Wartelisten-Block ersetzen/entfernen, Wording „Jetzt für iOS & Android", Schema `operatingSystem` prüfen, Wartelisten-Mails aus Formspree zum Start versenden.

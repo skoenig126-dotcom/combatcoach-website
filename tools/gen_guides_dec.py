@@ -89,20 +89,26 @@ GEN_EN = "/en/boxing-combo-generator.html?sport=muaythai&level={}"
 
 MT_DE = dict(
     slug="muay-thai-kombinationen.html", crumb="Muay-Thai-Kombinationen",
-    title="Muay-Thai-Kombinationen: 20 Combos für Sack & Pratzen",
-    desc="20 Muay-Thai-Kombinationen nach Ziel sortiert: Low Kick vorbereiten, Teep, Körpertreffer, Ellbogen & Knie, Konter – jeweils mit Erklärung und Ansage.",
+    title="Muay-Thai-Kombinationen: 20 Combos, leicht bis schwer", updated="2026-12-29",
+    desc="20 Muay-Thai-Kombinationen als Liste, von leicht bis schwer: mit Kicks, Teep, Knien und Ellbogen. Für Boxsack, Pratzen und Schattenboxen erklärt.",
     h1='<span class="accent">Muay-Thai-Kombinationen</span>: 20 Combos nach Ziel sortiert',
     lead="Gute Muay-Thai-Kombinationen verbinden <strong>Schläge, Tritte, Knie und Ellbogen</strong> so, dass eine Technik die nächste vorbereitet: Die Hände ziehen die Deckung hoch, der Kick trifft darunter. Hier sind 20 Kombinationen, sortiert nach dem, was sie erreichen sollen – mit kurzer Erklärung, warum sie funktionieren.",
     strip='Combos auf Ansage statt ablesen: <a href="{u}" target="_blank" rel="noopener">Combat Coach kostenlos im App Store laden</a> – oder sofort im Browser mit dem <a href="/box-kombinationen-generator.html?sport=muaythai&level=beginner">Kombinations-Generator</a>.',
     sections=[
+        ("Alle 20 Kombinationen auf einen Blick", "<p>Fang mit der ersten Reihe an und nimm erst Neues dazu, wenn du die Kombinationen flüssig und ohne Pause schlägst. 1 ist der Jab, 2 der Cross, 3 der Haken der Führhand.</p>\n" + table(
+            ["Level", "Kombinationen"],
+            [["Leicht", "1 – 2 – Low Kick<br>1 – Low Kick<br>1 – Teep<br>Teep – Teep<br>Teep – 1 – 2<br>1 – 2 – Body Kick<br>1 – 2 – Knie"],
+             ["Mittel", "1 – 2 – 3 – Low Kick<br>2 – Low Kick (vorderes Bein)<br>2 – Body Kick (vorderes Bein)<br>Teep – Body Kick<br>Teep – 2 – Low Kick<br>Body Kick – 2<br>Check – Low Kick"],
+             ["Schwer", "1 – 2 – High Kick<br>1 – 2 – Ellbogen<br>3 – Ellbogen<br>Ellbogen – Knie<br>Parade – 2 – Low Kick<br>Zurücklehnen – Body Kick"]])
+         + "<p>Warum jede Kombination funktioniert, steht weiter unten, sortiert nach Ziel.</p>\n"),
         ("Die Notation", "<p>Schläge werden wie im Boxen nummeriert, alles andere mit Namen. So stehen die Kombinationen auch im <a href=\"/box-kombinationen-generator.html?sport=muaythai&level=beginner\">Kombinations-Generator</a>:</p>\n" + table(
             ["Kürzel", "Technik"],
             [["1", "Jab (Führhand)"], ["2", "Cross (Schlaghand)"], ["3", "Haken der Führhand"], ["Low Kick", "Roundhouse auf Oberschenkel oder Wade"], ["Body Kick", "Roundhouse zum Körper"], ["High Kick", "Roundhouse zum Kopf"], ["Teep", "Stoßtritt mit der Fußsohle"], ["Ellbogen / Knie", "Nahdistanz-Techniken"]])
          + "<p>Alle Kombinationen sind für die Normalauslage (linker Fuß vorn) beschrieben. Als Rechtsausleger (rechter Fuß vorn) tauschst du die Seiten.</p>\n"),
         ("Low Kick vorbereiten", "<p>Der Low Kick trifft am besten, wenn der Gegner gerade auf Schläge reagiert. Deshalb kommt er fast immer <strong>am Ende</strong> einer Handkombination.</p>\n" + table(
             ["Kombination", "Warum sie funktioniert"],
-            [["1 – 2 – Low Kick", "Der Klassiker: Der Cross dreht deine Hüfte, das hintere Bein ist danach geladen und tritt durch."],
-             ["1 – 2 – 3 – Low Kick", "Nach dem Haken liegt das Gewicht auf dem vorderen Bein – der Low Kick mit dem hinteren Bein kommt wie von selbst."],
+            [["1 – 2 – Low Kick", "Der Klassiker: Der Cross hält die Deckung oben, der Kick mit dem hinteren Bein folgt in dieselbe Drehrichtung."],
+             ["1 – 2 – 3 – Low Kick", "Der Haken dreht deine Hüfte zurück. So hast du wieder Schwung für den Low Kick mit dem hinteren Bein."],
              ["1 – Low Kick", "Kurz und schnell: Der Jab nimmt die Sicht, der Kick folgt ohne Pause."],
              ["2 – Low Kick (vorderes Bein)", "Gegenläufige Drehung: Der Cross dreht die Hüfte in die eine Richtung, der Kick mit dem vorderen Bein in die andere."],
              ["Teep – 2 – Low Kick", "Der Teep stoppt den Gegner, der Cross zieht seine Deckung hoch, der Low Kick trifft darunter."]])),
@@ -129,6 +135,10 @@ MT_DE = dict(
             [["Check – Low Kick", "Nach dem Abblocken eines Low Kicks mit dem Schienbein steht der Gegner kurz auf einem Bein."],
              ["Parade – 2 – Low Kick", "Jab des Gegners zur Seite lenken, mit dem Cross antworten und mit dem Kick abschließen."],
              ["Zurücklehnen – Body Kick", "Dem Schlag nach hinten ausweichen; das Gewicht liegt hinten und lädt den Kick."]])),
+        ("Pratzen, Sack oder Schattenboxen?", "<p>Dieselben Kombinationen trainieren je nach Übung etwas anderes:</p><ul>"
+         "<li><strong>An den Pratzen:</strong> Einer hält, einer schlägt. Sprecht vor jeder Runde ab, welche zwei oder drei Kombinationen drankommen. Gut für den Anfang: 1 – 2 – Low Kick, 1 – 2 – Body Kick und Teep – 1 – 2. Der Haltende bleibt fest stehen und gibt leichten Gegendruck. Low Kicks nur mit passendem Polster halten, nie mit dem ungeschützten Bein.</li>"
+         "<li><strong>Am <a href=\"/muay-thai-boxsack-training.html\">Boxsack</a>:</strong> Hier übst du Kraft und Distanz. Triff mit dem Schienbein und stell den Fuß nach jedem Kick wieder in die Stellung zurück.</li>"
+         "<li><strong>Beim Schattenboxen:</strong> Hier zählen Gleichgewicht und saubere Übergänge. Kick mit halber Kraft, weil nichts den Schwung abfängt. Nimm kurze Kombinationen wie 1 – Teep und 1 – 2 – Knie.</li></ul>\n"),
         ("So trainierst du die Kombinationen", "<p>Nimm dir pro Runde eine Gruppe vor – etwa nur Low-Kick-Setups – und schlag jede Kombination zuerst langsam, dann im Wettkampftempo. Ein bewährter Aufbau mit dem <a href=\"/muay-thai-timer.html?rounds=5&rest=60\">Muay-Thai-Timer</a>:</p>\n" + table(
             ["Runde", "Inhalt"],
             [["1", "Schattenboxen: Low Kick vorbereiten"], ["2", "Schattenboxen: Teep und Körper"], ["3", "Sack: alle Kombinationen gemischt"], ["4", "Sack: Ellbogen und Knie"], ["5", "Auf Ansage: Generator auf Mittel"]])
@@ -149,20 +159,26 @@ MT_DE = dict(
 
 MT_EN = dict(
     slug="muay-thai-combinations.html", crumb="Muay Thai combos",
-    title="Muay Thai Combos: 20 Combinations for Bag & Pads",
-    desc="20 Muay Thai combinations sorted by goal: setting up the low kick, teeps, body shots, elbows & knees and counters – each with an explanation and callouts.",
+    title="Muay Thai Combos: 20 Combinations, Beginner to Advanced", updated="2026-12-29",
+    desc="A list of 20 Muay Thai combos from beginner to advanced: kicks, teeps, knees and elbows, each explained. For the heavy bag, pads and shadow boxing.",
     h1='<span class="accent">Muay Thai combos</span>: 20 combinations sorted by goal',
     lead="Good Muay Thai combinations link <strong>punches, kicks, knees and elbows</strong> so that one technique sets up the next: the hands draw the guard up, the kick lands underneath. Here are 20 combinations sorted by what they're meant to achieve – each with a short explanation of why it works.",
     strip='Combos called out instead of read off a list: <a href="{u}" target="_blank" rel="noopener">get Combat Coach free on the App Store</a> – or start right now in your browser with the <a href="/en/boxing-combo-generator.html?sport=muaythai&level=beginner">combo generator</a>.',
     sections=[
+        ("All 20 combos at a glance", "<p>Start with the first row and only add new combos once these flow without a pause. 1 is the jab, 2 the cross, 3 the lead hook.</p>\n" + table(
+            ["Level", "Combinations"],
+            [["Beginner", "1 – 2 – low kick<br>1 – low kick<br>1 – teep<br>Teep – teep<br>Teep – 1 – 2<br>1 – 2 – body kick<br>1 – 2 – knee"],
+             ["Intermediate", "1 – 2 – 3 – low kick<br>2 – low kick (lead leg)<br>2 – body kick (lead leg)<br>Teep – body kick<br>Teep – 2 – low kick<br>Body kick – 2<br>Check – low kick"],
+             ["Advanced", "1 – 2 – high kick<br>1 – 2 – elbow<br>3 – elbow<br>Elbow – knee<br>Parry – 2 – low kick<br>Lean back – body kick"]])
+         + "<p>Why each combo works is explained further down, sorted by goal.</p>\n"),
         ("The notation", "<p>Punches are numbered as in boxing, everything else is named. That's also how the combinations appear in the <a href=\"/en/boxing-combo-generator.html?sport=muaythai&level=beginner\">combo generator</a>:</p>\n" + table(
             ["Code", "Technique"],
             [["1", "Jab (lead hand)"], ["2", "Cross (rear hand)"], ["3", "Lead hook"], ["Low kick", "Roundhouse to the thigh or calf"], ["Body kick", "Roundhouse to the body"], ["High kick", "Roundhouse to the head"], ["Teep", "Push kick with the sole of the foot"], ["Elbow / knee", "Close-range techniques"]])
          + "<p>All combinations are described for an orthodox stance (left foot forward). In southpaw, switch sides.</p>\n"),
         ("Setting up the low kick", "<p>The low kick lands best when your opponent is busy reacting to punches. That's why it almost always comes <strong>at the end</strong> of a hand combination.</p>\n" + table(
             ["Combination", "Why it works"],
-            [["1 – 2 – low kick", "The classic: the cross turns your hips, leaving the rear leg loaded to kick through."],
-             ["1 – 2 – 3 – low kick", "After the hook your weight sits on the lead leg – the rear-leg low kick comes almost by itself."],
+            [["1 – 2 – low kick", "The classic: the cross keeps the guard up high, and the rear kick follows in the same direction of rotation."],
+             ["1 – 2 – 3 – low kick", "The hook turns your hips back the other way, so you have fresh rotation for the rear-leg low kick."],
              ["1 – low kick", "Short and fast: the jab blocks the view, the kick follows without a pause."],
              ["2 – low kick (lead leg)", "Opposite rotation: the cross turns the hips one way, the lead-leg kick turns them back."],
              ["Teep – 2 – low kick", "The teep stops your opponent, the cross draws the guard up, the low kick lands underneath."]])),
@@ -189,6 +205,10 @@ MT_EN = dict(
             [["Check – low kick", "After checking a low kick with your shin, your opponent is briefly on one leg."],
              ["Parry – 2 – low kick", "Deflect your opponent's jab, answer with the cross and finish with the kick."],
              ["Lean back – body kick", "Slip the punch backwards; your weight is on the rear leg and loads the kick."]])),
+        ("Pads, bag or shadow boxing?", "<p>The same combos train different things depending on where you throw them:</p><ul>"
+         "<li><strong>On the pads:</strong> one of you holds, the other strikes. Agree on two or three combos before each round. Good ones to start with are 1 – 2 – low kick, 1 – 2 – body kick and teep – 1 – 2. The holder stands firm and gives a little resistance. Only hold for low kicks with a suitable pad, never with an unprotected leg.</li>"
+         "<li><strong>On the <a href=\"/en/muay-thai-heavy-bag-workout.html\">heavy bag</a>:</strong> this is where you work on power and range. Land with the shin and bring your foot back to your stance after every kick.</li>"
+         "<li><strong>In shadow boxing:</strong> balance and clean transitions matter most. Kick at half power, because nothing stops your momentum. Use short combos such as 1 – teep and 1 – 2 – knee.</li></ul>\n"),
         ("How to train these combos", "<p>Pick one group per round – say only low-kick set-ups – and throw each combination slowly first, then at fight pace. A proven structure with the <a href=\"/en/muay-thai-timer.html?rounds=5&rest=60\">Muay Thai timer</a>:</p>\n" + table(
             ["Round", "Content"],
             [["1", "Shadowboxing: setting up the low kick"], ["2", "Shadowboxing: teep and body"], ["3", "Bag: all combinations mixed"], ["4", "Bag: elbows and knees"], ["5", "On command: generator on intermediate"]])
@@ -463,6 +483,9 @@ def main():
             old, new = g.L[lang]["updated"], NICE[lang][d["updated"]]
             assert page.count(old) == 1 and f'"dateModified": "{d["updated"]}"' in page
             page = page.replace(old, new)
+        if d in (MT_DE, MT_EN):  # Tabellen passen ohne Querscrollen aufs Handy
+            i = page.rindex("  </style>", 0, page.index("</head>"))
+            page = page[:i] + "    @media(max-width:600px){.table-wrap .workout{min-width:0}.table-wrap .workout td:first-child{white-space:normal}}\n" + page[i:]
         if d in (BA_DE, BA_EN):
             i = page.rindex("  </style>", 0, page.index("</head>"))
             page = page[:i] + BA_CSS.format(*FITS[lang]) + page[i:]

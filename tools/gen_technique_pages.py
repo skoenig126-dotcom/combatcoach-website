@@ -23,6 +23,18 @@ DATE_EN = "6 December 2026"
 APP = "https://apps.apple.com/app/apple-store/id6744414102?pt=127759282&ct={ct}&mt=8"
 
 
+def table(head, rows):
+    th = "".join(f"<th>{h}</th>" for h in head)
+    tr = "\n".join("          <tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f"""      <div class="table-wrap"><table class="workout">
+        <thead><tr>{th}</tr></thead>
+        <tbody>
+{tr}
+        </tbody>
+      </table></div>
+"""
+
+
 def duration(clip):
     out = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
@@ -95,9 +107,23 @@ T.append(dict(
     de=dict(
         read_next="<a href=\"/rechtsausleger-boxen.html\">Rechtsausleger: Stand und Kombinationen für Southpaws</a> · <a href=\"/beinarbeit-boxen.html\">Beinarbeit im Boxen</a>",
         updated="2026-12-29",
+        sections=[
+            ("Auslagen und Stellungen im Vergleich",
+             "<p>Beim Boxen gibt es zwei Auslagen. Dazu kommt, wie weit du dich zum Gegner eindrehst.</p>" + table(
+                 ["Stellung", "So stehst du"],
+                 [["Normalauslage", "Linker Fuß und linke Hand vorn, die rechte Hand schlägt hart. Üblich für Rechtshänder."],
+                  ["Rechtsauslage", "Rechter Fuß und rechte Hand vorn, die linke Hand schlägt hart. Üblich für Linkshänder, englisch Southpaw."],
+                  ["Eher seitlich", "Du bietest wenig Trefferfläche, und dein Jab reicht weit. Dafür hat deine hintere Hand einen längeren Weg."],
+                  ["Eher frontal", "Beide Hände kommen schnell ans Ziel, gut für die Nahdistanz. Dafür bist du leichter zu treffen und stehst nach hinten weniger stabil."]])
+             + "<p>Fang mit einer mittleren Drehung an: Brust schräg zum Gegner, weder ganz seitlich noch ganz frontal. Mehr zur Rechtsauslage steht unter <a href=\"/rechtsausleger-boxen.html\">Rechtsausleger im Boxen</a>.</p>"),
+            ("Boxstellung für Rechtshänder in 5 Schritten",
+             "<ol><li>Stell dich schulterbreit und gerade hin.</li><li>Geh mit dem linken Fuß einen normalen Schritt nach vorn. Der seitliche Abstand bleibt.</li><li>Dreh beide Füße leicht nach rechts und heb die rechte Ferse ein wenig an.</li><li>Beug die Knie, bis du locker federn kannst.</li><li>Nimm beide Hände ans Gesicht, die linke etwas weiter vor. Kinn runter, Ellbogen an die Rippen.</li></ol><p>Als Linkshänder machst du dasselbe spiegelverkehrt.</p>"),
+            ("Steht deine Stellung? 4 Tests",
+             "<ul><li><strong>Federn:</strong> Federe zehnmal vor und zurück. Geht das nicht locker, stehst du zu breit oder auf den Fersen.</li><li><strong>Klebeband:</strong> Kleb eine Linie zwischen deine Füße. Der vordere Fuß bleibt links davon, der hintere rechts. In der Rechtsauslage ist es umgekehrt.</li><li><strong>Leichter Schubs:</strong> Lass dich von jemandem sanft an der Schulter schieben. Du solltest nicht umkippen und keinen großen Schritt brauchen.</li><li><strong>Nach dem Schlag:</strong> Schlag <a href=\"/jab-technik.html\">Jab</a> und <a href=\"/cross-technik.html\">Cross</a>, komm zurück in die Stellung und schau nach unten. Stehen deine Füße wieder wie am Anfang?</li></ul>"),
+        ],
         slug="boxstellung.html", nav="Stellung",
         title="Boxstellung lernen: Die richtige Grundstellung (3D)",
-        desc="Die richtige Boxstellung: Fußstellung, Deckung, Kinn und Ellbogen – Schritt für Schritt im 3D-Video, mit typischen Fehlern und den Unterschieden zu Muay Thai.",
+        desc="Boxstellung Schritt für Schritt im 3D-Video: Füße, Deckung, Kinn. Mit Auslagen im Vergleich, 4 Tests und den Unterschieden zu Kickboxen und Muay Thai.",
         h1='Die richtige <span class="accent">Boxstellung</span>: Grundstellung im 3D-Video',
         crumb="Boxstellung",
         card="Fußstellung, Deckung, Kinn – die Basis für jeden Schlag.",
@@ -127,14 +153,30 @@ T.append(dict(
              "Etwa schulterbreit, mit etwas Versatz nach vorn und zur Seite. So stehst du stabil und kannst dich trotzdem schnell bewegen."),
             ("Ist die Stellung im Muay Thai anders als im Boxen?",
              "Ja. Im Muay Thai stehst du aufrechter und das Gewicht liegt mehr hinten, damit das vordere Bein frei für Kicks und Checks ist. Im Boxen ist die Stellung kompakter, im Kickboxen liegt sie dazwischen."),
+            ("Wie verteilt man das Gewicht beim Boxen?",
+             "Am Anfang etwa gleich auf beide Beine. So kommst du in jede Richtung gleich schnell weg. Beim Schlagen verlagert sich das Gewicht kurz, danach kommst du zurück in die Mitte."),
         ],
     ),
     en=dict(
         read_next="<a href=\"/en/southpaw-stance.html\">Southpaw stance: footwork and combinations</a> · <a href=\"/en/boxing-footwork-drills.html\">Boxing footwork drills</a>",
         updated="2026-12-29",
+        sections=[
+            ("Boxing stances compared",
+             "<p>There are two basic boxing stances, orthodox and southpaw. On top of that, you choose how far you turn towards your opponent.</p>" + table(
+                 ["Stance", "How you stand"],
+                 [["Orthodox", "Left foot and left hand in front, right hand is the power hand. Usual for right-handers."],
+                  ["Southpaw", "Right foot and right hand in front, left hand is the power hand. Usual for left-handers."],
+                  ["Bladed", "Turned more sideways. You're a smaller target and your jab reaches far, but your rear hand has further to travel."],
+                  ["Square", "Turned more to the front. Both hands reach quickly, which helps at close range, but you're easier to hit and less stable backwards."]])
+             + "<p>Start in the middle: chest at an angle to your opponent, neither fully sideways nor fully square. If you lead with your right, read the <a href=\"/en/southpaw-stance.html\">southpaw stance guide</a>.</p>"),
+            ("Boxing stance for right-handers in 5 steps",
+             "<ol><li>Stand upright with your feet shoulder-width apart.</li><li>Take a normal step forward with your left foot. Keep the sideways gap.</li><li>Turn both feet slightly to the right and lift your right heel a little.</li><li>Bend your knees until you can bounce easily.</li><li>Bring both hands to your face, the left a little further out. Chin down, elbows at your ribs.</li></ol><p>If you're left-handed, do the same mirrored.</p>"),
+            ("Is your stance right? 4 quick tests",
+             "<ul><li><strong>Bounce:</strong> bounce forward and back ten times. If it feels stiff, you're too wide or on your heels.</li><li><strong>Tape line:</strong> put a line of tape between your feet. In orthodox your front foot stays left of it and your back foot right of it. In southpaw it's the other way round.</li><li><strong>Gentle push:</strong> ask someone to push your shoulder lightly. You shouldn't tip over or need a big step.</li><li><strong>After the punch:</strong> throw a <a href=\"/en/jab-technique.html\">jab</a> and a <a href=\"/en/cross-punch-technique.html\">cross</a>, return to your stance and look down. Are your feet back where they started?</li></ul>"),
+        ],
         slug="boxing-stance.html", nav="Stance",
-        title="Boxing Stance: How to Stand Right (3D Video)",
-        desc="The right boxing stance: feet, guard, chin and elbows – step by step in 3D video, with common mistakes and how the stance changes in kickboxing and Muay Thai.",
+        title="Boxing Stance: How to Stand, Orthodox & Southpaw",
+        desc="How to stand in boxing: feet, guard and chin step by step in 3D video. Orthodox, southpaw, square and bladed stances compared, plus 4 quick tests.",
         h1='The right <span class="accent">boxing stance</span>: fundamentals in 3D video',
         crumb="Boxing stance",
         card="Feet, guard, chin – the base for every strike.",
@@ -164,6 +206,8 @@ T.append(dict(
              "About shoulder-width, with a little offset forward and to the side. That keeps you stable while still letting you move quickly."),
             ("Is the Muay Thai stance different from boxing?",
              "Yes. In Muay Thai you stand taller with more weight on the back leg, so the lead leg is free for kicks and checks. The boxing stance is more compact; kickboxing sits in between."),
+            ("What is a square stance in boxing?",
+             "In a square stance your chest and both feet point more towards your opponent. Both hands reach quickly at close range, but you give away a bigger target and are easier to push backwards."),
         ],
     ),
 ))
@@ -409,13 +453,35 @@ T.append(dict(
 T.append(dict(
     key="uppercut",
     de=dict(
+        updated="2026-12-29",
+        read_next="<a href=\"/box-kombinationen.html\">Box-Kombinationen mit Nummern</a> · <a href=\"/haken-boxen-technik.html\">Haken richtig schlagen</a> · <a href=\"/box-kombinationen-generator.html?sport=boxing&level=advanced\">Kombinations-Generator</a>",
+        sections=[
+            ("Vorderer und hinterer Uppercut",
+             "<ul><li><strong>Vorderer Uppercut (Nummer 5):</strong> kommt mit der Führhand. Er ist schneller, hat den kürzeren Weg und bereitet oft den Cross vor.</li><li><strong>Hinterer Uppercut (Nummer 6):</strong> kommt mit der Schlaghand. Er hat mehr Kraft, weil sich die hintere Hüfte mitdreht. Dafür bist du auf dieser Seite länger offen.</li></ul><p>Bei beiden bleibt die andere Hand am Gesicht. Lern zuerst den hinteren, da spürst du die Kraft aus dem Bein am besten.</p>"),
+            ("5 Kombinationen mit dem Uppercut",
+             "<p>Allein geschlagen ist der Uppercut leicht zu sehen. Bereite ihn vor und schlag danach weiter. Die <a href=\"/box-kombinationen.html\">Schlagnummern</a>: 1 Jab, 2 Cross, 3 Haken vorn, 5 Uppercut vorn, 6 Uppercut hinten.</p>" + table(
+                 ["Kombination", "Worum es geht"],
+                 [["1 – 6", "Der Jab bringt dich heran, der hintere Uppercut geht durch die Mitte."],
+                  ["1 – 6 – 3", "Nach dem Uppercut dreht die Hüfte zurück in den Haken."],
+                  ["5 – 2", "Der vordere Uppercut hebt das Kinn, der Cross folgt gerade."],
+                  ["1 – 2 – 5 – 2", "Erst die Geraden, dann von unten, dann wieder gerade."],
+                  ["6 – 3 – 2", "Für die Nahdistanz: Uppercut, Haken, Cross im Wechsel der Seiten."]])),
+        ],
+        bag=("Uppercut am Boxsack üben",
+             "<p>Ein gerader, hängender Boxsack ist für Uppercuts nicht ideal, weil deine Faust an der Seitenfläche entlangrutschen kann. So klappt es trotzdem:</p><ul><li>Stell dich nah an den Sack und schlag schräg nach vorn oben, nicht senkrecht.</li><li>Fang mit halber Kraft an, mit Bandagen und Handschuhen. Das Handgelenk bleibt gerade.</li><li>Triff mit den Knöcheln, nicht mit den Fingern.</li><li>Tut das Handgelenk weh, hör auf und übe den Schlag als Schattenboxen oder an Pratzen weiter.</li></ul>" + table(
+                 ["Runde", "Aufgabe (je 2 Minuten)"],
+                 [["1", "Schattenboxen: nur Knie beugen und strecken, die Hände bleiben oben"],
+                  ["2", "Hinterer Uppercut einzeln, langsam"],
+                  ["3", "Vorderer Uppercut einzeln, langsam"],
+                  ["4", "1 – 6 und 5 – 2 im Wechsel"]])
+             + "<p>Dazwischen eine Minute Pause: <a href=\"/box-timer.html?rounds=4&round=120&rest=60\">Box-Timer mit 4 × 2 Minuten starten</a>.</p>"),
         slug="uppercut-technik.html", nav="Uppercut",
-        title="Uppercut richtig schlagen: Technik im 3D-Video",
-        desc="Uppercut (Aufwärtshaken) richtig schlagen: Knie, Beinstreckung, Hüfte und Armwinkel – Schritt für Schritt in 3D-Clips, mit typischen Fehlern und Drill.",
+        title="Uppercut beim Boxen: So geht der Schlag (3D-Video)",
+        desc="Was ist ein Uppercut und wie schlägst du ihn richtig? Der Aufwärtshaken Schritt für Schritt im 3D-Video, mit 5 Kombinationen und Boxsack-Übungen.",
         h1='<span class="accent">Uppercut</span> richtig schlagen: Technik im 3D-Video',
         crumb="Uppercut",
         card="Von unten durch die Deckung – Kraft aus den Beinen.",
-        lead="Der Uppercut (Aufwärtshaken) ist ein Schlag von unten nach oben – für die <strong>kurze Distanz</strong>, durch die Deckung zum Kinn oder in den Körper. Er lebt von Explosivität und Timing: Die Kraft kommt aus den <strong>Beinen</strong> und läuft über Hüfte und Schulter nach oben.",
+        lead="Der Uppercut, auf Deutsch <strong>Aufwärtshaken</strong>, ist ein Boxschlag von unten nach oben – für die <strong>kurze Distanz</strong>, durch die Deckung zum Kinn oder in den Körper. Er lebt von Explosivität und Timing: Die Kraft kommt aus den <strong>Beinen</strong> und läuft über Hüfte und Schulter nach oben.",
         steps=[
             ("uppercut-knee", "Slightly dip lead knee", "Leicht in die Knie gehen",
              "Leicht in die Knie gehen, statt mit dem Arm auszuholen. Die Beine laden sich dabei wie eine Feder."),
@@ -443,12 +509,36 @@ T.append(dict(
              "Ja, aber erst nach Jab, Cross und Haken. Er braucht Timing und eine stabile Stellung, weil du dich für einen Moment öffnest."),
             ("Welche Zahl hat der Uppercut beim Boxen?",
              "In der gängigen Zahlen-Notation steht 5 für den Uppercut der Führhand und 6 für den Uppercut der hinteren Hand."),
+            ("Was bedeutet Uppercut auf Deutsch?",
+             "Uppercut heißt auf Deutsch Aufwärtshaken. Gemeint ist ein Schlag, der mit angewinkeltem Arm von unten nach oben geht, meist zum Kinn oder zum Körper."),
         ],
     ),
     en=dict(
+        updated="2026-12-29",
+        read_next="<a href=\"/en/boxing-combinations.html\">Boxing combinations by number</a> · <a href=\"/en/hook-punch-technique.html\">How to throw a hook</a> · <a href=\"/en/boxing-combo-generator.html?sport=boxing&level=advanced\">Combo generator</a>",
+        sections=[
+            ("Lead and rear uppercut",
+             "<ul><li><strong>Lead uppercut (number 5):</strong> thrown with your front hand. It's quicker, has less distance to cover and often sets up the cross.</li><li><strong>Rear uppercut (number 6):</strong> thrown with your back hand. It has more power because your rear hip turns with it, but you're open on that side for longer.</li></ul><p>With both, the other hand stays at your face. Learn the rear uppercut first, because that's where you feel the leg drive best.</p>"),
+            ("5 uppercut combinations",
+             "<p>On its own, the uppercut is easy to see. Set it up and keep punching afterwards. The <a href=\"/en/boxing-combinations.html\">punch numbers</a>: 1 jab, 2 cross, 3 lead hook, 5 lead uppercut, 6 rear uppercut.</p>" + table(
+                 ["Combination", "What it does"],
+                 [["1 – 6", "The jab brings you in, the rear uppercut goes up the middle."],
+                  ["1 – 6 – 3", "After the uppercut, your hips turn back into the hook."],
+                  ["5 – 2", "The lead uppercut lifts the chin, the cross follows straight."],
+                  ["1 – 2 – 5 – 2", "Straights first, then from below, then straight again."],
+                  ["6 – 3 – 2", "For close range: uppercut, hook and cross, switching sides."]])),
+        ],
+        bag=("Uppercuts on the heavy bag",
+             "<p>A straight hanging bag isn't ideal for uppercuts, because your fist can slide up the side. Here's how to make it work:</p><ul><li>Stand close and punch forward and up at an angle, not straight up.</li><li>Start at half power, with wraps and gloves on. Keep your wrist straight.</li><li>Land with your knuckles, not your fingers.</li><li>If your wrist hurts, stop and practise the punch in shadow boxing or on pads instead.</li></ul>" + table(
+                 ["Round", "Task (2 minutes each)"],
+                 [["1", "Shadow boxing: only bend and extend your knees, hands stay up"],
+                  ["2", "Rear uppercut on its own, slowly"],
+                  ["3", "Lead uppercut on its own, slowly"],
+                  ["4", "Alternate 1 – 6 and 5 – 2"]])
+             + "<p>Rest one minute in between: <a href=\"/en/boxing-timer.html?rounds=4&round=120&rest=60\">start the boxing timer with 4 × 2 minutes</a>.</p>"),
         slug="uppercut-technique.html", nav="Uppercut",
-        title="How to Throw an Uppercut: Technique in 3D Video",
-        desc="How to throw an uppercut: knee dip, leg drive, hips and arm angle – step by step in 3D clips, with common mistakes and a drill.",
+        title="How to Throw an Uppercut: 3D Video, Combos & Drills",
+        desc="How to throw an uppercut step by step in 3D video: knees, legs, hips and arm. With lead and rear uppercut, 5 combinations and heavy bag drills.",
         h1='How to throw an <span class="accent">uppercut</span>: technique in 3D video',
         crumb="Uppercut",
         card="Up through the guard – power from the legs.",
@@ -480,6 +570,8 @@ T.append(dict(
              "Yes, but after the jab, cross and hook. It needs timing and a stable stance, because you open up for a moment."),
             ("What number is the uppercut in boxing?",
              "In common number notation, 5 is the lead uppercut and 6 is the rear uppercut."),
+            ("What is the difference between a lead and a rear uppercut?",
+             "The lead uppercut comes from your front hand and is quicker. The rear uppercut comes from your back hand and has more power, but it leaves you open for longer."),
         ],
     ),
 ))
@@ -950,7 +1042,7 @@ def tech_page(t, lang, shells):
         return "".join(f"""      <h2 id="{slugify(h)}">{html.escape(h, quote=False)}</h2>\n      {body}\n\n""" for h, body in items)
 
     read_next = f"""      <p><strong>{l['read_next']}:</strong> {d['read_next']}</p>\n\n""" if "read_next" in d else ""
-    out = [head(lang, d, url("en", en["slug"]), url("de", de["slug"]), ld, css, TABLE_CSS if bag else "")]
+    out = [head(lang, d, url("en", en["slug"]), url("de", de["slug"]), ld, css, TABLE_CSS if bag or any("table-wrap" in h for _, h in sections) else "")]
     ids = dict(steps=slugify(l["steps_h2"]), extra=slugify(d["extra_h2"]), mistakes=slugify(l["mistakes"]),
                train=slugify(l["train"]), faq=slugify(l["faq"]))
     out.append(f"""
