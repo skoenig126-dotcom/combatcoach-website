@@ -140,6 +140,7 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - Abgrenzung: `schattenboxen-kombinationen` bleibt der Lern-Ratgeber, `kickboxen-training` die Technik-Grundlage, `boxsack-training-anfaenger` die Übungssammlung. Beobachten, ob „schattenboxen workout“ (vorher Pos. 8,8) auf die neue Seite wechselt.
 - An den Seiten aus 4f nur Links unter „Weiterlesen“ ergänzt, damit der Vergleich ab 15.01. gilt.
 - Armschwung geklärt (Nutzer, 29.12.): Es schwingt der **Arm der Kickseite**. Text auf den Kick-Seiten geändert; im Clip `kick-swing` steht weiterhin „Front Arm“ eingeblendet.
+- Indexierung am 29.12. beantragt: alle 8 neuen Seiten und beide Roundhouse-Seiten. `en/shadow-boxing-workout` und `kickboxen-zuhause` waren am selben Tag schon indexiert.
 - Offen: Box-App-Vergleich, Southpaw-Seite, englischer Boxsack-Ratgeber nach Zielen sortieren (nach dem 15.01.). Technik-Texte fachlich gegenlesen lassen.
 
 ## 5. Offene Aufgaben (nach Priorität)
