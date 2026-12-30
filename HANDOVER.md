@@ -156,6 +156,7 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - Auswerten ab etwa Ende Januar: Search Console → Indexierung → Videos, und ob `jab-technik`/`cross-technik` Impressionen an die Video-Seiten verlieren. Nur bei Erfolg ausbauen (Haken, Uppercut; Kick erst mit korrigierter Einblendung).
 - Kein YouTube-Kanal geplant (Nutzer, 29.12.).
 - Meta-Descriptions der Startseiten auf ≤ 160 gekürzt. `update_sitemap.py` übersieht die erste geänderte Datei nicht mehr.
+- Indexierung, Versuch am 30.12. (10:01 Uhr): „Kontingent überschritten“ schon bei der ersten URL, **nichts beantragt**. Offen: `jab-video`, `en/jab-video`, `cross-video`, `en/cross-video`, `box-app-checkliste`, `en/boxing-app-checklist`. `jab-video` war dabei „URL ist Google nicht bekannt“; die beiden Checklisten waren laut 4k schon indexiert, die übrigen drei wurden nicht geprüft.
 
 ## 4m. Bestehende Seiten verbessert (29.12.2026)
 - Sechs Seiten, die NICHT im Vergleich 4f stecken: `muay-thai-kombinationen`, `boxstellung`, `uppercut-technik` und die EN-Gegenstücke. URLs und Clips unverändert, Titel/Descriptions geändert (nur `boxstellung`: Titel gleich).
@@ -163,6 +164,7 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - **Ausgangswerte** (Export 29.12., 3 Monate; Impressionen / Klicks / Position): en/muay-thai-combinations 164 / 2 / 9,4; muay-thai-kombinationen 40 / 4 / 5,6; en/boxing-stance 128 / 0 / 20,9; boxstellung 92 / 2 / 10,1; uppercut-technik 71 / 0 / 8,5; en/uppercut-technique 50 / 0 / 20,2. Vergleich ab Ende Januar, nur Zeitraum ab 30.12. wählen.
 - Texte wurden von keinem Trainer geprüft.
 - Danach auch `kickboxen-training` / `en/kickboxing-training` (von Hand gepflegt, kein Generator): neue Abschnitte Grundstellung und erstes Training im Verein, zwei FAQ, Links zu den 3D-Videos, Titel/Description geändert, drei ungenaue Aussagen zum Low Kick korrigiert. **Ausgangswerte:** 157 / 6 / 9,9 und 6 / 0 / 10,8. Noch nicht zur Indexierung eingereicht.
+- Erneute Indexierung, Versuch am 30.12.: wegen des erschöpften Kontingents (siehe 4l) **nicht beantragt**. Offen: `en/muay-thai-combinations`, `muay-thai-kombinationen`, `en/boxing-stance`, `boxstellung`, `uppercut-technik`, `en/uppercut-technique` (alle schon länger im Index, am 30.12. nicht erneut geprüft).
 
 ## 5. Offene Aufgaben (nach Priorität)
 
