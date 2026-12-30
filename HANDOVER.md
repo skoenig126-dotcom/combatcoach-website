@@ -165,6 +165,7 @@ Hosting/DNS: GitHub Pages, Custom Domain `combatcoach.org` (Datei `CNAME`), HTTP
 - Texte wurden von keinem Trainer geprüft.
 - Danach auch `kickboxen-training` / `en/kickboxing-training` (von Hand gepflegt, kein Generator): neue Abschnitte Grundstellung und erstes Training im Verein, zwei FAQ, Links zu den 3D-Videos, Titel/Description geändert, drei ungenaue Aussagen zum Low Kick korrigiert. **Ausgangswerte:** 157 / 6 / 9,9 und 6 / 0 / 10,8. Noch nicht zur Indexierung eingereicht.
 - Erneute Indexierung, Versuch am 30.12.: wegen des erschöpften Kontingents (siehe 4l) **nicht beantragt**. Offen: `en/muay-thai-combinations`, `muay-thai-kombinationen`, `en/boxing-stance`, `boxstellung`, `uppercut-technik`, `en/uppercut-technique` (alle schon länger im Index, am 30.12. nicht erneut geprüft).
+- Zweiter Versuch am 30.12. (10:25 Uhr), beginnend mit den Kickbox-Seiten: wieder „Kontingent überschritten“ bei der ersten URL, **nichts beantragt**. Offen: `kickboxen-training` („URL ist auf Google“), `en/kickboxing-training` (nicht geprüft) sowie alle 12 URLs aus 4l und 4m. Laut Google frühestens am Folgetag erneut versuchen.
 
 ## 5. Offene Aufgaben (nach Priorität)
 
