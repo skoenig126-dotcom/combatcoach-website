@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14171d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CC Dashboard">
+<link rel="apple-touch-icon" sizes="180x180" href="/cc/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/assets/dashboard-graphite.png">
+<title>CC Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#2c3443,#101115 75%);color:#fffde8;font:16px/1.5 system-ui;min-height:100svh;display:grid;place-items:center;padding:24px}main{max-width:370px}img{border-radius:24%;box-shadow:0 10px 24px #0005}h1{font-size:30px;letter-spacing:-.04em;margin:12px 0}p,li{color:#d5d8de}ol{padding-left:22px}li{margin:12px 0}li::marker{font-weight:bold;color:#ff756a}a{display:block;color:white;text-decoration:none;background:#d52622;padding:14px;text-align:center;border-radius:14px;font-weight:650;margin-top:24px}small{color:#b3b8c5} [hidden]{display:none}
+</style>
+</head>
+<body><main>
+<img src="/cc/apple-touch-icon.png" width="92" height="92" alt="">
+<h1>CC Dashboard</h1>
+<p id="status">Bitte öffne den persönlichen Startlink aus deinem Dashboard.</p>
+<section hidden id="setup">
+<p>Speichere diese Seite in Safari, solange du das Helm-Symbol siehst.</p>
+<ol><li>Tippe auf <b>Teilen</b> und dann auf <b>Zum Home-Bildschirm</b>.</li>
+<li>Lass <b>Als Web-App öffnen</b> aktiviert, falls die Option erscheint.</li>
+<li>Prüfe das Symbol und tippe auf <b>Hinzufügen</b>.</li></ol>
+<small>Beim ersten Start kann Google eine Anmeldung verlangen.</small>
+</section>
+<a id="go" hidden rel="noreferrer">Dashboard öffnen →</a>
+</main>
+<script>
+(async()=>{
+  // The fragment stays on this device. Only accept the existing dashboard.
+  const key=location.hash.slice(1);
+  if(!/^[a-zA-Z0-9_-]+$/.test(key))return;
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key));
+  const digest=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+  if(digest!=='b1eea06a3ff1292f592b9094a2425140f9bb03b0ffcd92efc68191f0aa9ddbcb')return;
+  const link=document.querySelector('#go');
+  link.href='https://script.google.com/macros/s/'+key+'/exec';
+  link.hidden=false;
+  if(navigator.standalone || matchMedia('(display-mode: standalone)').matches){
+    document.querySelector('#status').textContent='Dein Dashboard wird geöffnet …';
+    location.replace(link.href);
+  }else{
+    document.querySelector('#status').hidden=true;
+    document.querySelector('#setup').hidden=false;
+  }
+})();
+</script></body></html>
